@@ -592,6 +592,38 @@
       ],
       "handoff_evidence": "out/sch/review-diff/20261114-103311/receipt.json",
       "notes": "v1：簇级对比；位号重映射待接入"
+    },
+    {
+      "id": "TOOL-WF-SCH-ERC-SINGLE",
+      "purpose": "工作流：单点网分类（POWER/TESTPOINT/NC/SIGNAL）",
+      "domain": "sch",
+      "owner": "sch 工具维护",
+      "lifecycle": "EXPERIMENTAL",
+      "operation": "OFFLINE",
+      "entrypoints": [
+        "tools/workflows/sch_erc_single/run.py"
+      ],
+      "files": [
+        {
+          "path": "tools/workflows/sch_erc_single/run.py",
+          "role": "entrypoint"
+        },
+        {
+          "path": "tools/workflows/sch_erc_single/WORKFLOWSPEC.md",
+          "role": "documentation"
+        }
+      ],
+      "depends_on": [
+        "TOOL-PST-NETLIST-LIB"
+      ],
+      "external_dependencies": [],
+      "dependency_review": "PENDING",
+      "aliases": [],
+      "validation": [
+        "out/sch/erc-single/20261114-174537/receipt.json"
+      ],
+      "handoff_evidence": "out/sch/erc-single/20261114-174537/receipt.json",
+      "notes": "分类为命名启发式；POWER 单点判 FAIL"
     }
   ]
 }

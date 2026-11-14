@@ -8,7 +8,7 @@ Last updated: 2026-11-14
 
 | ID | 规则 | 状态 |
 |---|---|---|
-| ERC-01 | 单点网分类 | TODO |
+| ERC-01 | 单点网分类 | DONE | `wf.sch.erc-single-node`（8TR 19 个单点网：POWER 8 / SIGNAL 11） |
 | ERC-02 | 电源未驱动 | TODO |
 | ERC-03 | 一网多名 | TODO |
 | ERC-04 | 层次标签不一致 | DONE（三方核对） |

@@ -116,6 +116,14 @@
       "evidence_root": "out/sch/review-diff/",
       "resume": "无（按 run-id 重跑）",
       "reason": "版本审图主工作流，需可复跑凭证"
+    },
+    {
+      "tool": "TOOL-WF-SCH-ERC-SINGLE",
+      "form": "WORKFLOW",
+      "entry": "tools/workflows/sch_erc_single/run.py",
+      "evidence_root": "out/sch/erc-single/",
+      "resume": "无（按 run-id 重跑）",
+      "reason": "单点网分类是 ERC 审查的可交付检查项"
     }
   ]
 }
