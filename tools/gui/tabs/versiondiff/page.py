@@ -94,7 +94,7 @@ def _write_report(repo: str, run_dir: str) -> str:
                        capture_output=True, timeout=120)
     except Exception:
         return ""
-    p = os.path.join(run_dir, "report.html")
+    p = os.path.join(repo, "out", "reports", os.path.basename(run_dir), "report.html")
     return p if os.path.exists(p) else ""
 
 

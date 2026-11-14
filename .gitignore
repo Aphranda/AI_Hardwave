@@ -21,6 +21,7 @@ out/**/topology/
 out/**/metrics/
 out/**/*.pdf
 !out/reports/*.pdf
+!out/reports/**/*.pdf
 
 # 归档区纳入版本管理（只归档不删除）
 !out/archive/

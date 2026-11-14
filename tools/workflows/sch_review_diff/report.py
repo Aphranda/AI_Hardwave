@@ -9,6 +9,8 @@ import argparse
 import json
 import os
 
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+
 FEATURE_CN = {
     "lambda2": "谱隙 λ2", "clustering": "聚类系数", "spectral_energy": "谱能量",
     "deg_mean": "平均度", "deg_var": "度方差", "n_components": "连通分量数",
@@ -92,9 +94,12 @@ def verdict_sentence(c):
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True)
+    ap.add_argument("--out", help="输出目录（默认 out/reports/<run-id>/）")
     args = ap.parse_args(argv)
     run = args.run
 
+    out_dir = args.out or os.path.join(REPO, "out", "reports", os.path.basename(run.rstrip("/\\")))
+    os.makedirs(out_dir, exist_ok=True)
     receipt = load(run, "receipt.json")
     diff = load(run, "diff.json").get("records", [])
     upper = load(run, "upper.json")
@@ -173,7 +178,7 @@ def main(argv=None) -> int:
 </div>
 
 </body></html>"""
-    out_html = os.path.join(run, "report.html")
+    out_html = os.path.join(out_dir, "report.html")
     open(out_html, "w", encoding="utf-8").write(html)
 
     md = ["# 版本审图结论", "", verdict_sentence(counts).replace("<b>", "**").replace("</b>", "**"), "",
@@ -185,7 +190,7 @@ def main(argv=None) -> int:
     for r in (struct + revs)[:25]:
         md.append(f"| {'核心改动' if r['severity']=='CORE_CHANGE' else '设计修订'} | {r['chip']} | "
                   f"{TYPE_CN.get(r['type'], r['type'])} | {r.get('cluster','')} |")
-    open(os.path.join(run, "report.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
+    open(os.path.join(out_dir, "report.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
     print("written", out_html)
     return 0
 

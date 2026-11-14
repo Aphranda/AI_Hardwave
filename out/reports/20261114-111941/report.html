@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>版本审图双层判定</title><style>
+@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Microsoft YaHei",Arial,sans-serif;color:#1b2233;font-size:11px;line-height:1.5}
+.page{width:297mm;height:207mm;padding:12mm 14mm;page-break-after:always;position:relative}
+.brand{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1f3864;padding-bottom:3mm}
+.logo{font-weight:700;font-size:15px;color:#1f3864;letter-spacing:1px}
+.logo span{color:#d60037}
+.meta{text-align:right;color:#6b7280;font-size:9px}
+h1{font-size:24px;margin:8mm 0 3mm;color:#172033}
+h2{font-size:15px;margin:0 0 3mm;color:#1f3864;border-left:5px solid #d60037;padding-left:8px}
+h3{font-size:12px;margin:5mm 0 2mm;color:#1f3864}
+.lead{font-size:12px;color:#374151;margin:3mm 0 5mm}
+.kpi{display:flex;gap:6mm;margin:4mm 0 2mm}
+.kpi div{flex:1;border:1px solid #dbe3ef;border-radius:4px;padding:4mm;background:#fbfcfe}
+.kpi b{display:block;font-size:26px;color:#d60037;line-height:1.1}
+.kpi i{font-style:normal;color:#6b7280;font-size:9.5px}
+table{width:100%;border-collapse:collapse;font-size:10px}
+th{background:#1f3864;color:#fff;font-weight:600;padding:2.5mm 3mm;text-align:left}
+td{padding:2mm 3mm;border-bottom:1px solid #e6ebf4;vertical-align:top}
+tr:nth-child(even) td{background:#fafbfe}
+.tag{display:inline-block;padding:0.5mm 2mm;border-radius:2px;font-size:9px}
+.warn{background:#fff4e0;color:#b45309}
+.fail{background:#fde8ea;color:#b91c1c}
+.ok{background:#e8f5e9;color:#2e7d32}
+.note{background:#f6f8fc;border-left:4px solid #1f3864;padding:3mm 4mm;margin:4mm 0;font-size:10.5px}
+.foot{position:absolute;left:14mm;right:14mm;bottom:6mm;border-top:1px solid #dbe3ef;padding-top:2mm;
+      font-size:8.5px;color:#8a94a6;display:flex;justify-content:space-between}
+</style></head><body>
+
+<div class="page">
+ <div class="brand"><div class="logo">DHRT<span>100</span> · 原理图审查</div>
+  <div class="meta">版本审图 · 双层判定<br>2026-11-14</div></div>
+ <h1>版本审图结论</h1>
+ <div class="lead">本次变更以<b>局部修订</b>为主，但有芯片的外围拓扑相对同族显著偏离，建议人工复核。</div>
+ <div class="kpi">
+  <div><b>0</b><i>核心改动（方案级）</i></div>
+  <div><b>4</b><i>设计修订（局部）</i></div>
+  <div><b>1</b><i>统计显著偏离</i></div>
+  <div><b>0</b><i>同族分布迁移</i></div>
+ </div>
+ <h2>怎么读这份报告</h2>
+ <div class="note">
+  <b>结构层</b>回答“有没有变”：把每个核心器件的外围电路切成连通簇，逐簇比较增删与规模——
+  它不漏，但会把“并联加一颗去耦”也记成变化。<br>
+  <b>统计层</b>回答“是不是同类”：把每颗芯片的拓扑折算成图特征（谱隙、聚类系数、簇规模等），
+  在同族器件内做稳健 z 分数（阈值 3σ）——它不吵，但只在显著偏离时才说话。<br>
+  两层结论互补：<b>结构层不漏，统计层不吵</b>。
+ </div>
+ <div class="foot"><span>Accurate · Simple · Fast · Agile | General Test Systems Inc.</span>
+  <span>run 20261114-111941</span></div>
+</div>
+
+<div class="page">
+ <h2>一、结构层：拓扑差异</h2>
+ <table><thead><tr><th style="width:16%">分级</th><th style="width:12%">核心器件</th>
+  <th style="width:22%">变化类型</th><th style="width:14%">数量</th><th>角色构成</th></tr></thead>
+  <tbody><tr><td><span class='tag warn'>设计修订</span></td><td><b>U12</b></td><td>拓扑簇新增</td><td>旧 0 → 新 1</td><td>去耦、交流耦合、RC 滤波、串联电阻</td></tr>
+<tr><td><span class='tag warn'>设计修订</span></td><td><b>U12</b></td><td>拓扑簇删除</td><td>旧 1 → 新 0</td><td>去耦、交流耦合、串联电阻</td></tr>
+<tr><td><span class='tag warn'>设计修订</span></td><td><b>U15</b></td><td>拓扑簇新增</td><td>旧 0 → 新 1</td><td>去耦、交流耦合、RC 滤波、串联电阻</td></tr>
+<tr><td><span class='tag warn'>设计修订</span></td><td><b>U15</b></td><td>拓扑簇删除</td><td>旧 1 → 新 0</td><td>RC 滤波、串联电阻</td></tr></tbody></table>
+ <div class="note">“核心改动”指核心器件或核心链路增删；“设计修订”指原有骨架内的簇增删与规模调整。
+ “删最后一颗去耦”按约定维持 <span class="tag warn">WARN</span>。</div>
+ <div class="foot"><span>结构层 · 簇级对比</span><span>共 4 条</span></div>
+</div>
+
+<div class="page">
+ <h2>二、统计层：同族显著偏离</h2>
+ <table><thead><tr><th style="width:14%">芯片</th><th style="width:14%">偏离强度</th><th>最偏离的拓扑特征</th></tr></thead>
+  <tbody><tr><td><b>U15</b></td><td>16.67σ</td><td>连通分量数(-16.7σ)、度方差(+4.8σ)</td></tr></tbody></table>
+ <h3>同族分布迁移</h3>
+ <table><thead><tr><th style="width:44%">器件族</th><th style="width:10%">样本</th>
+  <th style="width:14%">KS</th><th style="width:16%">Wasserstein</th><th>JS</th></tr></thead>
+  <tbody><tr><td colspan='5'>无同族分布迁移（KS ≤ 0.5）</td></tr></tbody></table>
+ <div class="note"><b>阈值：</b>z = 3σ；MAD 下限 2%·|中位数|；KS = 0.5；最小样本 4；
+  连接器（<code>J*</code>）作为直通件排除。统计层只提示“值得看”，不替代结构层定位。</div>
+ <div class="foot"><span>统计层 · 同族稳健 z</span><span>run 20261114-111941</span></div>
+</div>
+
+</body></html>

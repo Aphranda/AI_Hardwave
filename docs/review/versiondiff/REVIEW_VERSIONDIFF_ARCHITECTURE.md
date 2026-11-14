@@ -97,8 +97,8 @@ s1 校验 → s2 位号重映射（签名 / SCH_LOC / 歧义不猜）
 | WARN | 核心改动、角色重排、偏置变化、“删最后一颗去耦”（已确认维持 WARN） |
 | PASS | 仅 INFO（去耦数量、普通增删、改名） |
 
-`out/sch/review-diff/<run-id>/`：`diff.json`、`diff.md`、`upper.json`、`report.html`、`report.pdf`、`receipt.json`、
-以及两侧基础件快照 `old/`、`new/`。
+`out/sch/review-diff/<run-id>/`（**只追加**）：`diff.json`、`diff.md`、`upper.json`、`receipt.json`，以及两侧基础件快照 `old/`、`new/`；
+报告渲染产物落 `out/reports/<run-id>/`（`report.html`、`report.md`、`report.pdf`），避免覆盖 run 目录内的既有证据。
 
 ## 10. 决策与限制
 
