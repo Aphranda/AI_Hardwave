@@ -160,6 +160,29 @@ def verdict_reason(ctx: dict, verdict: str) -> str:
     return ""
 
 
+def archive_dsn_locks(design: str, run: str) -> list:
+    """Capture 打开 .DSN 会在源目录写 *.DSNlck；导出后移入 out/archive（不删除）。"""
+    src_dir = os.path.dirname(os.path.abspath(design))
+    dst_dir = os.path.join(REPO, "out", "archive", "dsnlck", os.path.basename(run))
+    moved = []
+    if not os.path.isdir(src_dir):
+        return moved
+    for name in sorted(os.listdir(src_dir)):
+        if not name.lower().endswith(".dsnlck"):
+            continue
+        src = os.path.join(src_dir, name)
+        os.makedirs(dst_dir, exist_ok=True)
+        dst = os.path.join(dst_dir, name)
+        try:
+            if os.path.exists(dst):
+                dst = f"{dst}.{time.strftime('%H%M%S')}"
+            os.replace(src, dst)
+            moved.append({"from": src, "to": dst})
+        except OSError as exc:
+            moved.append({"from": src, "error": str(exc)})
+    return moved
+
+
 def write_receipt(ctx: dict, state: dict, verdict: str) -> str:
     receipt = {
         "schema": "wf.sch.netlist-export.receipt.v1",
@@ -170,6 +193,7 @@ def write_receipt(ctx: dict, state: dict, verdict: str) -> str:
         "steps": [{"id": s["id"], "type": s["type"], "status": s["status"]}
                   for s in state["steps"]],
         "artifacts": state.get("artifacts", {}),
+        "byproducts": archive_dsn_locks(state["inputs"].get("design", ""), ctx["run"]),
         "verdict": verdict,
         "verdict_reason": verdict_reason(ctx, verdict),
         "unverified_scope": [
