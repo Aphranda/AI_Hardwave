@@ -42,7 +42,7 @@ M1：把文档与契约从“已建立”推进到“可机检、被真实使用
 | GOV-M1-01 | 建立 gov/sch 两域三件套 | DONE | 6 份文档过元数据检查 |
 | GOV-M1-02 | 契约登记表首版（≥3 条） | DONE | 每条有 clause_loc + code_anchor + check |
 | GOV-M1-03 | 文档门禁 + 正反用例 | DONE | `tools/tests/test_doc_gate.py` 6/6 通过 |
-| GOV-M1-04 | 门禁接入提交前（pre-commit 或等价） | BLOCKED | 仓库尚无 Git；已提供 `tools/gates/run_all.py` 作为手动单一入口 |
+| GOV-M1-04 | 门禁接入提交前（pre-commit 或等价） | DONE | Git 已初始化；`core.hooksPath=.githooks`，hook 自动选带 numpy 的解释器（可用 `AW_PYTHON` 覆盖）；首提交 `f6cb9b5` 通过 |
 | GOV-M1-05 | 契约独立复核（3 条 pending → active/VIOLATED） | TODO | 复核单含证据与结论 |
 | GOV-M1-06 | 首个 Skill（`sch-netlist`）落地并指针化 | DONE | `.agents/skills/sch-netlist/SKILL.md` 只指权威、命令可跑 |
 | GOV-M1-07 | 根目录清理：临时脚本移入 `out/_scratch/` | DONE | 根目录只剩入口、总索引来源、规范原文 |
@@ -67,7 +67,7 @@ M1：把文档与契约从“已建立”推进到“可机检、被真实使用
 ## 当前阻塞
 
 1. **独立复核人缺失**：契约仍为 `pending`，按规范 §3.2 不能升 `active`。需要项目负责人以只读方式复核并签字。
-2. **门禁未接提交**：仓库尚未初始化 Git hook；`GOV-M1-04` 被此项阻塞。
+2. ~~门禁未接提交~~：已 git init + `core.hooksPath=.githooks`，hook 跑 doc/tool/tests（`GOV-M1-04` DONE）。
 
 ## 完成定义
 

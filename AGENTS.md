@@ -102,7 +102,7 @@ sh .githooks/pre-commit   # 仅在 git init 后可用（模板已备）
 - 工具：`tools/tool_registry.json` 与判型表条目一一对应，由 `TOOL-GATE-TOOLS` 校验。
 - 链路：网表导出与 2026-03 GUI 产物逐项一致（`netlist_compare` `equal=True`）。
 - 输入：已按 `libs/` + `projects/TDR8TR/` 分层，指纹基线在 `out/input/inventory/20261113-07/`（锁文件已排除）。
-- 阻塞：`GOV-M1-04`（无 Git）、`SCH-M2-04`（BOM/`VALUE`）、`SCH-M2-03`（PCB 侧）。
+- 阻塞：`SCH-M2-04`（BOM/`VALUE`）、`SCH-M2-03`（PCB 侧）；Git 已纳入（`GOV-M1-04` DONE）。
 
 ## 8. 提交约定
 

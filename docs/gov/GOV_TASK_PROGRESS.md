@@ -12,6 +12,14 @@ Last updated: 2026-11-13
 新条目写在“当前 checkpoint”之后，按时间倒序（最新在上）。
 单文件上限 200 KB，超过后最旧连续段归档到 `legacy/gov/`。
 
+### G-20261114-001：Git 纳入与提交前门禁
+
+- **任务**：GOV-M1-04
+- **动作**：`git init`；`core.hooksPath=.githooks`；hook 自动探测带 numpy 的解释器（`AW_PYTHON` 可覆盖）；
+  `.gitignore` 只跟踪自有资产（`input/` 与大部分 `out/` 忽略，`out/archive/`、`out/gov/`、`out/reports/*.pdf` 保留）
+- **验证**：首提交 `f6cb9b5` 触发 hook → doc-gate/tool-gate/29 tests 全绿；`git log` 可见
+- **证据**：提交 `f6cb9b5`；`out/gov/audit/20261114-01/audit.md`（根目录残留已归档）
+
 ## 当前 checkpoint
 
 GOV-M1 主体完成：入口、索引、两域三件套、契约登记表、只读门禁与正反用例均已落地并跑通。
