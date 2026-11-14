@@ -1,0 +1,3302 @@
+{
+ "schema": "gov.archive-manifest.v1",
+ "note": "只归档不删除：清单内文件消失即 FAIL；内容变化按 protected 判级",
+ "entries": {
+  "input/projects/TDR8TR/Schematic/allegro.jrl,1": {
+   "sha256": "0e9e649c33d5ff90b0bead57431fa25e00f6d401477bf463cf12b67953671d3a",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/AllegroMiniDump.dmp": {
+   "sha256": "4d37efe8ed6a1ea80c787f37086ea38345a15f17ab5634a3fdc4cd3d52439757",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/backup.brd": {
+   "sha256": "fd69b5fa56706f78d75ae67f2cbf4ea758140fb0f04a456540dcce6c1cabfe9a",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/batch_drc.log,1": {
+   "sha256": "45b6349de9c6ccce8487f591a624261b8e6bef788186eca6e0f74609d340f039",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/batch_drc.log,2": {
+   "sha256": "bc0f9d244c7544095a9b4523fd70725ca346765a851fd35405c914a81bf7bc01",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/batch_drc.log,3": {
+   "sha256": "f473a78e1d7519c4891ed9574a731aa02982c05b44121f134bd4aab7eb2eecb5",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/CapOutput.ps": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/dbdoctor.log,1": {
+   "sha256": "fa63de0ea8c8a54b3ffe96a0e5bddd78a4329b747b9f8f4bb86bdf39f099dd12",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/dbdoctor.log,2": {
+   "sha256": "63f7c36439838b697c426b53675859b40c405f710df336699e912a85f26c3144",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/dbdoctor.log,3": {
+   "sha256": "3006f8a300d673ba33523586f4bcc79353f7636a538fba3faf9e61976b3ae721",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/devices.dml": {
+   "sha256": "30fd0c14ca1c799890a1f3dee688ea90d83dd710fc39585e705e017f8e95b3cc",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/ipc356_out.log,1": {
+   "sha256": "167dec8921c9a2d5b24f8447dd47778f3e8a25de4083c93c125d922bed1c0d43",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/ipc356_out.log,2": {
+   "sha256": "0b6e1d6431ac1adb6fbf754ac3488431c023978991c7e0872d4e2287627f590e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/ipc356_out.log,3": {
+   "sha256": "a4ae5d0d7e35cb378503b38f8009e0967bf2ef517f078c67ac60a4fadb7c9bbd",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/master.tag": {
+   "sha256": "2f8725e4ae8ad4b5a8796bbfe6826928c9b6f73bde8e96626ffe46b8640949c4",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/ncdrill.log,1": {
+   "sha256": "cbb6e2894d568c2ac11c6d6eca902342d178d4b065106af4b3f834828a19bf33",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/ncdrill.log,2": {
+   "sha256": "2c17daa586b7c44ca8ef0ba20fdf515533c0026dbc41266bfbb7b9a346128add",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/ncdrill.log,3": {
+   "sha256": "96dbfeec64e568ec27705b035cb2f20aa8f160cc48f023077d63f49666cf138f",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/nclegend.log,1": {
+   "sha256": "dde560f1d1a8faaf85353bcda55e6c6aac214cf5a3115d583c938610506dc562",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/nclegend.log,2": {
+   "sha256": "1f160d4ec316db454fae39ea7d011fc968b46694ca483d1fed5f87d9f70aa0c0",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/nclegend.log,3": {
+   "sha256": "550862fd27057c9421764c434452aa8ebaea6823b2683b8ae32d564155bf1f10",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/ncroute.log,1": {
+   "sha256": "080f7e194b62ab34bdbfb4ba90cca4057dc9362603f523052e6529da331a6506",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/ncroute.log,2": {
+   "sha256": "416c9d87dc42f774d8bdad7f11d38acae84c9a5cff3d3e00fdefa80669da5d7f",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/ncroute.log,3": {
+   "sha256": "cbfd1679d41dda55115a7e1f861ab58d8f51c8694ef11801d770fc88354cf7ce",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/nc_param.txt": {
+   "sha256": "5c5be02c0acbab2d299c6376145cd511bb9a9f5d224e5f666324ea6d5264a372",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/pdf_out_config.txt": {
+   "sha256": "f3366d6665408f01b75308cb7965eb631918196ebaf29c67c4020fc135e85e78",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/pdf_out_config.txt,1": {
+   "sha256": "f3366d6665408f01b75308cb7965eb631918196ebaf29c67c4020fc135e85e78",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/photoplot.log,1": {
+   "sha256": "9316fe2cee467d3ea155670a6d96d036fc2994fd136453066a8b1c7263d9f415",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/photoplot.log,2": {
+   "sha256": "988801a4f5a3b71b6da66f14c41280b8f3459675c4de0f7147138c5121bf47f1",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/photoplot.log,3": {
+   "sha256": "a0315d43b70ac8cc76cfceff9e97bb4878324c613c5f6575f807f0c92bb98f4e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/plctxt.log,1": {
+   "sha256": "24477f4c09d91a0becc112cd6d0a522508b888c2fbefb63587afc216e4638246",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/plctxt.log,2": {
+   "sha256": "22a418fb9d49665e7f577e14ac750bca726e7f608a6dabc70b72f536a4aa7fd4",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/plctxt.log,3": {
+   "sha256": "1395f7291bb6e0665d2dd1b368104c4a610d0129fb1e68c2a314dc177329315d",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/README.md": {
+   "sha256": "9a2f5e8618075c26bcfabd4968118ac9a5f8ce256f7cb94e1519419125bf8f59",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/signoise.log,1": {
+   "sha256": "00eb9b4faf873f755be31b40aaff840e02c3a92d434253294026fb8b3c77673d",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/TDR_4T4R_PROBE_UNIT.DRC": {
+   "sha256": "c57c788317ad3575b174e67e38772c2fd1241fecb3cbb72c7df633c7b21750b8",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/TDR_4T4R_Probe_Unit.DSN": {
+   "sha256": "6115e9ca3c5ff64ed7fdc1e085db9e423f691de2b88bad67aab524ef5dc37e2d",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/TDR_4T4R_PROBE_UNIT.opj": {
+   "sha256": "a7acb5dc2abada5485a8aaa2edcafc08f81ec7f628f2ab31780e136887edf185",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/TDR_4T4R_PROBE_UNIT.png": {
+   "sha256": "0475fd34f53bf4690cb44e7684591075f61d02968679e6bd36fb4c078d800bb9",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/TDR_4T4R_PROBE_UNIT_0.DBK": {
+   "sha256": "4f091904198de077607e53b661710e81e5875a767aaeba7b88f36b34aa901fa6",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/TDR_8TR_PROBE_UNIT-1.TOP_TDR_4T4R_Probe_Unit-Default.mrk": {
+   "sha256": "2c28d45dab1861dda60630611b5354d1aaf125f7c46a4766a9b4f9744adfc05a",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/TDR_8TR_PROBE_UNIT.BOM": {
+   "sha256": "567edc736f54823968b99bd7cadd3b03120a449540d0443b82b0f205b054609f",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit.brd": {
+   "sha256": "5329fbc0d8ec5b4131d5e95cae136031875ab9e93178203a2e195da53ad00208",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/TDR_8TR_PROBE_UNIT.DRC": {
+   "sha256": "7859c7cd80f6f0eb998274f9a46a7ea0c4bc0a61dbe102008389c4032883461a",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/TDR_8TR_PROBE_UNIT.DSN": {
+   "sha256": "eaa0cf9a27b50c2e9e72e274ff89cb451f76b5ca50885eb8d86534a031ba2f90",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/TDR_8TR_PROBE_UNIT.DSNlck": {
+   "sha256": "205d000aa762f3a96ac3ad4b25d791b5f7fc8efb9056b78f299f671a02b9fd21",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/TDR_8TR_PROBE_UNIT.opj": {
+   "sha256": "5912b954e7830f4d35f57f523098f0e0bbf2c969bcc24de10033bff5a8e41842",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/TDR_8TR_PROBE_UNIT.pdf": {
+   "sha256": "84c64ec86ea88dbb1033a3ec8fba2633bb339a06441bcc3303513e0e8b807e5e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/TDR_8TR_PROBE_UNIT.png": {
+   "sha256": "a2ce7418422579244c633e57fc632f7d04bdc2054be529d10b981b3c309d2705",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/TDR_8TR_PROBE_UNIT1211.DSN": {
+   "sha256": "e384e642402962387db7ff0332c4fcbdccbc0711ef94ae39010797beaf0416e5",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/TDR_8TR_PROBE_UNIT1211.png": {
+   "sha256": "f39944deb5ff51ce9ca1d2f0e6886d14a59822088248b2cdb6ddf8e350eec404",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/TDR_8TR_PROBE_UNIT1211_0.DBK": {
+   "sha256": "865880c0d2344840d84576806d7a05d58dbc673ff3699ff66515a44d514633dc",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/TDR_8TR_PROBE_UNIT_0.DBK": {
+   "sha256": "4526500fb63faea172e5a074aa9e3e8c8c4b81bc9a5afe1970921100c719da83",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/TDR_8TR_PROBE_UNIT_BACKUP.EXP": {
+   "sha256": "b345c9b2d6f0cef0f62ce9a1661c6374cef1bc4dcdc0ccf22608567c9174beba",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit_channel.pdf": {
+   "sha256": "a0a82449120c54c21cee6bd403bfb2c0e0d07dc4c3aeffe4799474d929ee2c1e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit_clk.pdf": {
+   "sha256": "f4c6b895ae16223f762f8938a641be9013fd0c1d236d2758c137ce5613362d20",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit_interfaces.pdf": {
+   "sha256": "e8b86c22800bb05ddf48704d3cabdfa40057712d554bb7e7a3cad01ac96d3e9c",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/TDR_8TR_PROBE_UNIT_NEW.EXP": {
+   "sha256": "0923438df36d5000f853b0cebf82879081d830d287223a967d63f8d55640ca20",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit_pmic.pdf": {
+   "sha256": "cf232a4d297ff633230c8ae1d8a9de8f550e9dc64e5cd05093a0a8a2342e4962",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit_SCH.pdf": {
+   "sha256": "15ce0600fadf8a4f17c070f0fcf3c561765e9d85fa111263d7e2db0228b7f7f0",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/TDR_8TR_PROBE_UNIT_Searchable0421.pdf": {
+   "sha256": "b4a85883272021e7fd3921f0620667d85c5380f49478dcbc64f4b4cc5f5c7919",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit_storage.pdf": {
+   "sha256": "b30327af250086ab4d77a9ccd1d9ba03c67722ad684749ba2f8aa28a072fa7dd",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/ad4080.mdd": {
+   "sha256": "4ee5151febf15272d3c08cb1dae73f44c9ce30d864e5d3eb77010129a3226fa5",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/ad9508.mdd": {
+   "sha256": "875ed96eaad258528ddacbccc2883847fee6585e811595ad1f5b5d154c049d0a",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/adc_driver.mdd": {
+   "sha256": "213aa958ab82222c09bf9673ac24bb9209e8a0b12ffabedf62e8eea57d23e244",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/adc_ldo_c.mdd": {
+   "sha256": "d11c208c11ab771a1865982e25046d3da135d2a7190eb9aa25b78774f201b473",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/adc_power.mdd": {
+   "sha256": "377e47594ad2e12994cfa12e369a5408ac2156f955fca00a4cb011d37388bed6",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/adm_delay.mdd": {
+   "sha256": "52f0175d0f324803922a113f7fa4313aed91840e9da6db1bb1bbd55439aa3c1c",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/allegro.jrl,1": {
+   "sha256": "e66af25b6c7cc5a9b0b4c47fcad3b4af4f6ca8cda17c7be1552d6a6ee435ae40",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/AllegroMiniDump.dmp": {
+   "sha256": "6f2674b477d59a6e37f0c5969a858120ebdb239838cde61cb379afb86ab84e9f",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/allegro_24.1_S006_4326263_AllegroMiniDump.dmp": {
+   "sha256": "2cefac2fada18e24b82dfaa459689b8c26fdee41c84cb58e5de5ecfa3e5f706d",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/allegro_24.1_S008_4387554_AllegroMiniDump.dmp": {
+   "sha256": "d0160cbd79cb3f1a9ff5733f50fb9a643bab442f41645b82f4ed5c78664e2f5e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/allegro_25.1_S010_4374085_AllegroMiniDump.dmp": {
+   "sha256": "e919ef64a35478805f71e90c5732e768b7c5511e745fc26c63eac7ed8b89a0be",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/anti_fillter.mdd": {
+   "sha256": "7b1e53f7d61ec7ad5818fdbb1da2a62bc682215fae23739172e59d6da1d27ef0",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/backup.brd": {
+   "sha256": "a48d0954f08d3a20d76098a4795398adaee541707b6815dab352d996ccacce43",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/base_vref.mdd": {
+   "sha256": "11181c35e3c6948447a9d6b4e6abb48985934393e5b2fe8fe986a1a76362ad98",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/batch_drc.log,1": {
+   "sha256": "37d33f2155e752a16e7cc3a9778340a6e8e111e4bf15d2330d87158d3c14337f",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/batch_drc.log,2": {
+   "sha256": "688478e10e470e711d90043be943e54871912ef937f5a584761b103f6c114f2d",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/batch_drc.log,3": {
+   "sha256": "05b96657e6c75881840a1c2570797ae7309444bded15b77458a857a091e7009a",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/BBVIA_L4.qfnd": {
+   "sha256": "41d89e5ac571d5f86510c0807bff451c40328ce4d1c9baac0393034ab7e18ea2",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/BBVIA_L5.qfnd": {
+   "sha256": "ecbbe189dda3b254eb1996a88d360156b30db6f3c979d07985b0d00544bee370",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/chipsView.dat": {
+   "sha256": "628db55443f38930406a8204039471358dfe38bd392e236198de83395cf6b4f5",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/chipsView.dat,1": {
+   "sha256": "65638e865743ce5db735ced67bddabd7927c77c13baae770efbcfbcfbb429db2",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/clk_in_rc.mdd": {
+   "sha256": "e42de9a127dd52ee89c0937e246adce556229a94397518a0fe4a434101d8f3f3",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/compView.dat": {
+   "sha256": "f7acb979e4413b6383b957bc86cf514ca2081a320d288bb68e92ce18c12db9b0",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/compView.dat,1": {
+   "sha256": "dff5708917818d5b03f18f9ed99b363d4f42ef48bacff0b4962ade10f3492b9d",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/dbdoctor.log,1": {
+   "sha256": "6227bde4b442ba6d7e46050adad7e87c8fb1a45174592aea226da948020a0b77",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/dbdoctor.log,2": {
+   "sha256": "52d2f61171bfe19b010b166cb6189135547f0d2e297302bb70bdbd2f57d3ef4e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/dbdoctor.log,3": {
+   "sha256": "5d29b657986c4e4fbbf3068ff935b15f0446a18544597a79e9f5360c73e8f74a",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/dcdc3v3_pwr_mapped1_mapped1.mdd": {
+   "sha256": "5103918de06aa981feacaeff8d0251edb8539ac541af2846047f40b3a424934a",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/dcdc3v3_pwr_mapped1_mapped2.mdd": {
+   "sha256": "15f533119baea35785f64cac105740c057e69a8ab408c2c6b630f5d084d52f0a",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/dcdc5v5_pwr_mapped1_mapped1.mdd": {
+   "sha256": "b8b28bbf4bb98162d008513d9d893b76d3575d43d57626c2c4003a1f3e028627",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/dc_power_in.mdd": {
+   "sha256": "3d6fad8c214439d1a9b5d01da2fffe463ffecae5211dbb74efaa8133ee4fbf7a",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/devices.dml": {
+   "sha256": "fe98491eb761e1f4b6e23ce409c670bec61b7667cb54c42a9400cbc9fb3b45d8",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/devices.dml,1": {
+   "sha256": "c247127d19069797120ba13e29155fd64e196eead17b7f9f2bb677f090fcdea6",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/dig_fuse.mdd": {
+   "sha256": "e11e8a567f114c07128f3cfcfbe1e7bc0cab57a39a17fbd04e7970ca7efb0397",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/dig_fuse_1.mdd": {
+   "sha256": "0dd82f0db31edd9916b805cea48bc0d993d1d590136fbdd44b7db9e4e5410364",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/downrev.log,1": {
+   "sha256": "2c2bbd4dc5b3afb5b80a3c207aa4dc25eb87166e18a58df6b8a2ccce1b749688",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/downrev.log,2": {
+   "sha256": "d2635f5fa898d8d36e21991d5c7f1ce94593b413f993e9d3c0785dbc69ff6995",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/dxf2a.log,1": {
+   "sha256": "cbd0981e1f55c92b12d437901ff7d070b291eb106f3b58c11d54aec15195156b",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/dxf2a.log,2": {
+   "sha256": "69170561e5092027f78ab27c01ecef2636d0a102c5c54390d52256e62db5b4ec",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/dxf2a.log,3": {
+   "sha256": "c726a9b1f73045afef540350faaf6a86e435397354b931b4ebecfdc5a30e81a0",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/eco.txt": {
+   "sha256": "5a5902cdff789af0fefc9c78ebcb654ae7ac6582a05112fcec50a4d53e43c450",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/eco.txt,1": {
+   "sha256": "5df41371bf4ad863cd1e80089dc70e3bdf24505d9c1fc393bc06a7f25194a01e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/fan.mdd": {
+   "sha256": "53c1ef8f64999521223f774811cebd511698a08c2a2a9f29d4df07b3e5ec9512",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/fillter_ref.mdd": {
+   "sha256": "e029a1c30ce323b625070cf572ff1bc61ee62c3a71836295450a0371ee3a0e9b",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/fpga_core.mdd": {
+   "sha256": "1700af263bfd5e9d6fc8463ec1386a6c76e764abd9faf077b935c716a3f06749",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/fpga_core_mapped1.mdd": {
+   "sha256": "b8b46c44c3771421b4bf3a3eb8c3117a93d85bf7f2b7789b1f4f1adda4c7db97",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/fpga_xc7z045.mdd": {
+   "sha256": "be854b104d0b55750f65ecc7739e0a5ad28a7708df89bc9bc0af8ff57ccd30bc",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/ft2232.mdd": {
+   "sha256": "85c121ad9b2de24116435a84208951c83f3decaf66fdbd5cfbd6ac0797668ff3",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/ft601.mdd": {
+   "sha256": "66eb558edb2304a49b3ea29b85f3c0479b92fcfa66c5ebfa8febc4d3ac8c25e0",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/funcView.dat": {
+   "sha256": "243da59f6b62acc2f9acb6a81f1f71c367b9bb4b2ad955ca2e3812d08da6a56b",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/funcView.dat,1": {
+   "sha256": "33c732d077c2b4321679f0d59195c0833cf7114db3ea56dfbd32fda8ffed78a7",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/genfeed.log,1": {
+   "sha256": "c14d90e30593356dbe3fac157df2dc4de001a6406630f91dc3e8c59d4c174b26",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/genfeed.log,2": {
+   "sha256": "9f862626231c5e457d05e08a643aaa1cf4b80324f9670d8d3b887d30e0400b27",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/genfeed.log,3": {
+   "sha256": "7d88aa968d7beb2d1e49e34e139880d16cd146b666b1b65cc29e8a4ea05cbdb9",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER.zip": {
+   "sha256": "e3847da10a162d798d2b108f70565f5ae7bac3b47d556aa261c946eb479c1399",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/interconn.iml": {
+   "sha256": "1b95bc239a8d5480129982de6a1e0bde8cb7f4106c9c89c9a52aca16da8d1ddd",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/interconn.iml,1": {
+   "sha256": "69fb7690d8e57c7b2d3d745303d72815fc75652e6efaec15692133e18be5a27d",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/ipc356_out.log,1": {
+   "sha256": "ad28f37c02609ba217ef5c6b0cc3ed521d5e847fb2f0321a4639942c3ddfa2df",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/ipc356_out.log,2": {
+   "sha256": "edb1ca4bc55916ac6d49d71de938b49b5aaeb56f7da7e7018e84f7e7a5497a6f",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/ipc356_out.log,3": {
+   "sha256": "c242861bc4044b39f5839e661c59d80822f7bb91677c225bc68e402491139e00",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/jtag_3v3.mdd": {
+   "sha256": "a90847257c9912f80f5e98933f2cb78e54a460d906e4ade2d7427d70bee90cf5",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/last_import_time.txt": {
+   "sha256": "402c364b93984e86ce908f58d2b074685e003efbccaae7317315d30a5015691c",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/lm3880_delay.mdd": {
+   "sha256": "ad77d29f01433084423c8afbfe9505a8ae9417f94171a231364aed0145704141",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/lmk01010.mdd": {
+   "sha256": "d99b8d0137bfbde4b74d29b0b6c89a9503cd4bd6ebd2afb9812ac5af5b19eb7f",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/lmk01010_mapped1.mdd": {
+   "sha256": "69d8f17e3df84c5a193ed540e7853fd933b677efb3665ec3ff0cdd9df9332021",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/lmk1d2102.mdd": {
+   "sha256": "b3a701bbd3f1c013901ecc4eb9f441aa8187c6fc3d931441f9f417c527d9ff4f",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/lmk1d2104.mdd": {
+   "sha256": "60bede08b16529265cdcb75c4782cc72e193a8289e11615bc2b44af1a1c1accc",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/lmk1d2106.mdd": {
+   "sha256": "baf4e4056e240c9672c5fadcbb2864e81dfb096251a988621c1cda7d0cf3b6c3",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/lmk1d2108.mdd": {
+   "sha256": "a9960b3f0db7719466d90419727c050d1025bcd0640a273a4af53bae78b7f1db",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/low_noise_n3v7.mdd": {
+   "sha256": "675fdf7a1cb0e8371eb3161e4075e846aabad17de3131d58c9475ba389394ddc",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/low_noise_n5v.mdd": {
+   "sha256": "b4c3880bc3831c161e8975ec41c7830263c1f7c0e53b0baa318a825171ba923c",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/low_noise_neg_pwr.mdd": {
+   "sha256": "8c2d7abf2d9699c9c15d95fe4582255e9b4777e12ff1bccd5e1dd1cf59e25111",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/lt3092_ccs.mdd": {
+   "sha256": "6577db8dd8233f8faa0cf82093396332e16534955b65ba6f7888cb5ea64adf2c",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/lt3099.mdd": {
+   "sha256": "ef415b345abb811cb3f31ce0231dcdb448cb24466344e3185813adb7b0811f12",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/lt3099_n2.5v.mdd": {
+   "sha256": "68fa2f9c5817c2208ca0056d51fa3ad2d68bf7d4174d21ca7df8405c252d5b9f",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/lt3099_n5v.mdd": {
+   "sha256": "30e4c64507cd5a811a06a193bfcbbef841b18a56a7b0a43b3e2452fc9ec9b4cf",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/lt8640_mapped1.mdd": {
+   "sha256": "95bd9acb7795bcb72d92e9230cf831c612c357d7cdc2296f832840d0eb59eede",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/lt8643.mdd": {
+   "sha256": "66dba337cdefbbed0763548a63c16db1bc564c173a3de91cda62043d58cff53e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/master.tag": {
+   "sha256": "2f8725e4ae8ad4b5a8796bbfe6826928c9b6f73bde8e96626ffe46b8640949c4",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/nccustomization.log,1": {
+   "sha256": "7b62d9a1675a30b993437ffcf534f0b6bbfbec8a44a77f03e19981fe19d04c33",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/ncdrill.log,1": {
+   "sha256": "799166234cc9f3d57ecc88ef0338878a34c89a130cb683310b3bb9d48fbf6bf8",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/ncdrill.log,2": {
+   "sha256": "d726b5e27248c31523485989c6eca6bb381caba3258108358d40974a9a0805a8",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/ncdrill.log,3": {
+   "sha256": "5b9402209383b027833c1c3967d7d6d42018fbff85a1e8081135f855148a1dec",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/nclegend.log,1": {
+   "sha256": "b55050083710bff4323458bdd201fa9c6f950a6defee19068e363850800781d9",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/nclegend.log,2": {
+   "sha256": "b093e077eb31fc4d050016d6d9a33d6c971bb6d09d4666769461235d5ca56c07",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/nclegend.log,3": {
+   "sha256": "41a1c57fad8ea0bf0af3be324548ff93cdc7b01729faceffa7b659a55b3738c1",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/ncroute.log,1": {
+   "sha256": "d67e6172967d6c2a118e2255da5a6563767f25807769cabb65f3b28457d4fe00",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/ncroute.log,2": {
+   "sha256": "c918162947d74fb28244412ef6e5d48b1f65ab5abc1da62c4a511f19d2cee08d",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/ncroute.log,3": {
+   "sha256": "b6de2a5161d0030c1d11fd05436151ee5932e2cb33892f61158ff63c9c1e7b8f",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/nc_param.txt": {
+   "sha256": "5c5be02c0acbab2d299c6376145cd511bb9a9f5d224e5f666324ea6d5264a372",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/netrev.lst": {
+   "sha256": "2fa7bbc1eac17d6d8b4145a15fbbe61f78da6c66d9de003c177a264f7517e83a",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/netView.dat": {
+   "sha256": "b98f49880c811ab9a6e3ba2be8782d0274921c7cc17c48c3605e7190545e2c5e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/netView.dat,1": {
+   "sha256": "eca4f873f4f2121af245f578dd5af384e16c8cd0c103e81c28efd995e099ff63",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/opa_gain1.mdd": {
+   "sha256": "6fde8a5567fa2bf8e73426599cd35aef6600bd6048ec8cea372c06a2e7dcdbd9",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/opa_gain5.mdd": {
+   "sha256": "aa5fd810b954602b5d579fd72cd85c85cf4ad10f07973ab6f25c4edae0c7daad",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/padstack_editor.jrl,1": {
+   "sha256": "276e0283d2f415a8f421ee453a22788797ec75ebd282b338b4bb81a5710315d4",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/pdf_out_config.txt": {
+   "sha256": "f3366d6665408f01b75308cb7965eb631918196ebaf29c67c4020fc135e85e78",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/pdf_out_config.txt,1": {
+   "sha256": "f3366d6665408f01b75308cb7965eb631918196ebaf29c67c4020fc135e85e78",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/perf_advisor.log,1": {
+   "sha256": "fe8de605b56670e65c36d8e16138c6629c8e63801850096f1e30ce998452d45c",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/photoplot.log,1": {
+   "sha256": "21e96dd6d0df74c50c44369eefa9b6a9027a67144fe1c7a7bc4e32a68402a95c",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/photoplot.log,2": {
+   "sha256": "83ecbf120eff5e0d0451d68c56cf00722e29ebcbd6da45ee6bdbb87a71cb1711",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/photoplot.log,3": {
+   "sha256": "e06a38b8098370d3fb54fb94467dd48635bd2c1a067fa8703680e2be6409785c",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/pinView.dat": {
+   "sha256": "e6979928d825e2c9c0315d106e50b974d8cea428ee4d2e5eed75f6b57bc0aec9",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/pinView.dat,1": {
+   "sha256": "dfde8ebde665e4f2ad702924797bf7b405148d817f90c34da45d9c2f26943ccb",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/place_txt.txt,1": {
+   "sha256": "9570e9e7269be599e34299d75d8a6a4b9089688e48cbe5b67f684b97d01aa43f",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/plctxt.log,1": {
+   "sha256": "5dda797f63dafa44a768f49d407180324668c3129d7ebc81a576a7cb9ff3dab7",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/plctxt.log,2": {
+   "sha256": "b9f7c18167cdc78348048bf7ea1919a62320b82032d4425661bed4979a8efb77",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/plctxt.log,3": {
+   "sha256": "1b5f508bab98202f1c5d007c8cb46968f644878ebb4959e9c716e1ea8cfeb8a2",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/power_sw.mdd": {
+   "sha256": "004b5b16da4afc06ff5406c80579ba34fbbd586a1519286fcf4a09995fa04036",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/probe material.cmx": {
+   "sha256": "0061559e1f3729240e5b46d927da24717fdd9ab08f9b5151e69cad3cc4b73aab",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/probe_ch.mdd": {
+   "sha256": "9108ca5256afcc88740751c023057ba6538e9aa1accaaea84178860864f8a494",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/pstchip.dat": {
+   "sha256": "85d0ed064ed460fcda8a65927b5ab019a6f50e4b6c19eef0955297c4bbb89a0f",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/pstxnet.dat": {
+   "sha256": "034968848798531d968d7aa647905452ff882d728734bd71e727f84baa8b2320",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/pstxprt.dat": {
+   "sha256": "7f28a2fb9637e3b774bfa6e333797ba703c2a4ac4401fef15604dda19342a90d",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/pxlBA.txt": {
+   "sha256": "f812f2111645c6bba5b39304b84fdee369ac84eb3516cd1fb56520fa56bd77d2",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/quickplace.log,1": {
+   "sha256": "9bb54b7cef6e262134e3c779884dcbce94d0b122a57f6fa2fdf365dd065a0722",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/quickplace.log,2": {
+   "sha256": "be51c72db01bf8f471b277a5afd1fe487d786f7b205b68ec71bd21ff10197052",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/quickplace.log,3": {
+   "sha256": "20acc0f513873f6344ffac96cf6caa2980d25d92d283084dfd08325a6a271fb1",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/refresh.log,1": {
+   "sha256": "13026fb9dcff6609a5344fa8503913a7d329ac8df9fe72716539e6be55526566",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/refresh.log,2": {
+   "sha256": "ce10dbbc8de95b8e862fe1b30783ded17056241f410e0c3b61a5c56cc8511639",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/refresh.log,3": {
+   "sha256": "77434df746937459ac8fe005f3ecbb1ea536356f33701ec742b7389e5d75aa3c",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/rf_line_mapped1.mdd": {
+   "sha256": "de4242089442033b27f969bc75f054fe5119ab2dbfd9074697d25f26629f26ef",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/rf_pwr.mdd": {
+   "sha256": "8c9605ad21f9146221f4f6c9f19af1b4d444ab75edfd2294b03a5ee3dcbc41e8",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/sfp.mdd": {
+   "sha256": "0814c73eba2962bcb83c448bf0a5cef3da2df3249076560d577282b08293083c",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/shapes_without_nets.rpt": {
+   "sha256": "1c89b60c69e5b4a67b87f2bb3bc532723b56735a0c54940a650cf6fc49456000",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/shapes_without_nets.rpt,1": {
+   "sha256": "66a86bdcd7d53e59b4d3c539409514d12953ad3bd9a5e7d861520eb36aca9543",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/shape_islands.rpt": {
+   "sha256": "5295e3f8244c307066ae13d7eb3e5fac61c602147917169ea229f5663b36356f",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/shape_islands.rpt,1": {
+   "sha256": "149df01c0089d90d38899010395038c00c90e8acdbf24007b11e8b48cc15585c",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/shape_state.rpt": {
+   "sha256": "200d1226929ef726a54ed34b7aea740f1ca9c99871d24955272997d2bc43f620",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/signoise.log,1": {
+   "sha256": "355c521644569d94d0190e3ca5abdf8a4b2232a11df976541c0f1f0ad2c5c85b",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/signoise.log,2": {
+   "sha256": "310cce9fe189f9112955498afda879a7fbe82de4665ac0b14b745c333722161b",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/signoise.log,3": {
+   "sha256": "310cce9fe189f9112955498afda879a7fbe82de4665ac0b14b745c333722161b",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/spi_res.mdd": {
+   "sha256": "34854fb67a12f1e9c3273028fc70426dadbf61ad4fd9396f0f93c727be675191",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/split_plane.log,1": {
+   "sha256": "bf0800f83ffe133928b25c0dfc798659ead3fdfff7e954ee1029a2aa24a12cf3",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/split_plane.log,2": {
+   "sha256": "2d408081b6aa36a867cd1bb937cf9488043d1382bef264554ed026dd25e3427e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/split_plane.log,3": {
+   "sha256": "a3bf589f82925e0de42ca27d90d58ec01427844070b1fdaadf8023bbce667ac0",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit - 0110.brd": {
+   "sha256": "f5707a9644ff99114665a66070c717dfa50b67b52429904f48eae16beb4ea4af",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit.brd": {
+   "sha256": "b2f56dd63ffd67e828c141f5efabf24205acefc47914232b5a8eecf9c6582493",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit.ipc": {
+   "sha256": "d9a731ad000235ad0a4143663de725c38d454272e1a5d04a6e82813b61c560a2",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit.pdf": {
+   "sha256": "c9cb23df46731c17e028c1e1ef86ef5d93dbf4fd75e2de04394b5c7a4b7e7641",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit.SAV": {
+   "sha256": "16b19f12fb320e6896c81585534cf58ce12b1f39bf314f47ac4fb63a3f6d1212",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit.step": {
+   "sha256": "4781bb07107ed20162e47953c9fa138f167de8119a85a9f22d3f4bcbc108df2b",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0104.brd": {
+   "sha256": "40e24da1e162d0013f715527701ffa637eaeb279bd446c5de8168a8591e9cb3c",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0104_1.brd": {
+   "sha256": "b23bf1a7cfd8221b267d5744218ce4c3f4746b69069b0703e928d27f872524a9",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0104_2.brd": {
+   "sha256": "be26af0a537254a786b0125956eadd9c1aced17dd3eefa099a9df76d3d0e7c82",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0105.brd": {
+   "sha256": "17185d20ba489594baa183ecfbc15fa5be4e292c9fbcfff265440826214e3365",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0107.brd": {
+   "sha256": "2c9fa1456b4ea0e8553dfb4015359d499f5414bf186221aec9a203e7a1c080ac",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0109.dcfx": {
+   "sha256": "06bcec9c8d58dc79c4c134d6f86bde8df902bf549c3232aba647ead73aec81f8",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0112.brd": {
+   "sha256": "b82f905a444535f95d6aa5d8e6a6e67241fb6dc8d2df55b7394da32f6178eb74",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0113.brd": {
+   "sha256": "dec25f99a136980682d740010889417c4b932898ac529c4d21652797655112a5",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0114.brd": {
+   "sha256": "938407746bc59f03f940321d2ee3d16e5958fc9e375337f3cbece69aaa5af52f",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0117.brd": {
+   "sha256": "8eb0cc406145d33bf19d75af2412091c0c72bc02c6f27332deab7165511e1178",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0119.brd": {
+   "sha256": "b501a991fd204110349f776645ede471eb2e20f1197b4aff92115d07b588b82d",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0120.brd": {
+   "sha256": "bfd8e261a751521390899aea2390fc3043261049f3197664e63b8a5b8a420603",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0120_1.brd": {
+   "sha256": "587e2d8baea693f84e2c642af6b895a9ad6434ccf9f541f7a832364bdb0699dd",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0121.brd": {
+   "sha256": "0046a5ad40c236a31d33f0bf29df42a6824288eced5b23c3d013948b82a4191f",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0121_1.brd": {
+   "sha256": "b3d32915a9103a386caec359ddd9b95dead08f51d56eb02ead3868926f6b8d36",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0122.brd": {
+   "sha256": "a50b6bb54ac83b42bdaeb8240fcb4d39494ccf5a3c7bf669a826804f763129f1",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0126.brd": {
+   "sha256": "c718f58a87ad7502bbd57a40b0946f54705489db1eee108f044a1d31f27a3d1e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0128.brd": {
+   "sha256": "589e261b03879808b8b35f1abf34f01446f9ff3b24ec3bd99b11a52fe668f7a5",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0129.brd": {
+   "sha256": "a6cdd6b5eee3114e3edb7dae3e9e4483af4511d3ec29911cf550b864c17fc985",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0129_1.brd": {
+   "sha256": "8515a780bda220a42cea2996ce8d7da085f90712abdd28cffd4b918ca53c98af",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0129_GND.brd": {
+   "sha256": "b65eb6ea7aabe72452d6c72ed1be04d37bb06bd3943bf268efd4b74f0640b52c",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0129_GNDOVER.brd": {
+   "sha256": "7ded740bf2856da199b387eb5e181e7f9d74714926ff5b8af84edc40bc6fa35a",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0130-1.brd": {
+   "sha256": "ad2b501faf61dda1483da62dbdecfa668b55abae983dde9509656d3c09114e70",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0202.brd": {
+   "sha256": "082dc53b7e985e435f0f2c8f551e4d90f2c1b233e05ca865c023fd8bf4fba23b",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0210.brd": {
+   "sha256": "1deef2125a45e67cf7aabdaf176ae79ffccb422b8e97e97ee42a7da1a5c8fe6e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0212.brd": {
+   "sha256": "f2178ac7ff2e72ccb32b67a730836be6684a429560f472fcd2950d5332847110",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0212_1.brd": {
+   "sha256": "c05ba72da13f511fa459fa322354b9f69300ca8cfab1cb3c73ddd1a11b892401",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit0212_F.brd": {
+   "sha256": "17028af79dd0008a543365e408b2ab615f5f61d5a5b0e3e5d09410f78754a736",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit1218.brd": {
+   "sha256": "a32479e595cc10b19dcf649d3eae60107b42e964bbffa742bf30abc3b42ab234",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit1223.brd": {
+   "sha256": "b21e8e2f0a76eb371496fc179b7abb2a1096c474aba77a55ebc6ce9cc9306636",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit1224.brd": {
+   "sha256": "6bddad66b05e88db9b0c7864ad2ccb664b8674dbc8dedb4f8c28a492ccf0e0ab",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit1226.brd": {
+   "sha256": "3d11f7abd298c14769ffedf802f27113c6044498f4792a6ba8a8512d5e115774",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit1229.brd": {
+   "sha256": "92a9cad69942728833af9ab9b0b8c6651c93b9c159af964b9b569ea3ad28f971",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit12291.brd": {
+   "sha256": "b2c8c74d297cb988db74d79ade547e477aba74711b34ff34e44005bde5632e12",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit160x100.brd": {
+   "sha256": "737e8951cb19287b6b34fcf5e9e3b5a400d07e87d13f9659356074dac5029bbb",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit_0202.brd": {
+   "sha256": "62f674463dff99fb0b1e2def5a2130dd723618e8b77873dc59b9a8d31f7a9e81",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit_ANA.brd": {
+   "sha256": "cc429ec07f82ebee8cd86dd5d6dcc8f4b823c459d2b50880b5154bb3bfce420b",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit_Error.brd": {
+   "sha256": "7ca808495dc5d46f28693bb32f567734f16730a16c26dff685a7db8c0eb1f9d7",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit_tdr_8tr_probe_unit.json": {
+   "sha256": "308e3ca769bae4f832494bbabf6b6262afd1edf81d504341f56d88feba3303a9",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_core.mdd": {
+   "sha256": "4d532a3e0bde3af7e7d0c2551df52357a135f42b8a56781dde0b710d090afb96",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_pd.mdd": {
+   "sha256": "11a29ccd2094db63364bd349b492e2e5318e3332ce77fd6a72d2dfd803bba38e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_src_c.mdd": {
+   "sha256": "287928d0a15a6f109aab71c12ee89429a4d556820d59a9ca6348069416b617e5",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/temp.mdd": {
+   "sha256": "1e6a4f0edf6d99e70dc9ada9840f4360e5c54e7ad065d4c8f859fac294d6943b",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/TEST.brd": {
+   "sha256": "ec152c6b50279c09d8a9d819164998f60aa069fbf41dfea499fb69aa8e20e0f0",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tps63710_mapped1.mdd": {
+   "sha256": "705f04ffb953c929d7095027561cae99103145ebb3a0f7c3b8746134715b510e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tps7a94_1.5v.mdd": {
+   "sha256": "2de53adb52320d583659abe23bfa6be3156e8aae7d703ba80994e0b3e7d97b6c",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tps7a94_1.7v.mdd": {
+   "sha256": "4b3a123b2272c6d355b7d0bd797ebda6f09d53c8c454b7e6ca1a4a714c134f51",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tps7a94_3.3v.mdd": {
+   "sha256": "3908aebdb8eac22f6a8ad18ac81a35a70eef43f9807b6ae51d5d3f311caf2858",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tps7a94_5v.mdd": {
+   "sha256": "d6014e082f9090f9bf57ab9e2fe7e3c327f841f67b44f5017b9464f620116073",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tps7a94_mapped1.mdd": {
+   "sha256": "12f076102931873871576fbdb7d6740c26af3d1bcdf882ea791c7357f09c30d8",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tps82913_1v8.mdd": {
+   "sha256": "4395513c13b310082cdb544c3f0b9f3f9388a294687ce8a6a681877a33f19983",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tps82913_3v3.mdd": {
+   "sha256": "510c6d22981fc96370aa0f21bbb1079fff4e3e8c358b6aaa2df7af7cfcd723b1",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tps82913_5.5v": {
+   "sha256": "4d491b790ef62451496d00388a08bcd01b9f293d77763a4d4667346aa2307b9c",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tps82913_5v5.mdd": {
+   "sha256": "ee51157c1e4ec52db255e85178d2ab65b2ecbdd7be393ae8f70b4ac1a3a8583e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/usb_dig_fuse.mdd": {
+   "sha256": "bc181a8ca091cbeee25cf0f359a66576d6018f8046f450d1d54bc663a54b5f3d",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/usb_power.mdd": {
+   "sha256": "ed848f7de5ada09e43e454f5718f5bf28a2aa22a4f926a275a84f43aa3ba50c0",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/vin_dect.mdd": {
+   "sha256": "b9e43e6f19e101350751b4b5403144c6fbb937d8e58966974a6437f56dcd10d2",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/vref_buffer.mdd": {
+   "sha256": "099db24ac039a4e1f802032d22447ac620fd1c74bc50d6d60e72e6bd17bfc49b",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/vref_delay.mdd": {
+   "sha256": "e04d03a645779934e8b20aab96d6ceba76ade6b327e11f1db95788f6fefd1067",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/vref_en.mdd": {
+   "sha256": "18a19cea238cadb1523352e6168d76c3edfd935debc162d78901b4401dab541f",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/vref_out.mdd": {
+   "sha256": "5ebdf2023574d79adf0e52da2c17d00b75b6e3e825b1f9d97d60c7d330b16e04",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/art_param.txt": {
+   "sha256": "05a172774bddd16ae6fd52c785e8b02a4bcf603e7fbeff72de9068565da4cb85",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/art_param.txt,1": {
+   "sha256": "05a172774bddd16ae6fd52c785e8b02a4bcf603e7fbeff72de9068565da4cb85",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/ASSEMBLY_BOTTOM.art": {
+   "sha256": "f5bac8aa03860136cace55caa09c02d470a0e4ccd9fc57d81870d317af7e2bd2",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/ASSEMBLY_TOP.art": {
+   "sha256": "d56af119d5cd0be400ba46c9fd9cc2a8e3445c09e8481c8c5b22763e266d5b31",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/BOTTOM.art": {
+   "sha256": "6fcbcae5c602a6bdc7cf6393c59b35b9b8ec1e2c08a1249a5b8216af0f8b2d63",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/L2_GND.art": {
+   "sha256": "ae441553346676f8b6a1797f2e51aac0247ba2054ab8169e84051366d3221c46",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/L3_HSL.art": {
+   "sha256": "480f22ad03b6c0bdca04d493e9c5e7c7519eaff01e63acf24f9c7569ab651000",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/L4_GND.art": {
+   "sha256": "c52d339787fb130dd11be5bed157cd24f6079b0c005e465c6ee291a5dc8ac9ba",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/L5-PWR.art": {
+   "sha256": "06621c9ed90f1c34c78f25d36c7899e68c4f21ab2eae3a51640d3b4fe8303748",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/L6-LSL.art": {
+   "sha256": "f03e641430808209e631b32719fb0f43d3cef01b6275403ac7e1da1232462920",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/L7-GND.art": {
+   "sha256": "e9157de533b40e52bc1621e088da1a9fbe21045d01074058b9bdc794c8ae4a09",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/NCDRILL1-4.art": {
+   "sha256": "0eafbeff697d85aa9b0c484f7dbf79c77c9b328053e01f61b2034366327379e8",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/NCDRILL1-8.art": {
+   "sha256": "1d26aa898652e762642e8b7055752107021f3b118574302bc33344dbf84a3570",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/NCDRILL5-8.art": {
+   "sha256": "bf722b8834a204cadfe6f250738c772853fb70ee7fc9e4d187ef01d0af1a67f5",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/ncroutebits_auto.txt": {
+   "sha256": "3c6c2afdb24c7fd7160f1fb00071712c4fc413e2bae0e9a127ea141821240f58",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/ncroutebits_auto.txt,1": {
+   "sha256": "c0a768e3b4fc3e9c1cb27afb056b521aedfcf1c1d5cc0596227e827aeb758f92",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/nc_param.txt": {
+   "sha256": "ad2cab1b081e96c4cc1485e2f78e61dcd9019975617ec8afef257d83700cc6e4",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/nc_param.txt,1": {
+   "sha256": "ad2cab1b081e96c4cc1485e2f78e61dcd9019975617ec8afef257d83700cc6e4",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/nc_tools_auto.txt": {
+   "sha256": "ca8a48d6bb50f6ccc2fd0796f1c605761ae571a088f56e7bc4e7ecb4107067b2",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/OUTLINE.art": {
+   "sha256": "0938a9391c5a8c757c4261b4275077854c06f40297f84f745da5b9324ae01e37",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/PASTEMASK_BOTTOM.art": {
+   "sha256": "2f9d251754d63531129cd967bcf950ad3f1f603954fbde6940fd80c4a95ee44e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/PASTEMASK_TOP.art": {
+   "sha256": "5a26c8efd9e77ec4b7a9fc6c90848db805613432e478bd85b837c74bae0d2438",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/PDF_BOTTOM.art": {
+   "sha256": "c71cb8a4c5be9c8da72e10328f2f9003ce754ca4b91c0afee937cf5ad18e6c9a",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/PDF_TOP.art": {
+   "sha256": "7b5b030b1e65c39b7b84fcb2e09f849b0715f914d4266df7db9b832f2d3382c4",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/SILKSCREEN_BOTTOM.art": {
+   "sha256": "cb132ff06589ca64cf0b313916a384f3b87729f619377748f4f326f1b4a864cf",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/SILKSCREEN_TOP.art": {
+   "sha256": "7455566cc999960ee916c4493838a1490cb0e3399af84c3fc0b399d4bc85516a",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/SOLDERMASK_BOTTOM.art": {
+   "sha256": "7236e8b64bdaabb0ba49ada994d9f875909afef3bcbb1608a9d218fab89cbb17",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/SOLDERMASK_TOP.art": {
+   "sha256": "288a45ed031f2c3af341ebb3d1e0a728e3f37a4ec1a8075093c860700d65fcfb",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/tdr_8tr_probe_unit-1-4.drl": {
+   "sha256": "0d6fea207436352623355f272db70a392d108c1cf25488f941a2fb19fc0d8f14",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/tdr_8tr_probe_unit-1-8.drl": {
+   "sha256": "8c906081b420e719d7ecbde4e8b9829b4f9debba36a98f744f972cb13f3b7cfd",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/tdr_8tr_probe_unit-5-8.drl": {
+   "sha256": "a723a576f45bee9b0f3931af762d605244e4ed3bf7e6277b3e16d4106f163a9d",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/tdr_8tr_probe_unit.ipc": {
+   "sha256": "c0f6bb8ee405a3a10b3d866d4db9353098dd87c70814d61b870e04ea93df74dc",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/tdr_8tr_probe_unit_1-8.rou": {
+   "sha256": "431061fcaab93ca0bbc2efb426bc9389b979d87a08318af5b77fa88aae0d179e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/GERBER/TOP.art": {
+   "sha256": "f6716af999796f1839494fcfe301ff9624f6b8d5ec6af5ae6e79c28d5b154934",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/signoise.run/cases.cfg": {
+   "sha256": "9e212d2076b6389184d93d70bdb19e588052c1b75d89dc735bd5e18a5be38a4e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/signoise.run/cases.cfg,1": {
+   "sha256": "0aa316d1d7dd4e17baa0691e10a6a4b21f6098b4e72824cf806401ce2bf79818",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/signoise.run/case1/sigsimcntl.dat": {
+   "sha256": "0598b147fb78b21151fa0622c360ceb4ca91215c6e7f091922e29c0410495327",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/signoise.run/case1/sigsimres.dat": {
+   "sha256": "b2171cb3bab4f473cff57d065ca9448de542d538274a78ab5ac9075843403d80",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/sigxp.run/cases.cfg": {
+   "sha256": "4a9ec6f1a9dfbd81dcfbaa4c25f82ecd614a321a5c0ed5b3244452840c0c2246",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/sigxp.run/cases.cfg,1": {
+   "sha256": "156304162b967acb8016bec7000992e64749f0d724a84dc5dec43185add81f07",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_ASM/ASSEMBLY_BOTTOM.art": {
+   "sha256": "f5bac8aa03860136cace55caa09c02d470a0e4ccd9fc57d81870d317af7e2bd2",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_ASM/ASSEMBLY_TOP.art": {
+   "sha256": "d56af119d5cd0be400ba46c9fd9cc2a8e3445c09e8481c8c5b22763e266d5b31",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/BOTTOM.art": {
+   "sha256": "6fcbcae5c602a6bdc7cf6393c59b35b9b8ec1e2c08a1249a5b8216af0f8b2d63",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/L2_GND.art": {
+   "sha256": "ae441553346676f8b6a1797f2e51aac0247ba2054ab8169e84051366d3221c46",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/L3_HSL.art": {
+   "sha256": "480f22ad03b6c0bdca04d493e9c5e7c7519eaff01e63acf24f9c7569ab651000",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/L4_GND.art": {
+   "sha256": "c52d339787fb130dd11be5bed157cd24f6079b0c005e465c6ee291a5dc8ac9ba",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/L5-PWR.art": {
+   "sha256": "06621c9ed90f1c34c78f25d36c7899e68c4f21ab2eae3a51640d3b4fe8303748",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/L6-LSL.art": {
+   "sha256": "f03e641430808209e631b32719fb0f43d3cef01b6275403ac7e1da1232462920",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/L7-GND.art": {
+   "sha256": "e9157de533b40e52bc1621e088da1a9fbe21045d01074058b9bdc794c8ae4a09",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/NCDRILL1-4.art": {
+   "sha256": "0eafbeff697d85aa9b0c484f7dbf79c77c9b328053e01f61b2034366327379e8",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/NCDRILL1-8.art": {
+   "sha256": "1d26aa898652e762642e8b7055752107021f3b118574302bc33344dbf84a3570",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/NCDRILL5-8.art": {
+   "sha256": "bf722b8834a204cadfe6f250738c772853fb70ee7fc9e4d187ef01d0af1a67f5",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/nc_param.txt": {
+   "sha256": "5c5be02c0acbab2d299c6376145cd511bb9a9f5d224e5f666324ea6d5264a372",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/OUTLINE.art": {
+   "sha256": "0938a9391c5a8c757c4261b4275077854c06f40297f84f745da5b9324ae01e37",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/PDF_BOTTOM.art": {
+   "sha256": "c71cb8a4c5be9c8da72e10328f2f9003ce754ca4b91c0afee937cf5ad18e6c9a",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/PDF_TOP.art": {
+   "sha256": "7b5b030b1e65c39b7b84fcb2e09f849b0715f914d4266df7db9b832f2d3382c4",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/SILKSCREEN_BOTTOM.art": {
+   "sha256": "cb132ff06589ca64cf0b313916a384f3b87729f619377748f4f326f1b4a864cf",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/SILKSCREEN_TOP.art": {
+   "sha256": "7455566cc999960ee916c4493838a1490cb0e3399af84c3fc0b399d4bc85516a",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/SOLDERMASK_BOTTOM.art": {
+   "sha256": "7236e8b64bdaabb0ba49ada994d9f875909afef3bcbb1608a9d218fab89cbb17",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/SOLDERMASK_TOP.art": {
+   "sha256": "288a45ed031f2c3af341ebb3d1e0a728e3f37a4ec1a8075093c860700d65fcfb",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/tdr_8tr_probe_unit-1-4.drl": {
+   "sha256": "0a74b7c2356afc264e14817797d4fa1347ef03c0d8589fd851b40122ae7880a3",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/tdr_8tr_probe_unit-1-4.drl,1": {
+   "sha256": "b5b6f1457380a02f803d2041ee4518ee07b7a4f7f0cb4f5a3e00e0abe21bb853",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/tdr_8tr_probe_unit-1-8.drl": {
+   "sha256": "ad0260e376a6d1a7d07490908f90b6f8a48be3a27ee958aefdcbc16f3ef10e23",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/tdr_8tr_probe_unit-1-8.drl,1": {
+   "sha256": "da8484ed327f5fc85d60b7a12aca3df7dd267ed623fae775c0b2829e111a21c0",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/tdr_8tr_probe_unit-5-8.drl": {
+   "sha256": "6788681c60be6f218cea9f717621c456df4526009c07ce9fb2c9e02e3afc0b6b",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/tdr_8tr_probe_unit-5-8.drl,1": {
+   "sha256": "29f9dde6cfe92aff77914741f01661781e454bade04d4c9d278f2a37050afd99",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/tdr_8tr_probe_unit.ipc": {
+   "sha256": "6b94d3d5b14a7092aaeb8ab85d7312d6910ad164c62d00a6ed2505a9d34ee305",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/tdr_8tr_probe_unit.ipc,1": {
+   "sha256": "93282d9615751411ac183c4b3c70d6abecaac74916deb255bdf9258d7ddd7f88",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/tdr_8tr_probe_unit_1-8.rou": {
+   "sha256": "5fa40840460ad11f513479e543ecf902ba64d42f40aa9f4e6de28337a8b4b65b",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/TOP.art": {
+   "sha256": "f6716af999796f1839494fcfe301ff9624f6b8d5ec6af5ae6e79c28d5b154934",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_PCB/tdr_8tr_probe_unit.brd": {
+   "sha256": "8063a6e44584bde50c17e3ec385a791122393bd8a158706599b48388611c566e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_SMT/PASTEMASK_BOTTOM.art": {
+   "sha256": "2f9d251754d63531129cd967bcf950ad3f1f603954fbde6940fd80c4a95ee44e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_SMT/PASTEMASK_TOP.art": {
+   "sha256": "5a26c8efd9e77ec4b7a9fc6c90848db805613432e478bd85b837c74bae0d2438",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_SMT/place_txt.txt": {
+   "sha256": "f7a9658ed6dabe1de5ce195b355f90823ae3df55ccc3910203b7e5d92006983d",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/tdr_8tr_probe_unit/tdr_8tr_probe_unit_SMT/place_txt.txt,1": {
+   "sha256": "f7a9658ed6dabe1de5ce195b355f90823ae3df55ccc3910203b7e5d92006983d",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/层叠阻抗/内层单端.pdf": {
+   "sha256": "e8efce63f6c4df8a4bb3e515f05a75d273ac1cbcf9002e13b4382503c3449553",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/层叠阻抗/内层差分.pdf": {
+   "sha256": "ec3fa70454e63d56ccadafa8eef69e72aa61b6fb3ea17c936e130f0f5e104125",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/层叠阻抗/外层单端.pdf": {
+   "sha256": "cb7872cfe03d367b70d4afe0f59dbdfc1a32401e9046f8e9bb5604f005ba4a29",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/allegro/层叠阻抗/外层差分.pdf": {
+   "sha256": "9c589a66c103a49005ca3d1c61474b4d0e8eab41a7e3594b42d5b157e3cac292",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/signoise.run/cases.cfg": {
+   "sha256": "9e212d2076b6389184d93d70bdb19e588052c1b75d89dc735bd5e18a5be38a4e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/signoise.run/cases.cfg,1": {
+   "sha256": "0aa316d1d7dd4e17baa0691e10a6a4b21f6098b4e72824cf806401ce2bf79818",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_ASM/ASSEMBLY_BOTTOM.art": {
+   "sha256": "ee37251be000753ea2aec218db7f7044789f3347fb92cf449e67acf9d4628e9c",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_ASM/ASSEMBLY_TOP.art": {
+   "sha256": "86d4330c9599e52f9286b6d05c0c6cfae61e74e8eea558b905104f6e4c74e528",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/BOTTOM.art": {
+   "sha256": "f8323b2ba62393286c771395f71c26e842b88d5cc35d22f8479f2e962793a0aa",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/L2_GND.art": {
+   "sha256": "951f3dd54558e3c00915464775dbd1ba4934c944c027a88718e2cf38e26ebe84",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/L3_HSL.art": {
+   "sha256": "bfdcd9a86b817c5c26f66900762b3c3f21a9af5d83acc1c769955bf8d435ebb5",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/L4_GND.art": {
+   "sha256": "857a5443353e5bf5d4519a9b26813196787a9c9db87b84e65c0c80a105447f74",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/L5-PWR.art": {
+   "sha256": "e5602ea2eaed244487e29e0808e54d62cf296414ecc06c6234a0accbbac7fce8",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/L6-LSL.art": {
+   "sha256": "a9d60b6f1a72688d3ec43270ebe5c26c963461e9141cf23baea840b0c8a552dd",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/L7-GND.art": {
+   "sha256": "68fd017ff4b273511a9e0fc5e92c382303bf9e45510e8c5a6162363e0758f672",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/NCDRILL1-4.art": {
+   "sha256": "6f691d031dc12398f9987bd371f0b157ca20f246927fd13898de53a54ebd2ad1",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/NCDRILL1-8.art": {
+   "sha256": "0e2721e1180e67ce3a14746f02be4af4c33e74c7a055b0b28ef2b8b02233625b",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/NCDRILL5-8.art": {
+   "sha256": "16f8144a3b2929fb429252e1a993ddca8040a6e6d06e4848a696ea0a2156289a",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/nc_param.txt": {
+   "sha256": "5c5be02c0acbab2d299c6376145cd511bb9a9f5d224e5f666324ea6d5264a372",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/OUTLINE.art": {
+   "sha256": "3d3b742fb78cf4e8abed8ec55879a83a4057ea098883540222d8874d1483dbff",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/PDF_BOTTOM.art": {
+   "sha256": "5a43a15c96f5989e6ec9cd782a4f064fae9e2797153437610afb670fd00f60b0",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/PDF_TOP.art": {
+   "sha256": "13ff2ccc6761921d5c8dacd823ba73cb37cd4ab651e8ecdbac988be694d92a75",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/SILKSCREEN_BOTTOM.art": {
+   "sha256": "646078c34a93ccfc56e352949f09ac192f4b0679d7b0c27b4b7a9abeca77250b",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/SILKSCREEN_TOP.art": {
+   "sha256": "f6e53bd22fbcfb62aea55ea84cc3192e7d95e44bbbda7318dfda664cc1151a46",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/SOLDERMASK_BOTTOM.art": {
+   "sha256": "6ec4953237063fe0a4f3fb1bfc15327bce8a38cb5c6ed58c87f5a19aa73265a5",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/SOLDERMASK_TOP.art": {
+   "sha256": "500a082165daaee4c1ceba426fadfb1d1fe2be26384ceccfe03fe6b5786ebcd2",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/tdr_8tr_probe_unit-1-4.drl": {
+   "sha256": "d1b1230ed39570410f18f145783f241ece8ecb7b8c6d6bdbd76aedd69f3e6ef6",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/tdr_8tr_probe_unit-1-4.drl,1": {
+   "sha256": "d1b1230ed39570410f18f145783f241ece8ecb7b8c6d6bdbd76aedd69f3e6ef6",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/tdr_8tr_probe_unit-1-8.drl": {
+   "sha256": "da8484ed327f5fc85d60b7a12aca3df7dd267ed623fae775c0b2829e111a21c0",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/tdr_8tr_probe_unit-1-8.drl,1": {
+   "sha256": "da8484ed327f5fc85d60b7a12aca3df7dd267ed623fae775c0b2829e111a21c0",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/tdr_8tr_probe_unit-5-8.drl": {
+   "sha256": "29f9dde6cfe92aff77914741f01661781e454bade04d4c9d278f2a37050afd99",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/tdr_8tr_probe_unit-5-8.drl,1": {
+   "sha256": "29f9dde6cfe92aff77914741f01661781e454bade04d4c9d278f2a37050afd99",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/tdr_8tr_probe_unit.ipc": {
+   "sha256": "4e533a6660b4b301bc6840e84d172e009680e8769d9c235e7db40de28a8dd83d",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/tdr_8tr_probe_unit.ipc,1": {
+   "sha256": "3d6284625e736f38febb8b3e2a6b8998b85a5a99f925588926db811bb60b3fa9",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/tdr_8tr_probe_unit_1-8.rou": {
+   "sha256": "45479716018b954e0b7a58929f43d8cd6d3d3bff5a464d8e2727732292aca454",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/tdr_8tr_probe_unit_1-8.rou,1": {
+   "sha256": "f6099408c36bedec032778abb7c06eba6e28016f04db8450bb0c56b5c99df6d0",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_CAM/TOP.art": {
+   "sha256": "865f4b80fd9d08c0ea6bbe6420e692cec1012f9897dee317dfd234879375fe10",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_PCB/tdr_8tr_probe_unit.brd": {
+   "sha256": "e786b1c41274e7616901c808906758fe100490d3e1024322ff3e8a154f7830a0",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_SCH/TDR_4T4R_Probe_Unit.DSN": {
+   "sha256": "6115e9ca3c5ff64ed7fdc1e085db9e423f691de2b88bad67aab524ef5dc37e2d",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_SCH/TDR_4T4R_PROBE_UNIT.opj": {
+   "sha256": "a7acb5dc2abada5485a8aaa2edcafc08f81ec7f628f2ab31780e136887edf185",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_SMT/PASTEMASK_BOTTOM.art": {
+   "sha256": "8144cacef67d0bdc889c46a503e72f17e63ea32e10970836ea8c648d5b183b18",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_SMT/PASTEMASK_TOP.art": {
+   "sha256": "5e66d0728f43243b9b8bef0068eea842ca5d936b2dfe3e6aeb18d1ee55d6dbd1",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_SMT/place_txt.txt": {
+   "sha256": "be1fa1195cceae515a2b2ca7f3527742b47c7d38304a04b0ed999a50df41b84e",
+   "protected": true
+  },
+  "input/projects/TDR8TR/Schematic/tdr_8tr_probe_unit/tdr_8tr_probe_unit_SMT/place_txt.txt,1": {
+   "sha256": "be1fa1195cceae515a2b2ca7f3527742b47c7d38304a04b0ed999a50df41b84e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件.zip": {
+   "sha256": "70038de89867ec684d778bc95fc76747db95038bf04b750786c872f569f4d393",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/allegro.jrl,1": {
+   "sha256": "1be50414e4e05f4aceed83db667f9a2f4d11e87846a1478d8c10980a9fe35af0",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/backup.brd": {
+   "sha256": "9f16a721afb418aab1a5381f3c3b5ec4bf45e2728f857edc692add4bbd605454",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/batch_drc.log,1": {
+   "sha256": "6bd2470bf93c5a24abda1180ecbdb4124db4c7ab3eed79803f1a315e9ae0cb3a",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/batch_drc.log,2": {
+   "sha256": "dee84d70b62bfc3fcfaf1f08bbaebf67b743ff9ade841f4094c3ede5721743ad",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/CLK_CORE_2Slot.stp": {
+   "sha256": "cb09eae2e71d5b9b44d3142e12575c835ccb411a9d3f94999255d7f74cc8f889",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/dbdoctor.log,1": {
+   "sha256": "740ff6f4709f86a17a79e36015480f3d1a5475559e533c367f62248494d4b498",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/dbdoctor.log,2": {
+   "sha256": "d591b4887ec16f95185400f84d848eca5af353e1a248af40c65346aef1d25810",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/dbdoctor.log,3": {
+   "sha256": "cd003f5411fe63a0ef1bdb899b1e1ad3b4d97f6cdb1e2d0fc97e79a81a8b6bf6",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/devices.dml": {
+   "sha256": "30fd0c14ca1c799890a1f3dee688ea90d83dd710fc39585e705e017f8e95b3cc",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER.zip": {
+   "sha256": "c1052b9f1aa7314badf2b7ebcd1ade636ca53c83b7558b30903ca3e6dd0acde1",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/ipc356_out.log,1": {
+   "sha256": "2ebf4f24ea372cb9a5941078ef4328c585cf060ae59ce41d14d4b09d70800649",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/ipc356_out.log,2": {
+   "sha256": "8ced81d44b6a7e3e5bef78d1fe1f8bbca44ffee2550e3d769a3fcd666258a827",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/ipc356_out.log,3": {
+   "sha256": "5ec8daa42313465da406ddba2724d929d00c381d83e0fde460677707f328543c",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/master.tag": {
+   "sha256": "67dd7df30fae074d3c2e0cd09bd9fa52a72aae2b3178548062654ebbcb6cbbfe",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/ncdrill.log,1": {
+   "sha256": "148c2878d546cc537535f05ba455724d9f21ddbd31972c14607cad5724438a23",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/ncdrill.log,2": {
+   "sha256": "b2a0979242deb55f27b5df2ea72f21d02c86c0ad9d34e2a6ff6ed0f31e8c121c",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/ncdrill.log,3": {
+   "sha256": "e440a1517073e20c491f2a826d7e74c2e9501f9b401e27cd4a84fe75e882c6c1",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/nclegend.log,1": {
+   "sha256": "961e0cd27792a490505d03b894523191d55136f746aea6a23dfdd84077ce7b5c",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/nclegend.log,2": {
+   "sha256": "98cacf6a22fe713f573dd4d6db70f8a56cc9650673a622f0d75d61bb6604d1df",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/nclegend.log,3": {
+   "sha256": "9f5c32b5db0db438459b789bff045a9345d3add8d5b3a08619c01e9c453a8d3c",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/ncroute.log,1": {
+   "sha256": "eaef090da3ad5a8373141341da03a56955e1215950cc7b303f63c250aeaa1110",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/ncroute.log,2": {
+   "sha256": "4ed80e6cbe75ec4509405a1389998f0455adfa0323ddd3e58254dd73d4b04679",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/ncroute.log,3": {
+   "sha256": "a06a6549beef62f42dbb72c5b21f40d0a261a49e6132706a19b12db5c174cef1",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/nc_param.txt": {
+   "sha256": "5c5be02c0acbab2d299c6376145cd511bb9a9f5d224e5f666324ea6d5264a372",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/photoplot.log,1": {
+   "sha256": "3622d08465b3f42f5c48c9a6039ea74c3d36c4e60a3cdf0b5bc56efb9ca8d32d",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/photoplot.log,2": {
+   "sha256": "037e913f2783d975f4da66bcbf908ee9899e73dcef38ba22d294e17106aab416",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/photoplot.log,3": {
+   "sha256": "1cf44382b3e1780685e37fc1d67b0836b75cc74def5545ca221c277d0241975b",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/plctxt.log,1": {
+   "sha256": "cdca67385f0ec9c8779a22ec2c0f9aaf328915c1653ffdcfbdde5b7d71fad1f3",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/plctxt.log,2": {
+   "sha256": "73b8f0a22d0afa99835e64cfeec0a8d7450592bdc414f429fe8994f7337b685d",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/plctxt.log,3": {
+   "sha256": "1c357374a399dfad2e51919d1ff86d9f884e05cea4a74a596032d1836600f738",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/shape_state.rpt": {
+   "sha256": "46234e24a1c3e0d1c21f55df9f0b44b65c080ecb75c2c58f89c00b0bbbe305a4",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/shape_state.rpt,1": {
+   "sha256": "b9e0577671e34c6633420535b0c96c4c27d09666c4f4f3e3fa1f68f111db6c70",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/signoise.log,1": {
+   "sha256": "7c3b46e790984dceeede4f18780be8d9b03ea9776661174fef348433eee9c5c0",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/signoise.log,2": {
+   "sha256": "1e26271ba29873e10ff8dbefe8f3c5fb13e8b701637951c3e98ac29a1af3fa3e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo.brd": {
+   "sha256": "4b5ff4e569205ad5489ece5027f22f741ec02916582bec426713e3846787c608",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/CLK-TDR-CLKIPS-L6RF_V1.0/CLK-TDR-CLKIPS-L6RF_V1.0.zip": {
+   "sha256": "923d367f643c43cea105e793021eb982db9cce1acaf0f67201ace1991a70a80e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/CLK-TDR-CLKIPS-L6RF_V1.0/CLK-TDR-CLKIPS-L6RF_V1.0/Allegro2DFM.ipc": {
+   "sha256": "e55e3675171c569614166345a50a6e2853dfb0b830f291564ea5c1c2c1a30539",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/CLK-TDR-CLKIPS-L6RF_V1.0/CLK-TDR-CLKIPS-L6RF_V1.0/Allegro2DFM_1-2_plated.slot": {
+   "sha256": "79f068ff433e4ce8d30f8e2e1cfa45465e75dfa38ddcd93afa559c50ac0d6688",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/CLK-TDR-CLKIPS-L6RF_V1.0/CLK-TDR-CLKIPS-L6RF_V1.0/BOTTOM.art": {
+   "sha256": "0021aeff1e186bf74ef009dce7db9c9ae4df7058f77d6580a4a33862b63bf773",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/CLK-TDR-CLKIPS-L6RF_V1.0/CLK-TDR-CLKIPS-L6RF_V1.0/FABPTH.art": {
+   "sha256": "e8aed2fd3368b7dfeed6f7ee52512a9a195b33d33d823f4a768ed7a2e7c7d97f",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/CLK-TDR-CLKIPS-L6RF_V1.0/CLK-TDR-CLKIPS-L6RF_V1.0/HQBrdTmp-1-2.drl": {
+   "sha256": "c1e19ebf2e9f520865218482a575e622b9c2368e81f9de0e910c8587fe700596",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/CLK-TDR-CLKIPS-L6RF_V1.0/CLK-TDR-CLKIPS-L6RF_V1.0/MASKBOTTOM.art": {
+   "sha256": "2b1ac71c723faadc2946a578f47063cbcf7514f8018d2ee53d26f6265cf3dcfb",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/CLK-TDR-CLKIPS-L6RF_V1.0/CLK-TDR-CLKIPS-L6RF_V1.0/MASKTOP.art": {
+   "sha256": "b4d01d1281d538a372017428cbb2055f3bee93932240f3f47e6fb32efefa3b1b",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/CLK-TDR-CLKIPS-L6RF_V1.0/CLK-TDR-CLKIPS-L6RF_V1.0/OUTLINE.art": {
+   "sha256": "7affe92413e762e8a10a23106dce3b35add297e2efcb4e962f884c80ba2a42ee",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/CLK-TDR-CLKIPS-L6RF_V1.0/CLK-TDR-CLKIPS-L6RF_V1.0/PASTEBOTTOM.art": {
+   "sha256": "a1ccb62ce6b10cfc160f94b4f16904da745e44f77d758713ba9fcb3300180686",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/CLK-TDR-CLKIPS-L6RF_V1.0/CLK-TDR-CLKIPS-L6RF_V1.0/PASTETOP.art": {
+   "sha256": "e63b7999723dffc27bb93246fa80d60164ada4a5acfcf49a9fba4f0052642410",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/CLK-TDR-CLKIPS-L6RF_V1.0/CLK-TDR-CLKIPS-L6RF_V1.0/SIKBOTTOM.art": {
+   "sha256": "7f657707fbd80faba724bc8c173969238e00d1cf8b81a8c9e3c93a4073cc7802",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/CLK-TDR-CLKIPS-L6RF_V1.0/CLK-TDR-CLKIPS-L6RF_V1.0/SIKTOP.art": {
+   "sha256": "142e0b4f1b2209414c486ca56ffa1a34e8f5ae50e514b416710fbaa6eaa20a4b",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/CLK-TDR-CLKIPS-L6RF_V1.0/CLK-TDR-CLKIPS-L6RF_V1.0/TOP.art": {
+   "sha256": "8206537edb37dc1d7658b36935129d2144cfaae6bcda34cbcc1653d235fbdbbc",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/art_param.txt": {
+   "sha256": "05a172774bddd16ae6fd52c785e8b02a4bcf603e7fbeff72de9068565da4cb85",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/art_param.txt,1": {
+   "sha256": "05a172774bddd16ae6fd52c785e8b02a4bcf603e7fbeff72de9068565da4cb85",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/ASSEMBLY_BOTTOM.art": {
+   "sha256": "2a3daca2ce3f930ef64d1f43db1735b0e37636e6191628ff7d225f4be913d553",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/ASSEMBLY_BOTTOM.art,1": {
+   "sha256": "50028db28223e399019d0dcacd3b1cb50828cc90a6e27efeacb8cdbb4ed5b6e0",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/ASSEMBLY_TOP.art": {
+   "sha256": "697d1f5480e3ba5b7cbd4783f698b39bdd6355a9e0273de486f3566e5e5ea430",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/ASSEMBLY_TOP.art,1": {
+   "sha256": "54a91124c8a8bc9a556148c41212472e68925dd9acc2293e9b354327071bfbdc",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/BOTTOM.art": {
+   "sha256": "0e6bff39e74318063c1ce5bad0c03578388e2f37686e7bf6f38230c23ff57310",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/BOTTOM.art,1": {
+   "sha256": "edceded5c4d6586dfe667601be451d38aaef78252f82b8c4f3d18335cef5c69c",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/L3_SIG.art": {
+   "sha256": "1a4e8f6450354e452e6535909a2819b22ca66b007178b3bb7e9a892130778f97",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/L3_SIG.art,1": {
+   "sha256": "785b4d569aad4f5adbe2a9f3b92222cad2fe4e98601f75573c51e4f8b3427ffe",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/L5_PWR.art": {
+   "sha256": "38f870aa4aa5e00bc7f7846b159bae696e98c53fdec15952ab882ca86e0ee727",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/L5_PWR.art,1": {
+   "sha256": "f47d85b349293c3115f229d9d18f08c7f239b5d5c4266e9eb0a893f3eb1ea55f",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/NCDRILL1-4.art": {
+   "sha256": "44906c397420e45774ed5aa3e1f5224d5c318591b440fcb720dab2c07100506c",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/NCDRILL1-4.art,1": {
+   "sha256": "da7c3522b7fc25a810da55ec5d10ed3bfada80c1a7380b62de18bf6a2b0a1737",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/ncroutebits_auto.txt": {
+   "sha256": "7102a41ebef378362a344232f2f197a4d20cfd93611f48c3bb8799a40ec52e88",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/ncroutebits_auto.txt,1": {
+   "sha256": "7102a41ebef378362a344232f2f197a4d20cfd93611f48c3bb8799a40ec52e88",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/nc_param.txt": {
+   "sha256": "dc28775629cb1cbf3c7a77e9a0b55323bc49cc55ed8d71bbf48511b6c181a336",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/nc_param.txt,1": {
+   "sha256": "dc28775629cb1cbf3c7a77e9a0b55323bc49cc55ed8d71bbf48511b6c181a336",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/nc_tools_auto.txt": {
+   "sha256": "fc24b7868490260cd264d2d2fe5a59dba8fd098d5895202f76a18e245279e340",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/nc_tools_auto.txt,1": {
+   "sha256": "fc24b7868490260cd264d2d2fe5a59dba8fd098d5895202f76a18e245279e340",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/OUTLINE.art": {
+   "sha256": "66c235f8bff3bf5611d1a65d85cb3ac2e372241f87a571a27d190445d3830b4b",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/OUTLINE.art,1": {
+   "sha256": "a0e630d657612f9aa9d4ece63aa0ad384376b87dee222b5483da028937a44eed",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/PASTEMASK_BOTTOM.art": {
+   "sha256": "e16cf0577041202a6ffa46ce24102b1211760937f4793b1d35966f2b21d0f702",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/PASTEMASK_BOTTOM.art,1": {
+   "sha256": "3be43094b6a3f149008d3990839ac310efc12543c0cc0ac1f162b8c1ab93b8db",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/PASTEMASK_TOP.art": {
+   "sha256": "349c9d44b751d6b7c31f07c15fd58597403fca7d20937a3711a5dd5dd7a38868",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/PASTEMASK_TOP.art,1": {
+   "sha256": "9a9cc2886a9da8bf9f6cc76d7bee59eb0a78100c65c136d1486f40c79d854b5f",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/PDF_BOTTOM.art": {
+   "sha256": "92b5a790c220198050df7774437e44478e8f67cdb89b9ab52adf3e863f8f9aab",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/PDF_BOTTOM.art,1": {
+   "sha256": "6198fb35caa7a6bc35e66501a4944a7c41ada7258df630b7976172d1de23ea59",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/PDF_TOP.art": {
+   "sha256": "2c47d43391b67204ecc1e02794bf4beed754254de04a8865db21be905677c20d",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/PDF_TOP.art,1": {
+   "sha256": "5bdf71622721fa834f616d2ac27fc6e230834ace7bbf0fc29e5632132c43df0c",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/SILKSCREEN_BOTTOM.art": {
+   "sha256": "96187a367a36984f0bf89f372a4f0a0783eb5acb5a66be8e8cff760e7c6163dc",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/SILKSCREEN_BOTTOM.art,1": {
+   "sha256": "5b3b50e8c31632be47953b6b2301735ca354be4c1702e0528fc8686c48ad1fd4",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/SILKSCREEN_TOP.art": {
+   "sha256": "b7ac80c592c1669e5ac2d14ca7627a14654d44a24c4c29e991fa390785938e88",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/SILKSCREEN_TOP.art,1": {
+   "sha256": "bb0ac2057967f49009280e3f765e2202a0a4ddae52b3dff570739b48931e2d65",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/SOLDERMASK_BOTTOM.art": {
+   "sha256": "52f3f60f0412f390a882551a5d6d446be45c769602db60b470dfd101714acf71",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/SOLDERMASK_BOTTOM.art,1": {
+   "sha256": "88b4e2782333600bb37826c61cc10e836d4bb8182890f053543e7615933d6481",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/SOLDERMASK_TOP.art": {
+   "sha256": "31aa7029e85623c176b0994d92be27101f5d301467e8e36c1584b849c932a17e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/SOLDERMASK_TOP.art,1": {
+   "sha256": "ecd899895805a0ce3f4f9d7d37897227eb7ecc64bc6f4ce1efead6a0ae0c2260",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/tdr_core_clock_card24_FR4Demo-1-2.drl": {
+   "sha256": "642f7a1f6a609f9ef47cf690f582a525f0e286e7b24f3aac487facff1aaf50a3",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/tdr_core_clock_card24_FR4Demo_1-2.rou": {
+   "sha256": "72a19e817d2d44218187197988462980ee02699a6c943673eb500fb89948b83c",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/TOP.art": {
+   "sha256": "2277bf1103658a11b30b324e5a67bf2ecc73b3f206bc8a5b0f65097796956855",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/GERBER/TOP.art,1": {
+   "sha256": "4f26a666fe9a017b8c922da21dfd377fc5beb6ff0b088848e61b042f40337e10",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/signoise.run/cases.cfg": {
+   "sha256": "9e212d2076b6389184d93d70bdb19e588052c1b75d89dc735bd5e18a5be38a4e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/signoise.run/cases.cfg,1": {
+   "sha256": "0aa316d1d7dd4e17baa0691e10a6a4b21f6098b4e72824cf806401ce2bf79818",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_ASM/ASSEMBLY_BOTTOM.art": {
+   "sha256": "2a3daca2ce3f930ef64d1f43db1735b0e37636e6191628ff7d225f4be913d553",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_ASM/ASSEMBLY_TOP.art": {
+   "sha256": "697d1f5480e3ba5b7cbd4783f698b39bdd6355a9e0273de486f3566e5e5ea430",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_CAM/BOTTOM.art": {
+   "sha256": "0e6bff39e74318063c1ce5bad0c03578388e2f37686e7bf6f38230c23ff57310",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_CAM/L3_SIG.art": {
+   "sha256": "1a4e8f6450354e452e6535909a2819b22ca66b007178b3bb7e9a892130778f97",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_CAM/L5_PWR.art": {
+   "sha256": "38f870aa4aa5e00bc7f7846b159bae696e98c53fdec15952ab882ca86e0ee727",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_CAM/NCDRILL1-4.art": {
+   "sha256": "44906c397420e45774ed5aa3e1f5224d5c318591b440fcb720dab2c07100506c",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_CAM/nc_param.txt": {
+   "sha256": "5c5be02c0acbab2d299c6376145cd511bb9a9f5d224e5f666324ea6d5264a372",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_CAM/OUTLINE.art": {
+   "sha256": "66c235f8bff3bf5611d1a65d85cb3ac2e372241f87a571a27d190445d3830b4b",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_CAM/PDF_BOTTOM.art": {
+   "sha256": "92b5a790c220198050df7774437e44478e8f67cdb89b9ab52adf3e863f8f9aab",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_CAM/PDF_TOP.art": {
+   "sha256": "2c47d43391b67204ecc1e02794bf4beed754254de04a8865db21be905677c20d",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_CAM/SILKSCREEN_BOTTOM.art": {
+   "sha256": "96187a367a36984f0bf89f372a4f0a0783eb5acb5a66be8e8cff760e7c6163dc",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_CAM/SILKSCREEN_TOP.art": {
+   "sha256": "b7ac80c592c1669e5ac2d14ca7627a14654d44a24c4c29e991fa390785938e88",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_CAM/SOLDERMASK_BOTTOM.art": {
+   "sha256": "52f3f60f0412f390a882551a5d6d446be45c769602db60b470dfd101714acf71",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_CAM/SOLDERMASK_TOP.art": {
+   "sha256": "31aa7029e85623c176b0994d92be27101f5d301467e8e36c1584b849c932a17e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_CAM/tdr_core_clock_card24_FR4Demo-1-2.drl": {
+   "sha256": "a6acb4a8b15b04f678d0ac44a3e8ca992f768ba46fb3f59610103d9e22e09c0c",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_CAM/tdr_core_clock_card24_FR4Demo-1-2.drl,1": {
+   "sha256": "a6acb4a8b15b04f678d0ac44a3e8ca992f768ba46fb3f59610103d9e22e09c0c",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_CAM/tdr_core_clock_card24_FR4Demo.ipc": {
+   "sha256": "27be637c9ce1abc21e0435ecaff26585befa9f0e7121e060d0d81491371b7aa0",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_CAM/tdr_core_clock_card24_FR4Demo.ipc,1": {
+   "sha256": "d363cce6268b8365252af4585d58ddfce887c6f537662911c17677c48b003c0b",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_CAM/tdr_core_clock_card24_FR4Demo_1-2.rou": {
+   "sha256": "c9578de8ad19ebb69275df1fa45790062f7496596028dee2ad70f56e64022cf1",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_CAM/tdr_core_clock_card24_FR4Demo_1-2.rou,1": {
+   "sha256": "cf200abfc5265651155a5c2f25ae2dcb139a75640a909424400db38b04653c35",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_CAM/TOP.art": {
+   "sha256": "2277bf1103658a11b30b324e5a67bf2ecc73b3f206bc8a5b0f65097796956855",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_PCB/tdr_core_clock_card24_FR4Demo.brd": {
+   "sha256": "963ec4321d56d29f463e2e268c7c13331ea8bbdf4693bc005b96460e90890a5b",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_SMT/PASTEMASK_BOTTOM.art": {
+   "sha256": "e16cf0577041202a6ffa46ce24102b1211760937f4793b1d35966f2b21d0f702",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_SMT/PASTEMASK_TOP.art": {
+   "sha256": "349c9d44b751d6b7c31f07c15fd58597403fca7d20937a3711a5dd5dd7a38868",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_SMT/place_txt.txt": {
+   "sha256": "fdf66a4dded9acaa5aa3d5884490a4a150ad9cf147bda879920430cd26e519e5",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/DemoL2FR4/tdr_core_clock_card24_FR4Demo/tdr_core_clock_card24_FR4Demo_SMT/place_txt.txt,1": {
+   "sha256": "fdf66a4dded9acaa5aa3d5884490a4a150ad9cf147bda879920430cd26e519e5",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/README.md": {
+   "sha256": "c1b09cb7fea001da4fb1c805885b52184b6b9da8edfbbcabef64af2c1d66e10e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/TDR_Core_Clock_Card.md": {
+   "sha256": "a111ad4270d76cfa39ea16158667a5f840c4449773f58294a32501b40d13ae37",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/tdr_core_clock_card24_1129_NOGND.brd": {
+   "sha256": "0f2ec0ba91f869a0d59f25ce642c6338ff4a028bae16921210d2e7c54533e458",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/ad9910_dds_mapped1.mdd": {
+   "sha256": "df37da5c924d5d535047c1387e0d490f0d638057c2b0877ec193a132820dfbab",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/ad9910_res.mdd": {
+   "sha256": "5e2f68377e386bbd1bcc71036757a4d27d1f2cb14ac0d7742f09d7d95dfc8cf3",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/afd4002_phd_mapped1.mdd": {
+   "sha256": "bd30a63bcc646285398b24621cd1de3061b8a3c96db2e1fee11afbce36b4ade8",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/allegro.jrl,1": {
+   "sha256": "c9080c175b59ff9d20a65e4127ffb241ac982744521e403fac63408919d52bdc",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/backup.brd": {
+   "sha256": "1d76be6e2b2f1666f98a0bd16aaa49807c4eb6d79a916c61bca02cd608a20f64",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/dcdc_pwr_mapped1.mdd": {
+   "sha256": "f619b3241a01d0e081c39b0f419fd08b2ed4715aa7078e4d9d92df70fb6e51f7",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/devices.dml": {
+   "sha256": "30fd0c14ca1c799890a1f3dee688ea90d83dd710fc39585e705e017f8e95b3cc",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/emi_fillter_mapped1.mdd": {
+   "sha256": "f96337c5736e24802c43ac22d06d119e3789bd4e070a3bc21a23a035924ac283",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/ldo_lp5912_mapped1.mdd": {
+   "sha256": "e27ccef0a3e937e77728cfcd86ef9934ff54f227025b6b4aabbb9497a0017d37",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/ldo_pwr_mapped1.mdd": {
+   "sha256": "9d4fde0e0be0d8c23cddd1bfca0720bb39a93c9fdc957464c3a3ce695598c2a2",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/ldo_tps7a47_1.8v.mdd": {
+   "sha256": "b58245408540f33b686e8dde1622af9431f2eda45dc9134eadc44be050ef5bd7",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/ldo_tps7a47_1.8v_mapped1.mdd": {
+   "sha256": "fcd1ce93d78ecda971097ae7b5837548a4dbf9410c383054d81c4a3a8b9a75e2",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/ldo_tps7a47_3.3v.mdd": {
+   "sha256": "edb65278a24f52ec947009d57497b04f2ad0ea7735949ab63ac0f6ef64a5f057",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/ldo_tps7a47_3.3v_mapped1.mdd": {
+   "sha256": "47d1e8bf033fc50f6fa294b6092e70c421060b422575937e376177889214b170",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/ldo_tps7a47_3.3v_mapped2.mdd": {
+   "sha256": "b7affbd30b3daac467b96227e3177bdf4faed4d6c5793e44592bbc727e092998",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/ldo_tps7a47_5.0v.mdd": {
+   "sha256": "d71477821533195902f0a0df313fb1a3f46278a9689bd49c44e9a30cb7da6149",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/ldo_tps7a47_5.0v_mapped1.mdd": {
+   "sha256": "8ce23b543d580ed0f83dadfb393cfff5d4612070bf00fb53d872eb1762b8f243",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/ldo_tps7a47_5.0v_mapped2.mdd": {
+   "sha256": "640ab1f8e717944a95eaed9e5db567f8805f5bbf8ecdfe03cd4ca9be782f59c6",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/lmk01010_clk_buffer_mapped1.mdd": {
+   "sha256": "fbfaf7bdd1144c513b0df01b42360d2be79584d6c734f3193ff834bfe66a82d2",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/lmk_mapped1_mapped1.mdd": {
+   "sha256": "11e469085377b616bf7b3693e3603523110e51c0dcb2cf6f98aa2a76ae064d72",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/lmk_pwer.mdd": {
+   "sha256": "3590bd5379b993a23abd70729ee93d261c67a83844f7a38ada4ac7b0128fdb01",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/lmk_rc.mdd": {
+   "sha256": "1c15c4fb539ded2e77de4d21119a4d198b6dff73c7fe1433942400771d4ca5b6",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/lmk_rc_mapped1.mdd": {
+   "sha256": "e438514fd5568115c09d692b88b58ffb5b91831eee5542dd50f76dab7902e575",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/lmk_rc_mapped2.mdd": {
+   "sha256": "5b7e4d763cd859ca9f380c17e9b6434c2e8b53d966df52dfec451c88c949c003",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/lmk_res_45.mdd": {
+   "sha256": "2001fa8228f1cf9ce6072d62fff9f15ae7c917b04db5708840af3b615efb124f",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/loop_flitter_mapped1.mdd": {
+   "sha256": "df11164eb47c6e322ff21d069d2157098b032ced8dad369b00043fd00748020b",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/pgood2_mapped1.mdd": {
+   "sha256": "d7258badb4a6e28881a8710d05c1092833c44489ea95d9fb2e67e13346509cf8",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/rf_con.mdd": {
+   "sha256": "faa77b7c4ff7c1b6aba2f6e2c744431c6e16cdb0fa3ac8ac395a753d6f16bfa9",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/signoise.log,1": {
+   "sha256": "1ceb17c4c62f62d6362b62531ab12a5317c61667e57b2c7f0b76f60d9f300b95",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/siv103_vco_mapped1.mdd": {
+   "sha256": "1be8851d7aed859b652d0f8d5f7f24b3eb47a6cfc81423a602ee9dcb6fb27150",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/tdr_core_clock_card.brd": {
+   "sha256": "0719ff6acac7362d76a1484e3673ac7d5ddd77e6a3f831d3524ec3ac6e6ba07f",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/tdr_core_clock_card24.brd": {
+   "sha256": "e96b8495385b188e536e7177c019a140f675591e3fa8e5117d65405db011cb35",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/tdr_core_clock_card24_1107.brd": {
+   "sha256": "e9d979d25c2f7e16dda0b152a8683580e591552956efae3379cf3d39707d7c4f",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/signoise.run/cases.cfg": {
+   "sha256": "9e212d2076b6389184d93d70bdb19e588052c1b75d89dc735bd5e18a5be38a4e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/PCB/allegro/signoise.run/cases.cfg,1": {
+   "sha256": "0aa316d1d7dd4e17baa0691e10a6a4b21f6098b4e72824cf806401ce2bf79818",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/CapOutput.ps": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/CapOutput1.ps": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/devices.dml": {
+   "sha256": "afb7f62a11c45daf426af66a5e15232b0a784b07ef4fdc281b28dbf2e3dc3e9b",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/devices.dml,1": {
+   "sha256": "6929d766e4df57a28b7672143c228e7635fc6741907fbbd0b2149b864c6c78ff",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/PZ7035-7045-7100-LIB.DSN": {
+   "sha256": "76e849bbf245c17f8e5dd11ce37fe5130b5af048842ce8d79e5d6adec02a5ebb",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/README.md": {
+   "sha256": "c1b09cb7fea001da4fb1c805885b52184b6b9da8edfbbcabef64af2c1d66e10e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/TDR_CORE_CLOCK_CARD - 1030Backup.DSN": {
+   "sha256": "be83c329a6b976e598a05c84d4864d0c205fdb0113f1c89e1b25e152e202f74e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/TDR_CORE_CLOCK_CARD.BOM": {
+   "sha256": "eab4f27dc28760370388ba75f6a96b614e5056cb529a111339b4994b7037cebb",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/TDR_CORE_CLOCK_CARD.csv": {
+   "sha256": "810c64301cd3798b33811289364b88b39596b01d0d11bb54753d0a743b2ff9af",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/TDR_CORE_CLOCK_CARD.DRC": {
+   "sha256": "964d25067c3c25b70715621fc7691e27f0696eb96c708d8a1cf221a67bbdba95",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/TDR_CORE_CLOCK_CARD.DSN": {
+   "sha256": "5a13534df48a489cab22cf62b281fc8ce3247a012ba4cbbbfc26f2555d79d02a",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/TDR_CORE_CLOCK_CARD.DSNlck": {
+   "sha256": "205d000aa762f3a96ac3ad4b25d791b5f7fc8efb9056b78f299f671a02b9fd21",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/TDR_Core_Clock_Card.md": {
+   "sha256": "b387b8161d7c5e1f02ead9484081776499c3f6baf5b5f668b543734c3166da13",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/TDR_Core_Clock_Card.opj": {
+   "sha256": "559404b8bccfa1aa6bec24daf39734e17ba8e8fd7f7253e36eb4024642d5d092",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/TDR_CORE_CLOCK_CARD.png": {
+   "sha256": "0ad0ea15b0126afaf8b679236065e3cfe876563b895ead1418cd22c729c2761c",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/tdr_core_clock_card24_装配图.pdf": {
+   "sha256": "b2a7d33f6ce810429279331740d3afe71200fa425c424e29819653d85b0cda78",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/TDR_CORE_CLOCK_CARDV0.2.pdf": {
+   "sha256": "9aaf9176b99b5b6e1f222653d528492488c0e727e526b979b88ab741e1fdc97e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/TDR_CORE_CLOCK_CARDV0.3.pdf": {
+   "sha256": "962e0718d0992f45030ffc4076c134c6410d64025c237a4e5dbf9fdcf0227532",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/TDR_CORE_CLOCK_CARD_0.DBK": {
+   "sha256": "c80628c904fedb77e2daadc47ce4887f806a9d4bcafedf92ec952b76b56d1951",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/TDR_CORE_CLOCK_CARD_BACKUP.EXP": {
+   "sha256": "5968d9b87288d3416328f10dd92573e7b9b7655f3481526501aa3a1590a1a3c5",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/TDR_CORE_CLOCK_CARD_RE.EXP": {
+   "sha256": "5f14e094f622e1cf9280e80a349cdec9e5f58737418ec6e25da3999f3631555c",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/ad9910_dds_mapped1.mdd": {
+   "sha256": "df37da5c924d5d535047c1387e0d490f0d638057c2b0877ec193a132820dfbab",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/ad9910_res.mdd": {
+   "sha256": "5e2f68377e386bbd1bcc71036757a4d27d1f2cb14ac0d7742f09d7d95dfc8cf3",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/afd4002_phd_mapped1.mdd": {
+   "sha256": "bd30a63bcc646285398b24621cd1de3061b8a3c96db2e1fee11afbce36b4ade8",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/allegro.jrl,1": {
+   "sha256": "d6a4cee8ac66ad0c727fdb6aa83f668e19a5312e3410cbc761343688d1c6c573",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/allegro_24.1_S006_4326263_AllegroMiniDump.dmp": {
+   "sha256": "a043543a5b6f499faa3cefa35b3ee917426974e72cdd985c7faa35071d7d7777",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/allegro_24.1_S008_4387554_AllegroMiniDump.dmp": {
+   "sha256": "29f4bc868b909525521bdf26c538c4881e1294da32fa5323762f43bec156ef64",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/altium2pcb_viewlog.txt": {
+   "sha256": "efc03ae5705f62e3e65ca629925c4de477c53e7f4cd17e3ef9687fb85a1fba18",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/backup.brd": {
+   "sha256": "3da47027dd259fe1d92bcc0449d80ab20400fdfab1b87034bad8353bffb28928",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/batch_drc.log,1": {
+   "sha256": "2eabefe58e32a414ddb716668e348713289327c29dc868e8579a49aa177e4aca",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/batch_drc.log,2": {
+   "sha256": "cb8fbed54ba43b6c4ee05093e7638b3ac75a2922d895915b46185b80b45f96da",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/batch_drc.log,3": {
+   "sha256": "30ab89ff73bf9593b65174e53a79766d62a3618576f6287575b9be26edf3c7f2",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/canbus.mdd": {
+   "sha256": "de3379281bf855106bff29c3ee8c20cf472012840974d408049467fe1a33b682",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/canr120.mdd": {
+   "sha256": "a9f866055c0e3f66e11d64a4cf48f60c559091e72ffba5cd46a9f3447be91ee2",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/create_parm_form.form": {
+   "sha256": "a55c80cb47cded6955b21655b4a24c8a2a45f0eaf13f9a384ad5c007838c884e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/DB9_Fillter_PCB.brd": {
+   "sha256": "c2aaaf4b2b832b74fe72ae90d927e1a4d2bc80afbfe5ad5ded52779240cb9a69",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/dbdoctor.log,1": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/dbdoctor.log,2": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/dbdoctor.log,3": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/dcdc3v3_pwr_mapped1.mdd": {
+   "sha256": "5ef087a01692ed10a9a5cff3772533a058ade15b3aee3ed8d5ecd48e7c3d7add",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/dcdc5v5_pwr_mapped1.mdd": {
+   "sha256": "12446811767c43036bcdba10c435cfc25d48dc13bff24f3bfcb62e14f146d613",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/dcdc_pwr_mapped1.mdd": {
+   "sha256": "f619b3241a01d0e081c39b0f419fd08b2ed4715aa7078e4d9d92df70fb6e51f7",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/degas.log,1": {
+   "sha256": "0addd4d781e60b390f31f93d80bd4d1424e1648e9959023412ee138d11e740b9",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/degas.log,2": {
+   "sha256": "05e0c92c6eeb02ca5dc584c09e97ac4d57e819196512ca11b8831accc2a307e5",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/devices.dml": {
+   "sha256": "6c77e1f0f0b1ecacf7c7a810966319e78579777bc9e76c43522d232a19375391",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/devices.dml,1": {
+   "sha256": "62ea30295318eca51b7b31f339d7f66631a4d1c60ba2e3199838d9fb476b6e08",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/devices.map": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/eco.txt": {
+   "sha256": "aa3c372cc7ff4ce4f74b0d2dc8439d643814f456a090bfbc49e251b2d1c49d62",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/eco.txt,1": {
+   "sha256": "8bac9521d0eddd6a75f519e9c4935f9bccb5e4eb9a2ebf719680488262b400e8",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/emi_fillter_mapped1.mdd": {
+   "sha256": "bf9da147795fb33123b96bb5ba924eae4992f568274adb45092818e5b0d1bbd5",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/genfeed.log,1": {
+   "sha256": "75bb90e321855e529f76bb9100af240c8b5e9aea2d5cd35ccb0d32c2fd5d5b44",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/genfeed.log,2": {
+   "sha256": "11e7db97955826f935e5635f72b215c374034c65d69709309fd8e07e3ce5c87d",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/genfeed.log,3": {
+   "sha256": "f0e02f017906ab2ffb6e9420bc0328eea73530346eaa46346879342c6b5a2a64",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/ipc356_out.log,1": {
+   "sha256": "a13c8c11c7a03929139e286f19ffd1ad5f892bed90b029e1d8150a8beb661089",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/ipc356_out.log,2": {
+   "sha256": "5dd48d67c8f64625dec9966fcc43aac68d7d063a27f3fa979901ac611343d226",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/ipc356_out.log,3": {
+   "sha256": "92ce90d5fd95502b8869236cd32f1f41062a656048f86d0a806cc8e342f0132c",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/ldo_lp5912_mapped1.mdd": {
+   "sha256": "e27ccef0a3e937e77728cfcd86ef9934ff54f227025b6b4aabbb9497a0017d37",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/ldo_pwr_mapped1.mdd": {
+   "sha256": "9d4fde0e0be0d8c23cddd1bfca0720bb39a93c9fdc957464c3a3ce695598c2a2",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/ldo_tps7a47_1.8v_mapped1.mdd": {
+   "sha256": "aaed3f6e6a46ff948ec4849c7fd82a4538b1f0092829cde8e82322d2c6f0d817",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/ldo_tps7a47_3.3v_mapped1.mdd": {
+   "sha256": "882324d5eacb4f9d72aa1b1435a901d5dc2ca97e660089664757904dc533a746",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/ldo_tps7a47_5.0v_mapped1.mdd": {
+   "sha256": "94c49958fdaad803c4d95daa87d43a3a2522c599f4fbf15f3f10e6b3dccd8cc9",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/lmk01010.mdd": {
+   "sha256": "40e7d511776cb047828e54a75d5d2cbb15eb879f0b96da2840d2f416a2709688",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/lmk01010_clk_buffer_mapped1.mdd": {
+   "sha256": "fbfaf7bdd1144c513b0df01b42360d2be79584d6c734f3193ff834bfe66a82d2",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/lmk_mapped1_mapped1.mdd": {
+   "sha256": "11e469085377b616bf7b3693e3603523110e51c0dcb2cf6f98aa2a76ae064d72",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/lmk_pwer.mdd": {
+   "sha256": "3590bd5379b993a23abd70729ee93d261c67a83844f7a38ada4ac7b0128fdb01",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/lmk_rc.mdd": {
+   "sha256": "1c15c4fb539ded2e77de4d21119a4d198b6dff73c7fe1433942400771d4ca5b6",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/lmk_rc_mapped1.mdd": {
+   "sha256": "e438514fd5568115c09d692b88b58ffb5b91831eee5542dd50f76dab7902e575",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/lmk_rc_mapped2.mdd": {
+   "sha256": "5b7e4d763cd859ca9f380c17e9b6434c2e8b53d966df52dfec451c88c949c003",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/lmk_res_45.mdd": {
+   "sha256": "2001fa8228f1cf9ce6072d62fff9f15ae7c917b04db5708840af3b615efb124f",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/loop_flitter_mapped1.mdd": {
+   "sha256": "df11164eb47c6e322ff21d069d2157098b032ced8dad369b00043fd00748020b",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/master.tag": {
+   "sha256": "59ba2ec3f9a74d78cf2d27630e134296656846f2aed5a256161bcb802c5611fa",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/mcu.mdd": {
+   "sha256": "16a9f50cdf88b789387a0925c7aca4d08592613c5c62ee9121e84a803f10b1fc",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/ncdrill.log,1": {
+   "sha256": "336489955e7d17dcd7e2ce8107c97f0a56246a97e4cf8580d407ac1fe59831e7",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/ncdrill.log,2": {
+   "sha256": "ddb1434f9d0fa1a1bdf75101d99a6a32cf5fedfbad5e71cdae92a9846e27e444",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/ncdrill.log,3": {
+   "sha256": "ebdc0a3ce213cb889e120cf36d73171e8700aced63c1e0de4947faa1ed7567c7",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/nclegend.log,1": {
+   "sha256": "cd03a318ffe94d3c964305b32d431e9cc96d1fa6973f10d39837705002a2aa1d",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/nclegend.log,2": {
+   "sha256": "0b93070679ba37f34571a29b61de9f769d517ffbdfd90ce1dabce576ef3ffce8",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/nclegend.log,3": {
+   "sha256": "630317a6f62df7d6c9574fb4f0b099d88f8ab80ee70b4cd7c61bb6b52073b6e1",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/ncroute.log,1": {
+   "sha256": "4adfabd82d19bbb521084d58a7051de1d3b34c7a0a550b90165001b51ee366ae",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/ncroute.log,2": {
+   "sha256": "7be0455a106da1b73f7864cb9c126e3d06082d970dd71a20e33c96c89878f599",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/ncroute.log,3": {
+   "sha256": "2e5cc1925805cfb145f6fc96f0444013977457df85a364d08c88d525ddbd6ee9",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/nc_param.txt": {
+   "sha256": "5c5be02c0acbab2d299c6376145cd511bb9a9f5d224e5f666324ea6d5264a372",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/netrev.lst": {
+   "sha256": "3aee358be84faf50f252d07836928ca7c99019990de21ae4ed66ccbb858d9a84",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/PCB4.TXT": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/pdf_out_config.txt": {
+   "sha256": "f3366d6665408f01b75308cb7965eb631918196ebaf29c67c4020fc135e85e78",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/pgood2_mapped1.mdd": {
+   "sha256": "825126b801f5b6ba6caf2ea6467d50486d15ffafc40705ef30bfdb0074668d94",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/photoplot.log,1": {
+   "sha256": "954ad46a1bbd4454246e4f5258bf855c43ace5cde5ec55d31d38e05f71965350",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/photoplot.log,2": {
+   "sha256": "488800902f11c8bef94c7ee060047879ef694c6dc98d6980a6ab17d70a7fe112",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/photoplot.log,3": {
+   "sha256": "4abdf04dd8a7552c60c93f47168ba9db8f7902f9fd097140200abc7bd05d479c",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/plctxt.log,1": {
+   "sha256": "539efb3a2129e3b2ddace7bc0f328905634624a40ac14d8c8e36b3ea58f2fdf7",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/plctxt.log,2": {
+   "sha256": "3984525fa2ab37fc7698f7c2fd81b5a9930e3a18f5e678fc8ca63c59524f79dc",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/plctxt.log,3": {
+   "sha256": "a91e03ad7bcc8acdef767220a77258c4b8387aa5727e4eb1f7cff331a7f1c6bb",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/refresh.log,1": {
+   "sha256": "82aeed12f4937ffe75bda39aca03d1e6658d27e4291503b4abcbd7b57fca5a75",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/refresh.log,2": {
+   "sha256": "1b438713c9a606e5cf0c3d31f706b450f4e147e590199373965aa520bd502e45",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/refresh.log,3": {
+   "sha256": "8977e8cb8bd93eccf617a4a6b7d702964dab0a57db190ee1f63e9dec292f6f55",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/rf_con.mdd": {
+   "sha256": "faa77b7c4ff7c1b6aba2f6e2c744431c6e16cdb0fa3ac8ac395a753d6f16bfa9",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/RO4350_L8.tcfx": {
+   "sha256": "83926eb9db52f082743fcb37fea168fb8750a1812ac2f269226e5449e9156a44",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/rst_btn.mdd": {
+   "sha256": "18701fe46df16c51246c0beaad253c08ef3cfa8a17d12effcba78bf3cf700148",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/shapes_without_nets.rpt": {
+   "sha256": "9364df013f270413064fb115b71b59d426ef6e027b613647d86bfc1a35472b35",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/shape_islands.rpt": {
+   "sha256": "0900f73e28885b055218e06ff09eaa2ff6e3b6c9bd1950477b26572daec2a004",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/shape_islands.rpt,1": {
+   "sha256": "6f6c1efc1c77dc1732d5cd07886f5353b3fa2543cd1b3362f7b18f750aaedb45",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/sht20.mdd": {
+   "sha256": "bd41439173df08a9bcd1a5c9854edc6e0973854df75e05def2418c1b69f3a911",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/signoise.log,1": {
+   "sha256": "a74be1bbadc39ec0b7f8bbca229fd0385e525170a2956714141413188609aef3",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/signoise.log,2": {
+   "sha256": "a74be1bbadc39ec0b7f8bbca229fd0385e525170a2956714141413188609aef3",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/signoise.log,3": {
+   "sha256": "7dd6f5e8dd38c9cebc34c9724b3c34cd2eb8c72098844f7ad99d7b1a4192f42d",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/SILKSCREEN_tdr_core_clock_card24.pdf": {
+   "sha256": "d88abf2045895e8675b082664dedcaeb33667d96467658016b0c417a0382c607",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/siv103_vco_mapped1.mdd": {
+   "sha256": "1be8851d7aed859b652d0f8d5f7f24b3eb47a6cfc81423a602ee9dcb6fb27150",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/split_plane.log,1": {
+   "sha256": "a2e6ff430dda213712b3562ad229ff234b3fd26ec60d5ea482d6154cd6bc888a",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/split_plane.log,2": {
+   "sha256": "5d1ae75a490100d6887dc08a63aed8692c2ab720c4bfdbc7eda7bbb4ce68b89c",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/split_plane.log,3": {
+   "sha256": "a5a8dfd16301646c008b33a386c8da2502b64f94b7cfa03d6b89d491ab18b996",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card.brd": {
+   "sha256": "0719ff6acac7362d76a1484e3673ac7d5ddd77e6a3f831d3524ec3ac6e6ba07f",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card.stp": {
+   "sha256": "27691fe51d13838a010cd008131e2bdad84690d0d87024eddde5e64925ee3536",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card17.brd": {
+   "sha256": "055cb5caa64d41107e4602a02d1c237f128fe63a306844e5c7179e44c5980c2e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24.brd": {
+   "sha256": "807769c5eb626602a122537d09a70b60c33bbbec0d5ddc8c114563ccb8e6be39",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24.ipc": {
+   "sha256": "5602c40b3d020a0095b4b17031e8db7f2107fcdc287a64bcb8aa79a3f1ec00c1",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24_0124.brd": {
+   "sha256": "d66e90e6d627d4da412786cf4b4bb767ad75937a520f7a4f4c778ef0c5ce0bc6",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24_1104.brd": {
+   "sha256": "b589641b74914e35e48aa786ba229bbf4e6431bf012e9c8fa62dfa376ff09c42",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24_1106.brd": {
+   "sha256": "abe47e0cebe9ccf0805c0202bbf344db930db8a3961e7ab97e5338819f1e7b60",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24_1128.brd": {
+   "sha256": "5c1e671f2c1d2883d2d00e86ae5e5cff4efd779485de7d0ca9246b1d88c1c328",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24_Report.pdf": {
+   "sha256": "511b1b42529f81b8ddb5e578b0305ad6d699358b124012a5e546a83827bc71ac",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/trig_in.mdd": {
+   "sha256": "07b5c13e3add9418313c58a3efca5d6d817417ed82c34d40959448bfaca8273f",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/trig_sync.mdd": {
+   "sha256": "d9e35fd23224f1abe09377ea109a683d1fbc0d2a09bf46bbf33637cb22982590",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/devices/c_c0402.txt": {
+   "sha256": "1fe8da88a1ac8be1274d70444500b1ba3d3435cd7462432163207f53920f78d3",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/devices/d_dsub-th_dmr-9p.txt": {
+   "sha256": "b69117a91aa7711840e72d37b37cf5ad8b4f512fda594dc7a0f606bacd4701b6",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/devices/d_dsub-th_dmr-9s.txt": {
+   "sha256": "027b9d518450bd2228e35450c7d121870d6b544bdf8a443d5a004d6274a5e713",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/devices/l_l0603.txt": {
+   "sha256": "05c9755800da0f7615660bf5045b2f679b941514f2fa37c2899921e99270d8a5",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/devices/u_filter-smd_4p-l1_6-w0_8-l.txt": {
+   "sha256": "72262cd4f1e834bb2923ea2038057000b5051bbb59e1cd0bd7bdc2ce61d3736a",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/ADB.art": {
+   "sha256": "3862722d000e1e48e0e0c1d0106390f0a2848c01896901237e2db8685c9da6bd",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/ADT.art": {
+   "sha256": "3672966b4b5ae7fd19cf7a77914e02f8297f32126824cda5faa3178d31b5acfd",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/art_param.txt": {
+   "sha256": "05a172774bddd16ae6fd52c785e8b02a4bcf603e7fbeff72de9068565da4cb85",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/art_param.txt,1": {
+   "sha256": "05a172774bddd16ae6fd52c785e8b02a4bcf603e7fbeff72de9068565da4cb85",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/ASSEMBLY_BOTTOM.art": {
+   "sha256": "b7027960c23c968194d6f9c07110f8a1f390d1738a11115cf7fe9aa7f39bcae9",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/ASSEMBLY_TOP.art": {
+   "sha256": "2c6b969192956687af88e1ea7ea7823023aaee133e1f2b0519050d57009f7ef6",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/BOTTOM.art": {
+   "sha256": "0499629b49f353f8acae8a2ad33a79ec969b662af6ddf16a999ff11ee9b8e95f",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/L2_GND.art": {
+   "sha256": "2dc627d226e70d8fafa2666da1499cae1abb7dc228350dba8ba0d7ffc2cf018e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/L3_SIG.art": {
+   "sha256": "b34960a424f9ca09cb4d96b2a0beec2460c773422d1f14ae6b8139ae180c40ee",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/L4_GND.art": {
+   "sha256": "ea7bb5db960b4f71a15c275619053c5a7c81b951fd3a482a0a7cfefc1641c2af",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/L5_PWR.art": {
+   "sha256": "c29193c82edebace65896aae848726d0b6497093f8bcd29a41c7d35032a0aec8",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/NCDRILL1-6.art": {
+   "sha256": "c5d9666c9c4934511dd81ef3bab3d31b1905aaaec888a48faa16c21c31032914",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/ncroutebits_auto.txt": {
+   "sha256": "7102a41ebef378362a344232f2f197a4d20cfd93611f48c3bb8799a40ec52e88",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/ncroutebits_auto.txt,1": {
+   "sha256": "db846e2a0fd5f793c045f11efc5c9fcdfa24e18f71b29aea4a5a5d5f584d69de",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/nc_param.txt": {
+   "sha256": "edd8b23de536185f56df92526042b3a503461e5e5a8daedc65d972ef68b75cea",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/nc_param.txt,1": {
+   "sha256": "edd8b23de536185f56df92526042b3a503461e5e5a8daedc65d972ef68b75cea",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/nc_tools_auto.txt": {
+   "sha256": "6d3756523801d652d5c1aef4a9321461332b146282422e56bab2627079377142",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/OUTLINE.art": {
+   "sha256": "3fe637c9e4d68881298432a28dc80be9d2b30325395c7baa19737fc855b67f80",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/PASTEMASK_BOTTOM.art": {
+   "sha256": "a6a416304a27e342aaf388454b058bce6a2460037ed8357067e382a5d5870f62",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/PASTEMASK_TOP.art": {
+   "sha256": "a105f3d2d1e9d17ef1fb17a7c965197278c163637238d6199f36b98ac99059b6",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/PDF_BOTTOM.art": {
+   "sha256": "02162b1c5574bd9fc8f675c20d5f37c4ffe2657a36f175beecfabd41895aefe7",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/PDF_TOP.art": {
+   "sha256": "081905b1b53162623419c505f5f97665fd5c9c16e5ebc19e439be4747069e500",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/SILKSCREEN_BOTTOM.art": {
+   "sha256": "cfd0f8eca5b16b8b79669777768dbcab35cc0518e383fcd46f822ea407769a4e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/SILKSCREEN_TOP.art": {
+   "sha256": "a6b7e83db048a5046f1cc688b7efdf74d4e8961bced167adbea1b9cececc0e8a",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/SOLDERMASK_BOTTOM.art": {
+   "sha256": "5d50b3cf62ba7b95bcb5e62bafa3b149fd8810d428e2affe4ced35bf359a69f2",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/SOLDERMASK_TOP.art": {
+   "sha256": "c077cc9b69cc24cdc4d554feb4764ab204495e677a0889849b900c836902f6a4",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/tdr_core_clock_card24-1-6.drl": {
+   "sha256": "df03ce2884f5bd2eccd5279940289d4b5d982da8dae5f84f82ccdcc4a011cd3d",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/tdr_core_clock_card24.ipc": {
+   "sha256": "5602c40b3d020a0095b4b17031e8db7f2107fcdc287a64bcb8aa79a3f1ec00c1",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/tdr_core_clock_card24_1-6.rou": {
+   "sha256": "aff2b2aed407b05db8390ceb7706465c7dea8417f26fa256dcc1372a2e9309dc",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/GERBER/TOP.art": {
+   "sha256": "ded9f5a3dd63ef26f3a7322fa50435558ed7b5bd36bf633cd21faf5045e0e651",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/signoise.run/cases.cfg": {
+   "sha256": "9e212d2076b6389184d93d70bdb19e588052c1b75d89dc735bd5e18a5be38a4e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/signoise.run/cases.cfg,1": {
+   "sha256": "0aa316d1d7dd4e17baa0691e10a6a4b21f6098b4e72824cf806401ce2bf79818",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/signoise.run/case1/sigsimcntl.dat": {
+   "sha256": "0598b147fb78b21151fa0622c360ceb4ca91215c6e7f091922e29c0410495327",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/signoise.run/case1/sigsimres.dat": {
+   "sha256": "b2171cb3bab4f473cff57d065ca9448de542d538274a78ab5ac9075843403d80",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/c0402.dra": {
+   "sha256": "2f8ec32a95d794379dd217001d6eb9947871280ebfeafe4063337fc4daf4d47d",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/c0402.psm": {
+   "sha256": "7eb24862320f7c7949c030a44d70fbcdf9eb334effe31a618ffb6d245ef33ec4",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/c0402_pad_20x21.pad": {
+   "sha256": "52200257edb3d0da9dd4f8496f4c6b73f7e68e5392ec912aa9946e8ac03703be",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/downrev.log,1": {
+   "sha256": "3ea1d8b145b8a615baccbaf3cb1172767e8fffe26d292697ec4088e9553282b2",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/downrev.log,2": {
+   "sha256": "e7214d0dabee9e0b500d3e0454c2d8a63c1f1ad44201fe512ee21e892405d46c",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/downrev.log,3": {
+   "sha256": "388ff9dfaadaf2193f604d8cd18180199f46d141b08d6cbd65dd6a0e03541d9e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/dsub-th_dmr-9p.dra": {
+   "sha256": "d1efa756040420db780272df5d6cb026c8137b5737a08024ba85b6ada62de3e3",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/dsub-th_dmr-9p.psm": {
+   "sha256": "7b8d81773efb29ef8a3f4fd720c9234941be4073b668b6546e77ee191c4a9229",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/dsub-th_dmr-9p_pad_197x197.pad": {
+   "sha256": "db0f49be514c878c731dab8de38b81e473ce529c69fbd022476f7d414ced5762",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/dsub-th_dmr-9p_pad_67x67.pad": {
+   "sha256": "61155257bdfd1757ad1a0536c267fe896c4b34a68eb90c99add104c7b91ff790",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/dsub-th_dmr-9p_pad_67x67_1.pad": {
+   "sha256": "6ea3478fe4814556409eb508c3a2e42f8dc3d4d43162ef82ef668201fb32fb60",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/dsub-th_dmr-9s.dra": {
+   "sha256": "c23f50fff933e4bb39b85eccc626b659d8907706c7a4bb298d9d4327bcb68533",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/dsub-th_dmr-9s.psm": {
+   "sha256": "ec3b8daa8d8cdd4693d7181fa9d1ac75937ad4809f1b545f3645ccf84f05d765",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/dsub-th_dmr-9s_pad_197x197.pad": {
+   "sha256": "509371a2bae77c821a625a55ccd177a96dfd951c3b75c167992466eecd6e6196",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/dsub-th_dmr-9s_pad_62x62.pad": {
+   "sha256": "0e465ab0d972359e66a59caa5652286906464a194600d4817fca8dbe8539947d",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/dsub-th_dmr-9s_pad_62x62_1.pad": {
+   "sha256": "7b08ccbe72ff9329ef203d464bedfb084c7916f47f399d951e3bb7cbe559c80b",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/filter-smd_4p-l1_6-w0_8-l.dra": {
+   "sha256": "a510c1025a79a9e7cc2210ccd1c78fa1b39eba23b37c63b1ae3d2d7326a9d37a",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/filter-smd_4p-l1_6-w0_8-l.psm": {
+   "sha256": "1885275a74c713fb94653be382af8b1f06c3495d7f1485944567c5e9792cf51c",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/filter-smd_4p-l1_6-w0_8-l_pad_20x16.pad": {
+   "sha256": "52f5c5ab6dbd473f9d7c4681bae437a8a5b63a6de2e52a4c1ce8183dc89489c5",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/filter-smd_4p-l1_6-w0_8-l_pad_31x16.pad": {
+   "sha256": "019825781f2d444c648f64ba81773632286b65d17ac5abda5e90d406899602fe",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/l0603.dra": {
+   "sha256": "7e35feb0c1eef9e821e1d87d768d5607afc8648d71b5b5c255f557138f605aa6",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/l0603.psm": {
+   "sha256": "01126c5c05e83c226fa067f2dc605698810a3def82e7c6ba90be0727fe06f8bc",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/symbols/l0603_pad_31x34.pad": {
+   "sha256": "4e5518156003f4f06f4b9575b4bd5fd7cabc005bd68a7fcc25f393a831696487",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_CAM.zip": {
+   "sha256": "1b2cb1b1b5747952b57274d509d5f4e6bf4f9a7311ecc2d49386d8d4eba2c0d0",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_SMT.zip": {
+   "sha256": "b468e6e592068744aa7d1fe30b7d9a7e1ca6bd9beca11b4f0a9fa6ba4b53df08",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_ASM/ADB.art": {
+   "sha256": "3862722d000e1e48e0e0c1d0106390f0a2848c01896901237e2db8685c9da6bd",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_ASM/ADT.art": {
+   "sha256": "3672966b4b5ae7fd19cf7a77914e02f8297f32126824cda5faa3178d31b5acfd",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_ASM/ASSEMBLY_BOTTOM.art": {
+   "sha256": "b7027960c23c968194d6f9c07110f8a1f390d1738a11115cf7fe9aa7f39bcae9",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_ASM/ASSEMBLY_TOP.art": {
+   "sha256": "2c6b969192956687af88e1ea7ea7823023aaee133e1f2b0519050d57009f7ef6",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_CAM/BOTTOM.art": {
+   "sha256": "0499629b49f353f8acae8a2ad33a79ec969b662af6ddf16a999ff11ee9b8e95f",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_CAM/L2_GND.art": {
+   "sha256": "2dc627d226e70d8fafa2666da1499cae1abb7dc228350dba8ba0d7ffc2cf018e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_CAM/L3_SIG.art": {
+   "sha256": "b34960a424f9ca09cb4d96b2a0beec2460c773422d1f14ae6b8139ae180c40ee",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_CAM/L4_GND.art": {
+   "sha256": "ea7bb5db960b4f71a15c275619053c5a7c81b951fd3a482a0a7cfefc1641c2af",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_CAM/L5_PWR.art": {
+   "sha256": "c29193c82edebace65896aae848726d0b6497093f8bcd29a41c7d35032a0aec8",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_CAM/NCDRILL1-6.art": {
+   "sha256": "c5d9666c9c4934511dd81ef3bab3d31b1905aaaec888a48faa16c21c31032914",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_CAM/nc_param.txt": {
+   "sha256": "5c5be02c0acbab2d299c6376145cd511bb9a9f5d224e5f666324ea6d5264a372",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_CAM/OUTLINE.art": {
+   "sha256": "3fe637c9e4d68881298432a28dc80be9d2b30325395c7baa19737fc855b67f80",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_CAM/PDF_BOTTOM.art": {
+   "sha256": "02162b1c5574bd9fc8f675c20d5f37c4ffe2657a36f175beecfabd41895aefe7",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_CAM/PDF_TOP.art": {
+   "sha256": "081905b1b53162623419c505f5f97665fd5c9c16e5ebc19e439be4747069e500",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_CAM/SILKSCREEN_BOTTOM.art": {
+   "sha256": "cfd0f8eca5b16b8b79669777768dbcab35cc0518e383fcd46f822ea407769a4e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_CAM/SILKSCREEN_TOP.art": {
+   "sha256": "a6b7e83db048a5046f1cc688b7efdf74d4e8961bced167adbea1b9cececc0e8a",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_CAM/SOLDERMASK_BOTTOM.art": {
+   "sha256": "5d50b3cf62ba7b95bcb5e62bafa3b149fd8810d428e2affe4ced35bf359a69f2",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_CAM/SOLDERMASK_TOP.art": {
+   "sha256": "c077cc9b69cc24cdc4d554feb4764ab204495e677a0889849b900c836902f6a4",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_CAM/tdr_core_clock_card24-1-6.drl": {
+   "sha256": "f834b4ed7d17ac95bb8525e5734bc043e32986ac670990d7d55a8a44625b3c26",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_CAM/tdr_core_clock_card24.ipc": {
+   "sha256": "416a5201a12fe26f67cf1d6a52f7c1123e5ba264b45bdebc3ef83930ba2e71c0",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_CAM/tdr_core_clock_card24_1-6.rou": {
+   "sha256": "d2ec803b5dffe2a0f35ad79ee32875a6702d3a2fa21ae28e7df9ced1920f0bdb",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_CAM/TOP.art": {
+   "sha256": "ded9f5a3dd63ef26f3a7322fa50435558ed7b5bd36bf633cd21faf5045e0e651",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_PCB/tdr_core_clock_card24.brd": {
+   "sha256": "4893e152e83cf2b6e6e56a5142cef67894149aabf3ee764a6bc559fe6255cd36",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_SMT/PASTEMASK_BOTTOM.art": {
+   "sha256": "a6a416304a27e342aaf388454b058bce6a2460037ed8357067e382a5d5870f62",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/tdr_core_clock_card24/tdr_core_clock_card24_SMT/PASTEMASK_TOP.art": {
+   "sha256": "a105f3d2d1e9d17ef1fb17a7c965197278c163637238d6199f36b98ac99059b6",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/01_DB9_Fillter_PCB_Stackup.brd": {
+   "sha256": "42244bd4e0e078bfaa6572181224610857b13c328adfaa357578b7cdfbe5d480",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/02_DB9_Fillter_PCB_Dump.brd": {
+   "sha256": "f16518c5e9ee8f945efbd73767b65e19f4ca8dc932969a67458919e3503709b5",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/03_DB9_Fillter_PCB_Logic.brd": {
+   "sha256": "867e405847dd9f976024d37e723d1efce2e15edc550b0ed6bad4729767fbc1da",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/04_DB9_Fillter_PCB_Board_Setup.brd": {
+   "sha256": "ef476d0d21aeea889522cf29bafea9d33cf2135a43d775ad298778a63f609d66",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/05_DB9_Fillter_PCB_Placement.brd": {
+   "sha256": "fa05760b103584958893d0fdc31d8f63f7934126673a5d32d299ee0617575c1a",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/06_DB9_Fillter_PCB_Constraints.brd": {
+   "sha256": "1120515220f6d3dcdaa51f7d8349f30216294a6955191f89090f092116ee1207",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/07_DB9_Fillter_PCB_Vias.brd": {
+   "sha256": "c0e3e1c5c76a6b812c257dee1b8b4a5c7e57cae5c2dfa1ab8a314211bd0ce95a",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/08_DB9_Fillter_PCB_Routing.brd": {
+   "sha256": "c71519423dcd46f6cd16b5c753f98e8627b15a1eb62373d91a0b0cf5cec273e5",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/09_DB9_Fillter_PCB_Fixconn.brd": {
+   "sha256": "feeee3dc96f30d387e656fc8d804052188b56d1e230ed501941f5e84044c9b32",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/10_DB9_Fillter_PCB_Shapes.brd": {
+   "sha256": "0a14ad351828a535a3439503b5c3150082f7cf3c50c814190d70bda7b0a39966",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/11_DB9_Fillter_PCB_Final.brd": {
+   "sha256": "a32be9415ef47bb23a0cc1c134741203096f002ce15b620127acc8a9391264b5",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/ArcRecords.txt": {
+   "sha256": "ed11792ed1d00097fa006cfa5ae28990abd79b90e1ca4537502fd0c2162c795a",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/BoardRecords.txt": {
+   "sha256": "5bc6ecf2fe17c69f75a2c1c58b0606d233b2324e04c0d21983f1854286cf43df",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/cdsCompInfo.txt": {
+   "sha256": "feff6631709f649d0965e41a03bd9248a63a91e5b4b4efe30cd3531f0ba13c32",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/ClassRecords.txt": {
+   "sha256": "8cf30bbbdd5777406601e54a44423ece291e44327de8a6d9ed0532456aba5cea",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/CompBodyRecords.txt": {
+   "sha256": "6b484837d09c78bf7304c65ece37123ddc62e9857a3716f67910b8a306a10890",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/ComponentRecords.txt": {
+   "sha256": "1550c51b0b254cd5fbedee11e67a0ae60a55221d4d66c6ba44b53bc9baf5a580",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/DXPRuleRecords.txt": {
+   "sha256": "6ed5ed62d7e9e85e87000fe9d1d1c2f183e07069fc816b3ae4c36651b81bb66b",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/FillRecords_cmp.txt": {
+   "sha256": "6b484837d09c78bf7304c65ece37123ddc62e9857a3716f67910b8a306a10890",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/FillRecords_misc.txt": {
+   "sha256": "6b484837d09c78bf7304c65ece37123ddc62e9857a3716f67910b8a306a10890",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/FillRecords_net.txt": {
+   "sha256": "6b484837d09c78bf7304c65ece37123ddc62e9857a3716f67910b8a306a10890",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/Intermediate.txt": {
+   "sha256": "bf8862b51f831628401a43a2db816c4d16ae57058044ae4ad61d09ab067cf3e4",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/MiscRecords.txt": {
+   "sha256": "4f3132636aa58294cddbc1beb72c2d9b2b9083d27c0e8420904270f725de3bcf",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/NetRecords.txt": {
+   "sha256": "9d54568206e9ca6c97bb9fac621c559a76f8b1965afaad84ed7959f09b065d44",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/PadRecords_cmp.txt": {
+   "sha256": "c6644d9773af45c5f7a4515bf50f5be596dbe9a61666c240203a6eda5a075402",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/PadRecords_misc.txt": {
+   "sha256": "6b484837d09c78bf7304c65ece37123ddc62e9857a3716f67910b8a306a10890",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/PolygonRecords.txt": {
+   "sha256": "c8b72be4bda73f48039acc329cb353c8bb6b0ec8e1f3373b4cbae96a681ff1ac",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/PrinterOptions.txt": {
+   "sha256": "b62ff9d23b0c937676a7a17fd0994b9a1fcf77d9991c03c3514053604cd94afd",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/RegionRecords_cmp.txt": {
+   "sha256": "5e69ffbbe0c5f8f36cfd2f44e5be1cc9774cf49ef7d0635b95632d2e13623b49",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/RegionRecords_misc.txt": {
+   "sha256": "c26978b32ef08796acd25e6ad99c76ff0e53d999d40e9c208e29478b4f9c06d6",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/RegionRecords_net.txt": {
+   "sha256": "6b484837d09c78bf7304c65ece37123ddc62e9857a3716f67910b8a306a10890",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/RegionRecords_poly.txt": {
+   "sha256": "8fb2b312bd6e86a5bac372e41b090d497dfe62a0e09c0ba674f91b187f2c15ee",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/RuleRecords.txt": {
+   "sha256": "ae893eb12ab78dba5b11284801e5eb764ab25acfd2bcbd1e8fa11f774dea1dc9",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/TextRecords_cmp.txt": {
+   "sha256": "170fa2c195f3827f5a6d9320c2edb43975b9090afec2698bd97bb93170132138",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/TextRecords_misc.txt": {
+   "sha256": "6b484837d09c78bf7304c65ece37123ddc62e9857a3716f67910b8a306a10890",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/TextRecords_net.txt": {
+   "sha256": "6b484837d09c78bf7304c65ece37123ddc62e9857a3716f67910b8a306a10890",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/TrackRecords_cmp.txt": {
+   "sha256": "21052ca652ff90682b9fe00ed183b9b7ea4a360464cf21a48d1b1e2ba66f32b4",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/TrackRecords_misc.txt": {
+   "sha256": "964f4550b360094dabd4818b8a6f9e5a33891088d7f7b380a3b0573fea0829af",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/TrackRecords_net.txt": {
+   "sha256": "0a31260aa7a939d8719160723fe123e24c8ecece111ec38a08fd390f5c947e2a",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/ViaRecords_cmp.txt": {
+   "sha256": "6b484837d09c78bf7304c65ece37123ddc62e9857a3716f67910b8a306a10890",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/ViaRecords_misc.txt": {
+   "sha256": "6b484837d09c78bf7304c65ece37123ddc62e9857a3716f67910b8a306a10890",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/allegro/translator.run/intermediateData/ViaRecords_net.txt": {
+   "sha256": "671ea4f459b00b67d94009592b687c071e6e82f7a2c3759e706617da24c140f9",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/signoise.run/cases.cfg": {
+   "sha256": "9e212d2076b6389184d93d70bdb19e588052c1b75d89dc735bd5e18a5be38a4e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/Schematic/signoise.run/cases.cfg,1": {
+   "sha256": "0aa316d1d7dd4e17baa0691e10a6a4b21f6098b4e72824cf806401ce2bf79818",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/6L1.60RO4350-1-V2-叠层阻抗.pdf": {
+   "sha256": "eb62d4375e17e175f0c76ff85be289f36c25018bf37849e79ab3d06f7fe0c8d1",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/TDR_CLOCK_CORE_CARD 制板说明.pdf": {
+   "sha256": "902874998e8e765f6e509e59d06e88ae19334f4be2ca8610ba0f0db7db2cee4f",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/ASSEMBLY/tdr_core_clock_card24_装配图.pdf": {
+   "sha256": "937b0511dc64e9053e40649b529d414ff4e962a47b8935a26953d7215610e6d3",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/BOM/TDR_CORE_CLOCK_CARD.BOM.xlsx": {
+   "sha256": "6c50de0fb733c767d6629d3d6751a2880be2b6e6b70ca60df0ef0b088c7db962",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/COORD/place_txt.txt": {
+   "sha256": "077caaf7d04b8c21c3ab0754bc3569f7199fe8d05d37b613552af9de5d6b9b60",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/GERBER/tdr_core_clock_card24_CAM.zip": {
+   "sha256": "1b2cb1b1b5747952b57274d509d5f4e6bf4f9a7311ecc2d49386d8d4eba2c0d0",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/GERBER/tdr_core_clock_card24_CAM/BOTTOM.art": {
+   "sha256": "0499629b49f353f8acae8a2ad33a79ec969b662af6ddf16a999ff11ee9b8e95f",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/GERBER/tdr_core_clock_card24_CAM/L2_GND.art": {
+   "sha256": "2dc627d226e70d8fafa2666da1499cae1abb7dc228350dba8ba0d7ffc2cf018e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/GERBER/tdr_core_clock_card24_CAM/L3_SIG.art": {
+   "sha256": "b34960a424f9ca09cb4d96b2a0beec2460c773422d1f14ae6b8139ae180c40ee",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/GERBER/tdr_core_clock_card24_CAM/L4_GND.art": {
+   "sha256": "ea7bb5db960b4f71a15c275619053c5a7c81b951fd3a482a0a7cfefc1641c2af",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/GERBER/tdr_core_clock_card24_CAM/L5_PWR.art": {
+   "sha256": "c29193c82edebace65896aae848726d0b6497093f8bcd29a41c7d35032a0aec8",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/GERBER/tdr_core_clock_card24_CAM/NCDRILL1-6.art": {
+   "sha256": "c5d9666c9c4934511dd81ef3bab3d31b1905aaaec888a48faa16c21c31032914",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/GERBER/tdr_core_clock_card24_CAM/nc_param.txt": {
+   "sha256": "5c5be02c0acbab2d299c6376145cd511bb9a9f5d224e5f666324ea6d5264a372",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/GERBER/tdr_core_clock_card24_CAM/OUTLINE.art": {
+   "sha256": "3fe637c9e4d68881298432a28dc80be9d2b30325395c7baa19737fc855b67f80",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/GERBER/tdr_core_clock_card24_CAM/PDF_BOTTOM.art": {
+   "sha256": "02162b1c5574bd9fc8f675c20d5f37c4ffe2657a36f175beecfabd41895aefe7",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/GERBER/tdr_core_clock_card24_CAM/PDF_TOP.art": {
+   "sha256": "081905b1b53162623419c505f5f97665fd5c9c16e5ebc19e439be4747069e500",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/GERBER/tdr_core_clock_card24_CAM/SILKSCREEN_BOTTOM.art": {
+   "sha256": "cfd0f8eca5b16b8b79669777768dbcab35cc0518e383fcd46f822ea407769a4e",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/GERBER/tdr_core_clock_card24_CAM/SILKSCREEN_TOP.art": {
+   "sha256": "a6b7e83db048a5046f1cc688b7efdf74d4e8961bced167adbea1b9cececc0e8a",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/GERBER/tdr_core_clock_card24_CAM/SOLDERMASK_BOTTOM.art": {
+   "sha256": "5d50b3cf62ba7b95bcb5e62bafa3b149fd8810d428e2affe4ced35bf359a69f2",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/GERBER/tdr_core_clock_card24_CAM/SOLDERMASK_TOP.art": {
+   "sha256": "c077cc9b69cc24cdc4d554feb4764ab204495e677a0889849b900c836902f6a4",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/GERBER/tdr_core_clock_card24_CAM/tdr_core_clock_card24-1-6.drl": {
+   "sha256": "f834b4ed7d17ac95bb8525e5734bc043e32986ac670990d7d55a8a44625b3c26",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/GERBER/tdr_core_clock_card24_CAM/tdr_core_clock_card24.ipc": {
+   "sha256": "416a5201a12fe26f67cf1d6a52f7c1123e5ba264b45bdebc3ef83930ba2e71c0",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/GERBER/tdr_core_clock_card24_CAM/tdr_core_clock_card24_1-6.rou": {
+   "sha256": "d2ec803b5dffe2a0f35ad79ee32875a6702d3a2fa21ae28e7df9ced1920f0bdb",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/GERBER/tdr_core_clock_card24_CAM/tdr_core_clock_card24_CAM_装配图.pdf": {
+   "sha256": "d81375e57d88605f9945e97c015aef0d9025ac7d108c56c528155936f02ce9df",
+   "protected": true
+  },
+  "input/projects/TDR_Core_Clock_Card/工程文件/GERBER/tdr_core_clock_card24_CAM/TOP.art": {
+   "sha256": "ded9f5a3dd63ef26f3a7322fa50435558ed7b5bd36bf633cd21faf5045e0e651",
+   "protected": true
+  },
+  "docs/CONTRACTS_REGISTRY.md": {
+   "sha256": "edec4cba8dc703f6e5e8e6e00f894513b6b594747fc16e18f4d9c4d767aa8bad",
+   "protected": true
+  },
+  "AGENTS.md": {
+   "sha256": "9bd4549adc8f0183aee085d71f49016a3c3f1588faad63d5fc0139c9d74252ff",
+   "protected": true
+  }
+ }
+}

@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTS 施工日报扩展模板</title>
+<!--
+============================================================
+GTS 施工日报扩展模板（A4 纵向打印版）
+============================================================
+
+用途：
+- 现场施工进度日报
+- 安装/调试/复测日报
+- 人员协调与次日计划
+- 适合按固定流程导出 PDF；不建议直接从浏览器手动打印 HTML
+
+统一规则：
+1. 文件必须使用 UTF-8 编码。
+2. 页面固定为 A4 portrait：.page = 210mm × 297mm。
+3. 每页必须使用 .page / .page-header / .main / .page-footer 四段式结构。
+4. 页脚页码统一为“施工进度日报 | X / N”，增删页面后必须同步更新页码。
+5. 单页内容不得依赖滚动显示；表格过长时应拆页，不得压到页脚。
+6. 标签颜色统一：绿=完成/已协调，蓝=计划/记录，橙=准备中/待确认，紫=定位/专项，红=关键风险，灰=待执行。
+7. 图片统一使用 4:3 区域或固定高度，避免打印时撑开页面。
+8. Logo 必须使用与主模板一致的内嵌 SVG，不使用图片 Logo 或纯文字替代。
+9. 生成日报后必须先用 Edge headless 截图检查分页，再导出 PDF。
+10. 不建议直接 Ctrl+P 打印 HTML；浏览器打印框或打印驱动可能覆盖 `@page` 方向，导致纵向 A4 被横向输出。
+11. 对外发送或正式打印时优先使用导出的 PDF；PDF 导出后需校验页数和纸张方向，A4 纵向尺寸约为 595 × 842 pt。
+12. Edge headless 导出建议使用独立 `--user-data-dir`、`--allow-file-access-from-files`、`--print-to-pdf-no-header`；如遇 GPU 崩溃，可追加 `--no-sandbox`、`--disable-gpu-compositing`、`--disable-software-rasterizer`。
+
+PDF 导出固定流程（建议复制到项目 README 或执行记录）：
+1. 先截图预览分页：
+   - Edge 参数包含 `--headless --disable-gpu --no-first-run --disable-extensions --hide-scrollbars --allow-file-access-from-files`。
+   - 使用独立 `--user-data-dir=$env:TEMP\edge-codex-preview-日期`，窗口建议 `--window-size=900,2600`。
+   - 输出命名建议：`页面预览_日期_两页.png`。
+2. 检查截图：页数、页眉页脚、页码、表格、图片、结论条均应完整落在 A4 页面内。
+3. 再导出 PDF：
+   - Edge 参数包含 `--headless --disable-gpu --no-first-run --disable-extensions --allow-file-access-from-files --print-to-pdf-no-header`。
+   - 中文路径输出不稳定时，先导出到 `$env:TEMP` 的英文文件名，再复制回正式中文文件名。
+4. 导出后校验：PDF 页数应与页脚一致；A4 纵向页面尺寸约为 595 × 842 pt。
+5. 正式打印时打印 PDF 文件，不直接打印 HTML；如必须手动打印 HTML，打印对话框中必须选择 A4、纵向，并关闭自动旋转/自动适配方向。
+替换提示：
+- 将 {{...}} 占位符替换为项目实际内容。
+- 删除或新增行后检查是否仍完整落在 A4 页面内。
+============================================================
+-->
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  body {
+    font-family:"Microsoft YaHei","SimSun","DengXian",Arial,sans-serif;
+    background:#d7d9df;
+    color:#1f2328;
+    padding:18px;
+    line-height:1.42;
+  }
+  @page { size:A4 portrait; margin:0; }
+  .page {
+    width:210mm;
+    height:297mm;
+    margin:0 auto 18px;
+    background:#fff;
+    box-shadow:0 3px 14px rgba(0,0,0,.16);
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    break-after:page;
+    page-break-after:always;
+  }
+  .page:last-child { margin-bottom:0; }
+  .page-header {
+    padding:10mm 16mm 5mm;
+    border-bottom:5px solid #d9e1ef;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:18px;
+  }
+  .page-header .logo { height:28px; width:auto; display:block; overflow:visible; }
+  .svg-defs { position:absolute; width:0; height:0; overflow:hidden; }
+  .doc-meta { text-align:right; font-size:10.5px; color:#687381; white-space:nowrap; }
+  .doc-meta strong { display:block; color:#1f3864; font-size:13px; margin-bottom:3px; }
+  .main { flex:1; padding:6mm 16mm 6mm; }
+  .page-footer {
+    padding:3mm 16mm 4mm;
+    border-top:5px solid #d9e1ef;
+    color:#8b949e;
+    font-size:9px;
+    display:flex;
+    justify-content:space-between;
+  }
+  h1 { font-size:23px; color:#172033; letter-spacing:0; margin-bottom:3px; }
+  .subtitle { color:#5b6573; font-size:12px; }
+  .chips { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:0 0 9px; }
+  .chip { border:1px solid #d9e1ef; border-left:4px solid #1f3864; padding:6px 8px; min-height:44px; background:#f8fafc; }
+  .chip:nth-child(2) { border-left-color:#2e7d32; }
+  .chip:nth-child(3) { border-left-color:#d97706; }
+  .chip:nth-child(4) { border-left-color:#6a1b9a; }
+  .chip .k { display:block; color:#687381; font-size:9.5px; margin-bottom:1px; }
+  .chip .v { display:block; color:#111827; font-size:12px; font-weight:700; }
+  .section { margin-top:8px; }
+  .section-title {
+    font-size:14px;
+    color:#1f3864;
+    font-weight:700;
+    padding-bottom:4px;
+    border-bottom:2px solid #1f3864;
+    margin-bottom:6px;
+  }
+  table { width:100%; border-collapse:collapse; font-size:10.5px; border:1.5px solid #2f3542; }
+  th {
+    background:#1f3864;
+    color:#fff;
+    text-align:left;
+    padding:5px 7px;
+    border:1px solid #182b4c;
+    font-weight:700;
+  }
+  td { padding:5px 7px; border:1px solid #c8d1dc; vertical-align:top; }
+  tbody tr:nth-child(even) td { background:#f5f8fc; }
+  .compact td { padding-top:4px; padding-bottom:4px; }
+  .c { text-align:center; }
+  .b { font-weight:700; }
+  .tag {
+    display:inline-block;
+    color:#fff;
+    font-weight:700;
+    font-size:9.5px;
+    padding:1px 6px;
+    border-radius:3px;
+    white-space:nowrap;
+  }
+  .green { background:#2e7d32; }
+  .blue { background:#1565c0; }
+  .orange { background:#d97706; }
+  .purple { background:#6a1b9a; }
+  .gray { background:#6b7280; }
+  .red { background:#c62828; }
+  .summary {
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:10px;
+    align-items:stretch;
+  }
+  .note-box, .todo-box, .coord-box {
+    padding:8px 10px;
+    font-size:11px;
+  }
+  .note-box { background:#f7fbf5; border-left:4px solid #2e7d32; }
+  .note-box strong { color:#1b5e20; }
+  .todo-box { background:#fff8ed; border-left:4px solid #d97706; }
+  .todo-box strong { color:#a14d00; }
+  .coord-box { background:#f5f7ff; border-left:4px solid #6a1b9a; }
+  .coord-box strong { color:#4a148c; }
+  ul { padding-left:17px; }
+  li { margin:1px 0; }
+  .photo-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+  figure {
+    border:1px solid #d5dce6;
+    background:#f8fafc;
+    padding:6px;
+    break-inside:avoid;
+  }
+  figure img {
+    width:100%;
+    height:49mm;
+    object-fit:cover;
+    display:block;
+    background:#eef2f7;
+  }
+  figcaption {
+    padding-top:5px;
+    font-size:10.5px;
+    color:#374151;
+    font-weight:700;
+    text-align:center;
+  }
+  .placeholder-photo {
+    width:100%;
+    height:49mm;
+    background:repeating-linear-gradient(135deg,#eef2f7,#eef2f7 10px,#e2e8f0 10px,#e2e8f0 20px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#64748b;
+    font-size:12px;
+    font-weight:700;
+  }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .small-list { font-size:10.8px; color:#2f3542; }
+  .bar {
+    margin-top:8px;
+    padding:7px 10px;
+    background:#172033;
+    color:#fff;
+    font-size:11.5px;
+    text-align:center;
+  }
+  .bar strong { color:#ffd166; }
+  @media print {
+    @page { size:A4 portrait; margin:0; }
+    html, body {
+      width:210mm;
+      min-width:210mm;
+      max-width:210mm;
+      background:#fff;
+      padding:0;
+      overflow:visible;
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+    .page {
+      width:210mm !important;
+      height:297mm !important;
+      min-height:297mm !important;
+      margin:0;
+      box-shadow:none;
+      break-after:page;
+      page-break-after:always;
+      transform:none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+<g id="gts-logo">
+<path fill="#D60037" fill-rule="nonzero" d="M7173.87 7805.86c65.71,49.76 152.92,-3.45 161.5,-85.48 34.14,-326.93 59.89,-778.58 -188.29,-867.15 -134.13,-47.88 -383.2,75.16 -647.9,276.41 -56.62,43.08 -58.44,137.1 -0.49,178.37 114.42,81.53 286.45,206.09 359.03,259.42 67.74,49.78 207.26,155.97 316.15,238.43z"/>
+  <path fill="#D60037" fill-rule="nonzero" d="M7010.48 8220.07c50.61,-15.73 89.1,44.99 53.52,84.38 -476,526.88 -1651.9,1775.4 -2028.19,1645.49 -295.42,-101.97 -217.57,-697.86 -167.67,-999.8 6.59,-39.95 38.12,-86.94 76.85,-98.98 300.73,-93.45 1586.52,-482.25 2065.49,-631.09z"/>
+  <path fill="#D60037" fill-rule="nonzero" d="M6289.45 9505.32c-45.04,49.87 -39.24,134.17 19.91,165.98 487.05,261.95 883.78,383.1 1180.58,206.51 339.14,-201.84 91.52,-1044.36 -91.35,-1494.25 -37.92,-93.31 -128.44,-95.32 -184.99,-20.01 -249.69,332.51 -548.72,726.2 -924.15,1141.77z"/>
+  <path fill="#D60037" fill-rule="nonzero" d="M6973.93 8073.83c88.35,-19.74 108.24,-132.68 33.57,-183.98 -760.56,-522.38 -1894.09,-1273.18 -2308.85,-988.78 -347.98,238.59 -54.33,1130.87 115.77,1565.41 18.63,47.61 69.13,74.43 118.96,63.29l2040.55 -455.94z"/>
+  <path fill="#000" fill-rule="nonzero" d="M9171.91 9327.15c-256.06,0 -459.29,-82.56 -609.64,-247.68 -150.37,-165.1 -225.55,-388.47 -225.55,-670.04 0,-287.18 78.19,-515.1 234.52,-683.81 156.33,-168.7 367.72,-253.07 634.14,-253.07 213.77,0 389.85,53.47 528.29,160.35 138.37,106.9 219.12,251.26 242.27,433.12l-367.33 0c-9.58,-76.57 -52.72,-143.74 -129.37,-201.61 -76.67,-57.83 -161.31,-86.75 -253.93,-86.75 -159.73,0 -284.72,55.26 -374.96,165.72 -90.24,110.51 -135.35,263.83 -135.35,460.05 0,199.45 43.3,351.2 129.86,455.31 86.57,104.07 213.26,156.11 380.02,156.11l-1.19 0c142.02,0 252.93,-54.22 332.73,-162.7 43.87,-61.43 76.2,-133.59 96.96,-216.58l0 -3.6 -414.07 0 0 -302.7 736.66 0 0 948.82 -245.28 0 -35.89 -227.36 -21.54 28.74c-123.64,165.12 -291.16,247.68 -502.55,247.68l1.2 0z"/>
+  <path fill="#000" fill-rule="nonzero" d="M11057 8494.38c-7.98,-78.18 -28.71,-139.2 -62.23,-183.06 -43.88,-58.22 -112.08,-87.35 -204.58,-87.35 -88.55,0 -155.98,33.93 -202.24,101.71 -28.72,43.08 -49.45,99.29 -62.22,168.7l531.27 0zm-262.03 818.41c-197.84,0 -350.41,-61.02 -457.67,-183.06 -107.3,-122.03 -160.94,-295.93 -160.94,-521.68 0,-208.2 54.65,-371.1 163.93,-488.76 109.26,-117.66 260.84,-176.5 454.68,-176.5 198.6,0 351.57,60.03 458.85,180.08 107.28,120.06 160.91,290.93 160.91,512.7 1.61,25.55 -0.39,51.43 -5.96,77.76l-886.62 0c7.97,102.91 30.71,179.89 68.2,230.92 47.87,63.84 127.63,95.72 239.3,95.72 51.85,0 99.92,-14.74 144.17,-44.27 44.28,-29.49 70.79,-64.99 79.59,-106.47l349.38 0c-29.52,132.41 -97.93,236.11 -205.21,311.09 -107.3,74.98 -241.5,112.47 -402.61,112.47z"/>
+  <path fill="#000" fill-rule="nonzero" d="M11604.85 7977.48l162.71 0 163.92 0 0 192.65c13.57,-23.13 28.32,-45.07 44.27,-65.82 84.55,-107.67 207.38,-161.52 368.53,-161.52 137.18,0 244.69,40.69 322.46,122.03 77.78,81.37 116.66,194.25 116.66,338.6l0 875.87 -171.1 0 -172.29 0 0 -813.65c0,-80.53 -17.37,-140.15 -52.06,-178.83 -34.68,-38.72 -87.92,-58.07 -159.74,-58.07 -90.14,0 -159.32,27.14 -207.57,81.35 -48.27,54.29 -72.4,132.46 -72.4,234.53l0 734.67 -171.09 0 -172.3 0 0 -1301.81z"/>
+  <path fill="#000" fill-rule="nonzero" d="M13843.63 8494.38c-7.99,-78.18 -28.72,-139.2 -62.22,-183.06 -43.9,-58.22 -112.07,-87.35 -204.6,-87.35 -88.55,0 -155.96,33.93 -202.22,101.71 -28.72,43.08 -49.45,99.29 -62.21,168.7l531.25 0zm-262.04 818.41c-197.83,0 -350.39,-61.02 -457.67,-183.06 -107.29,-122.03 -160.91,-295.93 -160.91,-521.68 0,-208.2 54.62,-371.1 163.9,-488.76 109.28,-117.66 260.84,-176.5 454.68,-176.5 198.6,0 351.58,60.03 458.87,180.08 107.26,120.06 160.92,290.93 160.92,512.7 1.59,25.55 -0.42,51.43 -5.98,77.76l-886.61 0c7.97,102.91 30.69,179.89 68.18,230.92 47.87,63.84 127.64,95.72 239.3,95.72 51.85,0 99.92,-14.74 144.2,-44.27 44.25,-29.49 70.77,-64.99 79.56,-106.47l349.39 0c-29.53,132.41 -97.92,236.11 -205.22,311.09 -107.29,74.98 -241.5,112.47 -402.61,112.47z"/>
+  <path fill="#000" fill-rule="nonzero" d="M14390.55 7977.48l162.7 0 163.93 0 0 233.32c11.98,-25.53 25.53,-50.23 40.7,-74.19 80.57,-129.21 184.63,-193.82 312.29,-193.82l77.77 1.2 0 350.57c-30.33,-3.19 -64.61,-4.78 -102.91,-4.78 -104.5,0 -182.45,25.92 -233.9,77.75 -51.46,51.87 -77.19,130.45 -77.19,235.74l0 676.02 -171.08 0 -172.31 0 0 -1301.81z"/>
+  <path fill="#000" fill-rule="nonzero" d="M16032.68 8798.3l0 -149.57c-39.89,22.33 -92.54,40.27 -157.94,53.84l-126.83 23.94c-59.84,11.17 -105.3,31.71 -136.41,61.6 -31.1,29.92 -46.65,67.61 -46.65,113.08 0,51.87 13.94,92.57 41.87,122.05 27.91,29.51 67.01,44.28 117.27,44.28 110.05,0 197.79,-38.69 263.21,-116.07 12.75,-15.13 23.53,-37.49 32.32,-67.02 8.75,-29.5 13.16,-58.2 13.16,-86.13zm-412.8 514.49c-120.44,0 -217.37,-34.49 -290.75,-103.48 -73.4,-69.02 -110.08,-159.77 -110.08,-272.22 0,-118.82 33.09,-213.97 99.32,-285.37 66.2,-71.38 162.72,-116.26 289.53,-134.61l226.14 -31.1c59.03,-7.99 108.08,-21.56 147.18,-40.68 16.74,-7.98 29.73,-22.32 38.89,-43.09 9.17,-20.72 12.57,-41.88 10.17,-63.4 -4.78,-36.68 -23.52,-65.42 -56.24,-86.17 -39.1,-24.7 -95.31,-37.08 -168.72,-37.08 -65.4,0 -116.44,15.97 -153.14,47.88 -36.69,31.9 -56.22,76.97 -58.62,135.19l-329.05 0c7.2,-152.32 59.03,-266.43 155.55,-342.21 96.51,-75.75 238.12,-113.65 424.76,-113.65 161.94,0 289.75,34.13 383.47,102.4 93.73,68.27 140.6,161.48 140.6,279.64l0 728.12c0,58.3 4.78,99.21 14.36,122.76 9.58,23.58 28.72,42.13 57.43,55.7l0 1.18 0 46.68 -185.46 0 -185.44 0 0 -1.18c-15.19,-52.66 -25.14,-104.11 -29.92,-154.35l-1.2 -2.42c-107.69,127.65 -247.28,191.46 -418.78,191.46z"/>
+  <polygon fill="#000" fill-rule="nonzero" points="16634.66,7520.42 16805.76,7520.42 16978.05,7520.42 16978.05,9279.28 16806.96,9279.28 16634.66,9279.28 "/>
+  <polygon fill="#000" fill-rule="nonzero" points="18393.51,7832.71 17862.26,7832.71 17862.26,7677.19 17862.26,7520.42 19292.09,7520.42 19292.09,7675.94 19292.09,7832.71 18760.84,7832.71 18760.84,9279.28 18577.78,9279.28 18393.51,9279.28 "/>
+  <path fill="#000" fill-rule="nonzero" d="M20018.43 8494.38c-7.98,-78.18 -28.72,-139.2 -62.21,-183.06 -43.9,-58.22 -112.08,-87.35 -204.6,-87.35 -88.54,0 -155.96,33.93 -202.22,101.71 -28.72,43.08 -49.48,99.29 -62.22,168.7l531.25 0zm-262.03 818.41c-197.84,0 -350.4,-61.02 -457.67,-183.06 -107.3,-122.03 -160.92,-295.93 -160.92,-521.68 0,-208.2 54.62,-371.1 163.91,-488.76 109.28,-117.66 260.83,-176.5 454.68,-176.5 198.6,0 351.56,60.03 458.86,180.08 107.26,120.06 160.92,290.93 160.92,512.7 1.59,25.55 -0.41,51.43 -5.98,77.76l-886.6 0c7.94,102.91 30.68,179.89 68.17,230.92 47.88,63.84 127.64,95.72 239.3,95.72 51.87,0 99.92,-14.74 144.18,-44.27 44.27,-29.49 70.81,-64.99 79.58,-106.47l349.39 0c-29.52,132.41 -97.91,236.11 -205.21,311.09 -107.3,74.98 -241.5,112.47 -402.61,112.47z"/>
+  <path fill="#000" fill-rule="nonzero" d="M21307.05 8367.53c0,-50.23 -20.77,-90.52 -62.27,-120.85 -41.51,-30.29 -96.58,-45.43 -165.21,-45.43 -66.26,0 -117.96,11.34 -155.05,34.08 -37.14,22.74 -55.69,54.45 -55.69,95.13 0,28.69 21.13,53.46 63.42,74.19 41.48,19.95 115.3,41.87 221.4,65.79 210.64,47.07 351.47,98.52 422.5,154.35 71.18,55.86 106.78,143.61 106.78,263.25 0,127.62 -51.67,230.31 -154.97,308.09 -103.31,77.77 -239.54,116.67 -408.67,116.67 -200.28,0 -354.43,-38.31 -462.55,-114.87 -108.09,-76.6 -165.72,-188.25 -172.91,-335.02l349.38 0c2.4,59.83 28.94,106.67 79.58,140.58 50.68,33.92 119.5,50.84 206.46,50.84 68.6,0 122.28,-11.74 160.99,-35.29 38.69,-23.5 58.04,-56.41 58.04,-98.72 0,-29.48 -18.74,-54.62 -56.21,-75.37 -37.49,-19.9 -103.33,-40.27 -197.46,-61.01 -220.2,-49.45 -367.39,-101.72 -441.58,-156.75 -74.08,-54.25 -111.11,-138.38 -111.11,-252.46 0,-129.23 48.03,-233.51 144.14,-312.88 96.08,-79.35 222.71,-119.06 379.81,-119.06 177.05,0 319.8,38.89 428.28,116.66 108.48,77.77 162.71,180.5 162.71,308.08l-339.81 0z"/>
+  <path fill="#000" fill-rule="nonzero" d="M22489.62 9286.48c-57.44,4.78 -128.03,7.16 -211.8,7.16 -121.27,0 -208.38,-21.71 -261.43,-65.2 -53.05,-43.47 -79.57,-114.67 -79.57,-213.59l0 -796.85 -180.66 0 0 -240.52 180.66 0 0 -350.57 343.39 0 0 350.57 209.41 0 0 240.52 -209.41 0 0 739.43c0,30.31 9,50.25 26.93,59.82 17.96,9.58 55.21,14.35 111.88,14.35l70.6 0 0 254.88z"/>
+ </g>
+  </defs>
+</svg>
+
+<style>
+@page{size:A4 landscape;margin:0}
+.page{width:297mm;height:207mm;overflow:hidden;margin:0 auto}
+.main{overflow:hidden} body{padding:0;margin:0}
+.chips{grid-template-columns:repeat(5,1fr)}
+.page-header,.main,.page-footer{padding-left:10mm;padding-right:10mm}
+table{font-size:8.2px} th,td{padding:2px 5px}
+.section-title{margin:4px 0 3px;padding-bottom:1px}
+@media print{.page{width:297mm !important;height:207mm !important;min-height:207mm !important}}
+</style>
+
+<div class="page">
+ <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:16mm 18mm 12mm">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start"><svg viewBox="0 0 180 50" style="height:13mm;width:auto"><rect x="5" y="5" width="32" height="32" fill="none" stroke="#d60037" stroke-width="2"/><rect x="29" y="29" width="16" height="16" fill="#d60037"/><text x="52" y="32" fill="#1f3864" font-family="Arial, Microsoft YaHei" font-size="18" font-weight="700" letter-spacing="2">DHRT100</text></svg>
+   <div style="text-align:right;font-size:9px;color:#687381">内部技术报告<br>TDR8TR · 2026-11-14</div></div>
+  <div>
+   <div style="width:36mm;height:3px;background:#d60037;margin-bottom:8mm"></div>
+   <div style="font-size:32px;font-weight:700;color:#172033;line-height:1.3">TDR8TR 核心芯片<br>外围拓扑报告</div>
+   <div style="font-size:12px;color:#5b6573;margin-top:5mm">按核心器件聚合的无源拓扑簇识别结果</div>
+  </div>
+  <table style="font-size:9.5px;width:80%"><tbody>
+   <tr><td class="b" style="width:90px">数据来源</td><td>pstxnet.dat（20261113 导出，与参考网表 equal=True）</td></tr>
+   <tr><td class="b">识别范围</td><td>核心器件（U/J/T/Y/X/D）共 241 个，带外围角色的引脚 1678 个</td></tr>
+   <tr><td class="b">拓扑簇</td><td>228 个核心器件含簇；角色 10 类</td></tr>
+   <tr><td class="b">结构</td><td>总览 → 角色口径 → 关键芯片簇明细 → 读取方式与边界</td></tr>
+  </tbody></table>
+ </div>
+</div>
+
+<div class="page">
+ <div class="page-header"><div><h1>一、总览</h1>
+  <div class="subtitle">核心器件 241 个 · 1678 个引脚带外围角色</div></div>
+  <div class="doc-meta"><strong>2026-11-14</strong><br>内部技术报告</div></div>
+ <div class="main">
+  <div class="chips">
+   <div class="chip"><span class="k">核心器件</span><span class="v">241</span></div>
+   <div class="chip"><span class="k">带角色引脚</span><span class="v">1678</span></div>
+   <div class="chip"><span class="k">含簇器件</span><span class="v">228</span></div>
+   <div class="chip"><span class="k">去耦(BYPASS)</span><span class="v">5043</span></div>
+   <div class="chip"><span class="k">滤波(LC/RC)</span><span class="v">3491</span></div>
+  </div>
+  <div class="section-title">角色分布</div>
+  <table><thead><tr><th style="width:220px">角色</th><th style="width:120px">出现次数</th><th>含义</th></tr></thead><tbody>
+   <tr><td class="b">BYPASS</td><td>5043</td><td>电源/参考脚对地去耦</td></tr>
+   <tr><td class="b">FILTER_RC</td><td>3262</td><td>RC 滤波（含两跳）</td></tr>
+   <tr><td class="b">SERIES_R</td><td>2644</td><td>串联电阻/匹配</td></tr>
+   <tr><td class="b">PULLUP / PULLDOWN</td><td>385 / 103</td><td>偏置</td></tr>
+   <tr><td class="b">FILTER_LC</td><td>229</td><td>LC 滤波</td></tr>
+   <tr><td class="b">AC_COUPLE</td><td>152</td><td>交流耦合</td></tr>
+   <tr><td class="b">SERIES_L</td><td>108</td><td>串联电感/磁珠</td></tr>
+   <tr><td class="b">OPEN / BYPASS_RAIL</td><td>84 / 4</td><td>未落地连接 / 轨间去耦</td></tr>
+  </tbody></table>
+  <div class="section-title">簇最多的核心器件（前 15）</div>
+  <table><thead><tr><th style="width:80px">位号</th><th style="width:220px">器件</th><th style="width:70px" class="c">簇数</th><th>主要角色</th></tr></thead>
+  <tbody><tr><td class='b'>U69</td><td>FT601Q-B-T_QFN76_FTD</td><td class='c'>53</td><td>BYPASS, BYPASS, BYPASS, BYPASS, SERIES_R</td></tr>
+<tr><td class='b'>J1</td><td>CON120-J1-PZ7045_FX8-120S-SV</td><td class='c'>40</td><td>FILTER_RC, SERIES_R, OPEN, SERIES_R, SERIES_R</td></tr>
+<tr><td class='b'>J4</td><td>CON120-J4-PZ7045_FX8-120S-SV</td><td class='c'>22</td><td>SERIES_R, SERIES_R, SERIES_R, PULLUP, FILTER_RC</td></tr>
+<tr><td class='b'>U52</td><td>LMK01010ISQENOPB_SQA48A</td><td class='c'>19</td><td>BYPASS, OPEN, SERIES_R, OPEN, OPEN</td></tr>
+<tr><td class='b'>J3</td><td>CON120-J3-PZ7045_FX8-120S-SV</td><td class='c'>14</td><td>PULLUP, BYPASS, FILTER_RC, SERIES_R, SERIES_R</td></tr>
+<tr><td class='b'>U12</td><td>AD4080BBCZ_BC-49-8_ADI</td><td class='c'>13</td><td>BYPASS, BYPASS, BYPASS, BYPASS, SERIES_R</td></tr>
+<tr><td class='b'>U17</td><td>AD4080BBCZ_BC-49-8_ADI</td><td class='c'>13</td><td>BYPASS, BYPASS, BYPASS, BYPASS, SERIES_R</td></tr>
+<tr><td class='b'>U22</td><td>AD4080BBCZ_BC-49-8_ADI</td><td class='c'>13</td><td>BYPASS, BYPASS, BYPASS, BYPASS, SERIES_R</td></tr>
+<tr><td class='b'>U27</td><td>AD4080BBCZ_BC-49-8_ADI</td><td class='c'>13</td><td>BYPASS, BYPASS, BYPASS, BYPASS, SERIES_R</td></tr>
+<tr><td class='b'>U32</td><td>AD4080BBCZ_BC-49-8_ADI</td><td class='c'>13</td><td>BYPASS, BYPASS, BYPASS, BYPASS, SERIES_R</td></tr>
+<tr><td class='b'>U37</td><td>AD4080BBCZ_BC-49-8_ADI</td><td class='c'>13</td><td>BYPASS, BYPASS, BYPASS, BYPASS, SERIES_R</td></tr>
+<tr><td class='b'>U42</td><td>AD4080BBCZ_BC-49-8_ADI</td><td class='c'>13</td><td>BYPASS, BYPASS, BYPASS, BYPASS, SERIES_R</td></tr>
+<tr><td class='b'>U47</td><td>AD4080BBCZ_BC-49-8_ADI</td><td class='c'>13</td><td>BYPASS, BYPASS, BYPASS, BYPASS, SERIES_R</td></tr>
+<tr><td class='b'>U92</td><td>SN74AVC8T245_PW24</td><td class='c'>10</td><td>BYPASS, SERIES_R, SERIES_R, SERIES_R, SERIES_R</td></tr>
+<tr><td class='b'>U101</td><td>FX362B_QFN50P300X300X80-17N</td><td class='c'>9</td><td>BYPASS, BYPASS, SERIES_R, SERIES_R, OPEN</td></tr></tbody></table>
+ </div><div class="page-footer"><span>Accurate · Simple · Fast · Agile | General Test Systems Inc.</span><span>TDR8TR 核心拓扑报告</span></div></div>
+
+<div class="page">
+ <div class="page-header"><div><h1>二、关键芯片的拓扑簇</h1>
+  <div class="subtitle">AD4080（ADC）· LMK01010（时钟扇出）· FT601（USB 桥）</div></div>
+  <div class="doc-meta"><strong>2026-11-14</strong><br>内部技术报告</div></div>
+ <div class="main">
+  <div class="section-title">U12 · AD4080（ADC）— 13 簇</div>
+  <table><thead><tr><th style="width:60px">簇</th><th style="width:70px">主角色</th><th style="width:50px" class="c">元件</th><th>角色集</th><th style="width:150px">联动引脚</th><th>成员</th></tr></thead>
+  <tbody><tr><td class='b'>U12-C1</td><td>BYPASS</td><td class='c'>10</td><td>AC_COUPLE, BYPASS, SERIES_R</td><td>D1, D2, E1, E2</td><td>C50, C51, C52, C53, C55…</td></tr>
+<tr><td class='b'>U12-C2</td><td>BYPASS</td><td class='c'>6</td><td>BYPASS</td><td>B3</td><td>C24, C25, C26, C27, C28…</td></tr>
+<tr><td class='b'>U12-C3</td><td>BYPASS</td><td class='c'>5</td><td>BYPASS</td><td>F3, G3</td><td>C32, C33, C34, C35, C36…</td></tr>
+<tr><td class='b'>U12-C4</td><td>BYPASS</td><td class='c'>4</td><td>BYPASS, FILTER_RC, SERIES_R</td><td>F4, G4</td><td>C40, C41, C42, R110…</td></tr>
+<tr><td class='b'>U12-C5</td><td>SERIES_R</td><td class='c'>3</td><td>OPEN, SERIES_R</td><td>A4, A5</td><td>C420, C421, R108…</td></tr>
+<tr><td class='b'>U12-C6</td><td>BYPASS</td><td class='c'>2</td><td>BYPASS</td><td>A1, A2, A3</td><td>C30, C31…</td></tr>
+<tr><td class='b'>U12-C7</td><td>SERIES_R</td><td class='c'>1</td><td>SERIES_R</td><td>A7, B7</td><td>R109…</td></tr>
+<tr><td class='b'>U12-C8</td><td>SERIES_R</td><td class='c'>1</td><td>SERIES_R</td><td>E7</td><td>R17…</td></tr></tbody></table>
+  <div class="section-title">U52 · LMK01010（时钟扇出）— 19 簇（节选）</div>
+  <table><thead><tr><th style="width:60px">簇</th><th style="width:70px">主角色</th><th style="width:50px" class="c">元件</th><th>角色集</th><th style="width:150px">联动引脚</th><th>成员</th></tr></thead>
+  <tbody><tr><td class='b'>U52-C1</td><td>BYPASS</td><td class='c'>72</td><td>BYPASS, FILTER_RC, OPEN, PULLUP, SERIES_R</td><td>3, 8, 11, 13, 16, 19</td><td>C408, C409, C410, C411, C412…</td></tr>
+<tr><td class='b'>U52-C2</td><td>OPEN</td><td class='c'>2</td><td>OPEN</td><td>28, 29</td><td>C502, C517…</td></tr>
+<tr><td class='b'>U52-C3</td><td>SERIES_R</td><td class='c'>1</td><td>SERIES_R</td><td>2, 7, 9, 10, 12, 32</td><td>R11…</td></tr>
+<tr><td class='b'>U52-C4</td><td>OPEN</td><td class='c'>1</td><td>OPEN</td><td>14</td><td>C484…</td></tr>
+<tr><td class='b'>U52-C5</td><td>OPEN</td><td class='c'>1</td><td>OPEN</td><td>15</td><td>C485…</td></tr>
+<tr><td class='b'>U52-C6</td><td>OPEN</td><td class='c'>1</td><td>OPEN</td><td>17</td><td>C489…</td></tr></tbody></table>
+ </div><div class="page-footer"><span>Accurate · Simple · Fast · Agile | General Test Systems Inc.</span><span>TDR8TR 核心拓扑报告</span></div></div>
+
+<div class="page">
+ <div class="page-header"><div><h1>三、拓扑图示</h1>
+  <div class="subtitle">AD4080（U12）与时钟扇出（U52）的簇示意</div></div>
+  <div class="doc-meta"><strong>2026-11-14</strong><br>内部技术报告</div></div>
+ <div class="main">
+  <div class="section-title">U12 · AD4080（前 4 簇）</div>
+  <svg viewBox="0 0 760 488" style="width:100%;height:auto;border:1px solid #d9e1ef;background:#fbfcfe">
+<text x="8" y="15" font-size="10" font-weight="700" fill="#1f3864">U12-C1 · BYPASS · 10 件</text>
+<rect x="10" y="18" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="30" font-size="9" fill="#1f3864">U12.D1</text>
+<text x="82" y="30" font-size="8" fill="#6b7280">AD4080_IN_P_2_MODULE_PROBE_8TR_PROBE1_4_CELL_ADC_AD4080</text>
+<line x1="22" y1="42" x2="22" y2="40" stroke="#9ca3af"/>
+<line x1="22" y1="42" x2="34" y2="42" stroke="#9ca3af"/>
+<rect x="36" y="38" width="353" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="50" font-size="9" fill="#1565c0">AD4080_IN_P_2_MODULE_PROBE_8TR_PROBE1_4_</text>
+<text x="397" y="50" font-size="8" fill="#6b7280">信号</text>
+<line x1="48" y1="62" x2="48" y2="60" stroke="#9ca3af"/>
+<line x1="48" y1="62" x2="60" y2="62" stroke="#9ca3af"/>
+<rect x="62" y="58" width="64" height="16" fill="#eefaf6" stroke="#0f766e"/>
+<text x="66" y="70" font-size="9" fill="#0f766e">C50</text>
+<text x="134" y="70" font-size="8" fill="#6b7280">C</text>
+<line x1="74" y1="82" x2="74" y2="80" stroke="#9ca3af"/>
+<line x1="74" y1="82" x2="86" y2="82" stroke="#9ca3af"/>
+<rect x="88" y="78" width="64" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="92" y="90" font-size="9" fill="#1565c0">GND</text>
+<text x="160" y="90" font-size="8" fill="#6b7280">地</text>
+<line x1="48" y1="102" x2="48" y2="100" stroke="#9ca3af"/>
+<line x1="48" y1="102" x2="60" y2="102" stroke="#9ca3af"/>
+<rect x="62" y="98" width="64" height="16" fill="#eefaf6" stroke="#0f766e"/>
+<text x="66" y="110" font-size="9" fill="#0f766e">C52</text>
+<text x="134" y="110" font-size="8" fill="#6b7280">C</text>
+<line x1="74" y1="122" x2="74" y2="120" stroke="#9ca3af"/>
+<line x1="74" y1="122" x2="86" y2="122" stroke="#9ca3af"/>
+<rect x="88" y="118" width="353" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="92" y="130" font-size="9" fill="#1565c0">AD4080_IN_N_2_MODULE_PROBE_8TR_PROBE1_4_</text>
+<text x="449" y="130" font-size="8" fill="#6b7280">信号</text>
+<line x1="100" y1="142" x2="100" y2="140" stroke="#9ca3af"/>
+<line x1="100" y1="142" x2="112" y2="142" stroke="#9ca3af"/>
+<rect x="114" y="138" width="64" height="16" fill="#eefaf6" stroke="#0f766e"/>
+<text x="118" y="150" font-size="9" fill="#0f766e">C55</text>
+<text x="186" y="150" font-size="8" fill="#6b7280">C</text>
+<line x1="100" y1="162" x2="100" y2="160" stroke="#9ca3af"/>
+<line x1="100" y1="162" x2="112" y2="162" stroke="#9ca3af"/>
+<rect x="114" y="158" width="64" height="16" fill="#eefaf6" stroke="#0f766e"/>
+<text x="118" y="170" font-size="9" fill="#0f766e">R119</text>
+<text x="186" y="170" font-size="8" fill="#6b7280">R</text>
+<line x1="48" y1="182" x2="48" y2="180" stroke="#9ca3af"/>
+<line x1="48" y1="182" x2="60" y2="182" stroke="#9ca3af"/>
+<rect x="62" y="178" width="64" height="16" fill="#eefaf6" stroke="#0f766e"/>
+<text x="66" y="190" font-size="9" fill="#0f766e">R112</text>
+<text x="134" y="190" font-size="8" fill="#6b7280">R</text>
+<line x1="74" y1="202" x2="74" y2="200" stroke="#9ca3af"/>
+<line x1="74" y1="202" x2="86" y2="202" stroke="#9ca3af"/>
+<rect x="88" y="198" width="347" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="92" y="210" font-size="9" fill="#1565c0">AMP2_OUT_N_2_MODULE_PROBE_8TR_PROBE1_4_C</text>
+<text x="443" y="210" font-size="8" fill="#6b7280">信号</text>
+<line x1="100" y1="222" x2="100" y2="220" stroke="#9ca3af"/>
+<line x1="100" y1="222" x2="112" y2="222" stroke="#9ca3af"/>
+<rect x="114" y="218" width="64" height="16" fill="#eefaf6" stroke="#0f766e"/>
+<text x="118" y="230" font-size="9" fill="#0f766e">R111</text>
+<text x="186" y="230" font-size="8" fill="#6b7280">R</text>
+<rect x="10" y="238" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="250" font-size="9" fill="#1f3864">U12.D2</text>
+<text x="82" y="250" font-size="8" fill="#6b7280">AD4080_AUXIN_P_2_MODULE_PROBE_8TR_PROBE1_4_CELL_ADC_AD4080</text>
+<line x1="22" y1="262" x2="22" y2="260" stroke="#9ca3af"/>
+<line x1="22" y1="262" x2="34" y2="262" stroke="#9ca3af"/>
+<rect x="36" y="258" width="372" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="270" font-size="9" fill="#1565c0">AD4080_AUXIN_P_2_MODULE_PROBE_8TR_PROBE1</text>
+<text x="416" y="270" font-size="8" fill="#6b7280">信号</text>
+<line x1="48" y1="282" x2="48" y2="280" stroke="#9ca3af"/>
+<line x1="48" y1="282" x2="60" y2="282" stroke="#9ca3af"/>
+<rect x="62" y="278" width="64" height="16" fill="#eefaf6" stroke="#0f766e"/>
+<text x="66" y="290" font-size="9" fill="#0f766e">C51</text>
+<text x="134" y="290" font-size="8" fill="#6b7280">C</text>
+<line x1="74" y1="302" x2="74" y2="300" stroke="#9ca3af"/>
+<line x1="74" y1="302" x2="86" y2="302" stroke="#9ca3af"/>
+<rect x="88" y="298" width="64" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="92" y="310" font-size="9" fill="#1565c0">GND</text>
+<text x="160" y="310" font-size="8" fill="#6b7280">地</text>
+<line x1="48" y1="322" x2="48" y2="320" stroke="#9ca3af"/>
+<line x1="48" y1="322" x2="60" y2="322" stroke="#9ca3af"/>
+<rect x="62" y="318" width="64" height="16" fill="#eefaf6" stroke="#0f766e"/>
+<text x="66" y="330" font-size="9" fill="#0f766e">C53</text>
+<text x="134" y="330" font-size="8" fill="#6b7280">C</text>
+<line x1="74" y1="342" x2="74" y2="340" stroke="#9ca3af"/>
+<line x1="74" y1="342" x2="86" y2="342" stroke="#9ca3af"/>
+<rect x="88" y="338" width="372" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="92" y="350" font-size="9" fill="#1565c0">AD4080_AUXIN_N_2_MODULE_PROBE_8TR_PROBE1</text>
+<text x="468" y="350" font-size="8" fill="#6b7280">信号</text>
+<line x1="100" y1="362" x2="100" y2="360" stroke="#9ca3af"/>
+<line x1="100" y1="362" x2="112" y2="362" stroke="#9ca3af"/>
+<rect x="114" y="358" width="64" height="16" fill="#eefaf6" stroke="#0f766e"/>
+<text x="118" y="370" font-size="9" fill="#0f766e">C56</text>
+<text x="186" y="370" font-size="8" fill="#6b7280">C</text>
+<line x1="100" y1="382" x2="100" y2="380" stroke="#9ca3af"/>
+<line x1="100" y1="382" x2="112" y2="382" stroke="#9ca3af"/>
+<rect x="114" y="378" width="64" height="16" fill="#eefaf6" stroke="#0f766e"/>
+<text x="118" y="390" font-size="9" fill="#0f766e">R120</text>
+<text x="186" y="390" font-size="8" fill="#6b7280">R</text>
+<rect x="10" y="398" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="410" font-size="9" fill="#1f3864">U12.E1</text>
+<text x="82" y="410" font-size="8" fill="#6b7280">AD4080_IN_N_2_MODULE_PROBE_8TR_PROBE1_4_CELL_ADC_AD4080</text>
+<line x1="22" y1="422" x2="22" y2="420" stroke="#9ca3af"/>
+<line x1="22" y1="422" x2="34" y2="422" stroke="#9ca3af"/>
+<rect x="36" y="418" width="353" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="430" font-size="9" fill="#1565c0">AD4080_IN_N_2_MODULE_PROBE_8TR_PROBE1_4_</text>
+<text x="397" y="430" font-size="8" fill="#6b7280">信号</text>
+<rect x="10" y="438" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="450" font-size="9" fill="#1f3864">U12.E2</text>
+<text x="82" y="450" font-size="8" fill="#6b7280">AD4080_AUXIN_N_2_MODULE_PROBE_8TR_PROBE1_4_CELL_ADC_AD4080</text>
+<line x1="22" y1="462" x2="22" y2="460" stroke="#9ca3af"/>
+<line x1="22" y1="462" x2="34" y2="462" stroke="#9ca3af"/>
+<rect x="36" y="458" width="372" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="470" font-size="9" fill="#1565c0">AD4080_AUXIN_N_2_MODULE_PROBE_8TR_PROBE1</text>
+<text x="416" y="470" font-size="8" fill="#6b7280">信号</text>
+</svg>
+<svg viewBox="0 0 760 68" style="width:100%;height:auto;border:1px solid #d9e1ef;background:#fbfcfe">
+<text x="8" y="15" font-size="10" font-weight="700" fill="#1f3864">U12-C2 · BYPASS · 6 件</text>
+<rect x="10" y="18" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="30" font-size="9" fill="#1f3864">U12.B3</text>
+<text x="82" y="30" font-size="8" fill="#6b7280">VDDLDO_2_MODULE_PROBE_8TR_PROBE1_4_CELL_ADC_AD4080</text>
+<line x1="22" y1="42" x2="22" y2="40" stroke="#9ca3af"/>
+<line x1="22" y1="42" x2="34" y2="42" stroke="#9ca3af"/>
+<rect x="36" y="38" width="322" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="50" font-size="9" fill="#1565c0">VDDLDO_2_MODULE_PROBE_8TR_PROBE1_4_CELL_</text>
+<text x="366" y="50" font-size="8" fill="#6b7280">电源</text>
+</svg>
+<svg viewBox="0 0 760 108" style="width:100%;height:auto;border:1px solid #d9e1ef;background:#fbfcfe">
+<text x="8" y="15" font-size="10" font-weight="700" fill="#1f3864">U12-C3 · BYPASS · 5 件</text>
+<rect x="10" y="18" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="30" font-size="9" fill="#1f3864">U12.F3</text>
+<text x="82" y="30" font-size="8" fill="#6b7280">VDD33_2_MODULE_PROBE_8TR_PROBE1_4_CELL_ADC_AD4080</text>
+<line x1="22" y1="42" x2="22" y2="40" stroke="#9ca3af"/>
+<line x1="22" y1="42" x2="34" y2="42" stroke="#9ca3af"/>
+<rect x="36" y="38" width="316" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="50" font-size="9" fill="#1565c0">VDD33_2_MODULE_PROBE_8TR_PROBE1_4_CELL_A</text>
+<text x="360" y="50" font-size="8" fill="#6b7280">电源</text>
+<rect x="10" y="58" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="70" font-size="9" fill="#1f3864">U12.G3</text>
+<text x="82" y="70" font-size="8" fill="#6b7280">VDD33_2_MODULE_PROBE_8TR_PROBE1_4_CELL_ADC_AD4080</text>
+<line x1="22" y1="82" x2="22" y2="80" stroke="#9ca3af"/>
+<line x1="22" y1="82" x2="34" y2="82" stroke="#9ca3af"/>
+<rect x="36" y="78" width="316" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="90" font-size="9" fill="#1565c0">VDD33_2_MODULE_PROBE_8TR_PROBE1_4_CELL_A</text>
+<text x="360" y="90" font-size="8" fill="#6b7280">电源</text>
+</svg>
+<svg viewBox="0 0 760 228" style="width:100%;height:auto;border:1px solid #d9e1ef;background:#fbfcfe">
+<text x="8" y="15" font-size="10" font-weight="700" fill="#1f3864">U12-C4 · BYPASS · 4 件</text>
+<rect x="10" y="18" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="30" font-size="9" fill="#1f3864">U12.F4</text>
+<text x="82" y="30" font-size="8" fill="#6b7280">REFIN_2_MODULE_PROBE_8TR_PROBE1_4_CELL_ADC_AD4080</text>
+<line x1="22" y1="42" x2="22" y2="40" stroke="#9ca3af"/>
+<line x1="22" y1="42" x2="34" y2="42" stroke="#9ca3af"/>
+<rect x="36" y="38" width="316" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="50" font-size="9" fill="#1565c0">REFIN_2_MODULE_PROBE_8TR_PROBE1_4_CELL_A</text>
+<text x="360" y="50" font-size="8" fill="#6b7280">信号</text>
+<line x1="48" y1="62" x2="48" y2="60" stroke="#9ca3af"/>
+<line x1="48" y1="62" x2="60" y2="62" stroke="#9ca3af"/>
+<rect x="62" y="58" width="64" height="16" fill="#eefaf6" stroke="#0f766e"/>
+<text x="66" y="70" font-size="9" fill="#0f766e">C40</text>
+<text x="134" y="70" font-size="8" fill="#6b7280">C</text>
+<line x1="74" y1="82" x2="74" y2="80" stroke="#9ca3af"/>
+<line x1="74" y1="82" x2="86" y2="82" stroke="#9ca3af"/>
+<rect x="88" y="78" width="64" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="92" y="90" font-size="9" fill="#1565c0">GND</text>
+<text x="160" y="90" font-size="8" fill="#6b7280">地</text>
+<line x1="48" y1="102" x2="48" y2="100" stroke="#9ca3af"/>
+<line x1="48" y1="102" x2="60" y2="102" stroke="#9ca3af"/>
+<rect x="62" y="98" width="64" height="16" fill="#eefaf6" stroke="#0f766e"/>
+<text x="66" y="110" font-size="9" fill="#0f766e">C41</text>
+<text x="134" y="110" font-size="8" fill="#6b7280">C</text>
+<line x1="48" y1="122" x2="48" y2="120" stroke="#9ca3af"/>
+<line x1="48" y1="122" x2="60" y2="122" stroke="#9ca3af"/>
+<rect x="62" y="118" width="64" height="16" fill="#eefaf6" stroke="#0f766e"/>
+<text x="66" y="130" font-size="9" fill="#0f766e">C42</text>
+<text x="134" y="130" font-size="8" fill="#6b7280">C</text>
+<line x1="48" y1="142" x2="48" y2="140" stroke="#9ca3af"/>
+<line x1="48" y1="142" x2="60" y2="142" stroke="#9ca3af"/>
+<rect x="62" y="138" width="64" height="16" fill="#eefaf6" stroke="#0f766e"/>
+<text x="66" y="150" font-size="9" fill="#0f766e">R110</text>
+<text x="134" y="150" font-size="8" fill="#6b7280">R</text>
+<line x1="74" y1="162" x2="74" y2="160" stroke="#9ca3af"/>
+<line x1="74" y1="162" x2="86" y2="162" stroke="#9ca3af"/>
+<rect x="88" y="158" width="341" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="92" y="170" font-size="9" fill="#1565c0">N16764841_2_MODULE_PROBE_8TR_PROBE1_4_CE</text>
+<text x="437" y="170" font-size="8" fill="#6b7280">信号</text>
+<rect x="10" y="178" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="190" font-size="9" fill="#1f3864">U12.G4</text>
+<text x="82" y="190" font-size="8" fill="#6b7280">REFIN_2_MODULE_PROBE_8TR_PROBE1_4_CELL_ADC_AD4080</text>
+<line x1="22" y1="202" x2="22" y2="200" stroke="#9ca3af"/>
+<line x1="22" y1="202" x2="34" y2="202" stroke="#9ca3af"/>
+<rect x="36" y="198" width="316" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="210" font-size="9" fill="#1565c0">REFIN_2_MODULE_PROBE_8TR_PROBE1_4_CELL_A</text>
+<text x="360" y="210" font-size="8" fill="#6b7280">信号</text>
+</svg>
+  <div class="section-title" style="margin-top:4mm">U52 · LMK01010（前 2 簇）</div>
+  <svg viewBox="0 0 760 868" style="width:100%;height:auto;border:1px solid #d9e1ef;background:#fbfcfe">
+<text x="8" y="15" font-size="10" font-weight="700" fill="#1f3864">U52-C1 · BYPASS · 72 件</text>
+<rect x="10" y="18" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="30" font-size="9" fill="#1f3864">U52.3</text>
+<text x="82" y="30" font-size="8" fill="#6b7280">CLK_AVDD3V3</text>
+<line x1="22" y1="42" x2="22" y2="40" stroke="#9ca3af"/>
+<line x1="22" y1="42" x2="34" y2="42" stroke="#9ca3af"/>
+<rect x="36" y="38" width="80" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="50" font-size="9" fill="#1565c0">CLK_AVDD3V3</text>
+<text x="124" y="50" font-size="8" fill="#6b7280">电源</text>
+<rect x="10" y="58" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="70" font-size="9" fill="#1f3864">U52.8</text>
+<text x="82" y="70" font-size="8" fill="#6b7280">CLK_AVDD3V3</text>
+<line x1="22" y1="82" x2="22" y2="80" stroke="#9ca3af"/>
+<line x1="22" y1="82" x2="34" y2="82" stroke="#9ca3af"/>
+<rect x="36" y="78" width="80" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="90" font-size="9" fill="#1565c0">CLK_AVDD3V3</text>
+<text x="124" y="90" font-size="8" fill="#6b7280">电源</text>
+<rect x="10" y="98" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="110" font-size="9" fill="#1f3864">U52.11</text>
+<text x="82" y="110" font-size="8" fill="#6b7280">LMK_GOE</text>
+<line x1="22" y1="122" x2="22" y2="120" stroke="#9ca3af"/>
+<line x1="22" y1="122" x2="34" y2="122" stroke="#9ca3af"/>
+<rect x="36" y="118" width="64" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="130" font-size="9" fill="#1565c0">LMK_GOE</text>
+<text x="108" y="130" font-size="8" fill="#6b7280">信号</text>
+<line x1="48" y1="142" x2="48" y2="140" stroke="#9ca3af"/>
+<line x1="48" y1="142" x2="60" y2="142" stroke="#9ca3af"/>
+<rect x="62" y="138" width="64" height="16" fill="#eefaf6" stroke="#0f766e"/>
+<text x="66" y="150" font-size="9" fill="#0f766e">R450</text>
+<text x="134" y="150" font-size="8" fill="#6b7280">R</text>
+<line x1="74" y1="162" x2="74" y2="160" stroke="#9ca3af"/>
+<line x1="74" y1="162" x2="86" y2="162" stroke="#9ca3af"/>
+<rect x="88" y="158" width="80" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="92" y="170" font-size="9" fill="#1565c0">CLK_AVDD3V3</text>
+<text x="176" y="170" font-size="8" fill="#6b7280">电源</text>
+<rect x="10" y="178" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="190" font-size="9" fill="#1f3864">U52.13</text>
+<text x="82" y="190" font-size="8" fill="#6b7280">CLK_AVDD3V3</text>
+<line x1="22" y1="202" x2="22" y2="200" stroke="#9ca3af"/>
+<line x1="22" y1="202" x2="34" y2="202" stroke="#9ca3af"/>
+<rect x="36" y="198" width="80" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="210" font-size="9" fill="#1565c0">CLK_AVDD3V3</text>
+<text x="124" y="210" font-size="8" fill="#6b7280">电源</text>
+<rect x="10" y="218" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="230" font-size="9" fill="#1f3864">U52.16</text>
+<text x="82" y="230" font-size="8" fill="#6b7280">CLK_AVDD3V3</text>
+<line x1="22" y1="242" x2="22" y2="240" stroke="#9ca3af"/>
+<line x1="22" y1="242" x2="34" y2="242" stroke="#9ca3af"/>
+<rect x="36" y="238" width="80" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="250" font-size="9" fill="#1565c0">CLK_AVDD3V3</text>
+<text x="124" y="250" font-size="8" fill="#6b7280">电源</text>
+<rect x="10" y="258" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="270" font-size="9" fill="#1f3864">U52.19</text>
+<text x="82" y="270" font-size="8" fill="#6b7280">CLK_AVDD3V3</text>
+<line x1="22" y1="282" x2="22" y2="280" stroke="#9ca3af"/>
+<line x1="22" y1="282" x2="34" y2="282" stroke="#9ca3af"/>
+<rect x="36" y="278" width="80" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="290" font-size="9" fill="#1565c0">CLK_AVDD3V3</text>
+<text x="124" y="290" font-size="8" fill="#6b7280">电源</text>
+<rect x="10" y="298" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="310" font-size="9" fill="#1f3864">U52.22</text>
+<text x="82" y="310" font-size="8" fill="#6b7280">CLK_AVDD3V3</text>
+<line x1="22" y1="322" x2="22" y2="320" stroke="#9ca3af"/>
+<line x1="22" y1="322" x2="34" y2="322" stroke="#9ca3af"/>
+<rect x="36" y="318" width="80" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="330" font-size="9" fill="#1565c0">CLK_AVDD3V3</text>
+<text x="124" y="330" font-size="8" fill="#6b7280">电源</text>
+<rect x="10" y="338" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="350" font-size="9" fill="#1f3864">U52.26</text>
+<text x="82" y="350" font-size="8" fill="#6b7280">CLK_AVDD3V3</text>
+<line x1="22" y1="362" x2="22" y2="360" stroke="#9ca3af"/>
+<line x1="22" y1="362" x2="34" y2="362" stroke="#9ca3af"/>
+<rect x="36" y="358" width="80" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="370" font-size="9" fill="#1565c0">CLK_AVDD3V3</text>
+<text x="124" y="370" font-size="8" fill="#6b7280">电源</text>
+<rect x="10" y="378" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="390" font-size="9" fill="#1f3864">U52.27</text>
+<text x="82" y="390" font-size="8" fill="#6b7280">N11816030</text>
+<line x1="22" y1="402" x2="22" y2="400" stroke="#9ca3af"/>
+<line x1="22" y1="402" x2="34" y2="402" stroke="#9ca3af"/>
+<rect x="36" y="398" width="68" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="410" font-size="9" fill="#1565c0">N11816030</text>
+<text x="112" y="410" font-size="8" fill="#6b7280">信号</text>
+<line x1="48" y1="422" x2="48" y2="420" stroke="#9ca3af"/>
+<line x1="48" y1="422" x2="60" y2="422" stroke="#9ca3af"/>
+<rect x="62" y="418" width="64" height="16" fill="#eefaf6" stroke="#0f766e"/>
+<text x="66" y="430" font-size="9" fill="#0f766e">R451</text>
+<text x="134" y="430" font-size="8" fill="#6b7280">R</text>
+<line x1="74" y1="442" x2="74" y2="440" stroke="#9ca3af"/>
+<line x1="74" y1="442" x2="86" y2="442" stroke="#9ca3af"/>
+<rect x="88" y="438" width="74" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="92" y="450" font-size="9" fill="#1565c0">TRIG1_SYNC</text>
+<text x="170" y="450" font-size="8" fill="#6b7280">信号</text>
+<line x1="100" y1="462" x2="100" y2="460" stroke="#9ca3af"/>
+<line x1="100" y1="462" x2="112" y2="462" stroke="#9ca3af"/>
+<rect x="114" y="458" width="64" height="16" fill="#eefaf6" stroke="#0f766e"/>
+<text x="118" y="470" font-size="9" fill="#0f766e">R452</text>
+<text x="186" y="470" font-size="8" fill="#6b7280">R</text>
+<rect x="10" y="478" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="490" font-size="9" fill="#1f3864">U52.30</text>
+<text x="82" y="490" font-size="8" fill="#6b7280">CLK_AVDD3V3</text>
+<line x1="22" y1="502" x2="22" y2="500" stroke="#9ca3af"/>
+<line x1="22" y1="502" x2="34" y2="502" stroke="#9ca3af"/>
+<rect x="36" y="498" width="80" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="510" font-size="9" fill="#1565c0">CLK_AVDD3V3</text>
+<text x="124" y="510" font-size="8" fill="#6b7280">电源</text>
+<rect x="10" y="518" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="530" font-size="9" fill="#1f3864">U52.31</text>
+<text x="82" y="530" font-size="8" fill="#6b7280">CLK_AVDD3V3</text>
+<line x1="22" y1="542" x2="22" y2="540" stroke="#9ca3af"/>
+<line x1="22" y1="542" x2="34" y2="542" stroke="#9ca3af"/>
+<rect x="36" y="538" width="80" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="550" font-size="9" fill="#1565c0">CLK_AVDD3V3</text>
+<text x="124" y="550" font-size="8" fill="#6b7280">电源</text>
+<rect x="10" y="558" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="570" font-size="9" fill="#1f3864">U52.33</text>
+<text x="82" y="570" font-size="8" fill="#6b7280">CLK_AVDD3V3</text>
+<line x1="22" y1="582" x2="22" y2="580" stroke="#9ca3af"/>
+<line x1="22" y1="582" x2="34" y2="582" stroke="#9ca3af"/>
+<rect x="36" y="578" width="80" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="590" font-size="9" fill="#1565c0">CLK_AVDD3V3</text>
+<text x="124" y="590" font-size="8" fill="#6b7280">电源</text>
+<rect x="10" y="598" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="610" font-size="9" fill="#1f3864">U52.36</text>
+<text x="82" y="610" font-size="8" fill="#6b7280">BIAS</text>
+<line x1="22" y1="622" x2="22" y2="620" stroke="#9ca3af"/>
+<line x1="22" y1="622" x2="34" y2="622" stroke="#9ca3af"/>
+<rect x="36" y="618" width="64" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="630" font-size="9" fill="#1565c0">BIAS</text>
+<text x="108" y="630" font-size="8" fill="#6b7280">信号</text>
+<line x1="48" y1="642" x2="48" y2="640" stroke="#9ca3af"/>
+<line x1="48" y1="642" x2="60" y2="642" stroke="#9ca3af"/>
+<rect x="62" y="638" width="64" height="16" fill="#eefaf6" stroke="#0f766e"/>
+<text x="66" y="650" font-size="9" fill="#0f766e">C486</text>
+<text x="134" y="650" font-size="8" fill="#6b7280">C</text>
+<line x1="74" y1="662" x2="74" y2="660" stroke="#9ca3af"/>
+<line x1="74" y1="662" x2="86" y2="662" stroke="#9ca3af"/>
+<rect x="88" y="658" width="68" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="92" y="670" font-size="9" fill="#1565c0">N16538767</text>
+<text x="164" y="670" font-size="8" fill="#6b7280">信号</text>
+<line x1="100" y1="682" x2="100" y2="680" stroke="#9ca3af"/>
+<line x1="100" y1="682" x2="112" y2="682" stroke="#9ca3af"/>
+<rect x="114" y="678" width="64" height="16" fill="#eefaf6" stroke="#0f766e"/>
+<text x="118" y="690" font-size="9" fill="#0f766e">R448</text>
+<text x="186" y="690" font-size="8" fill="#6b7280">R</text>
+<rect x="10" y="698" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="710" font-size="9" fill="#1f3864">U52.37</text>
+<text x="82" y="710" font-size="8" fill="#6b7280">CLK_AVDD3V3</text>
+<line x1="22" y1="722" x2="22" y2="720" stroke="#9ca3af"/>
+<line x1="22" y1="722" x2="34" y2="722" stroke="#9ca3af"/>
+<rect x="36" y="718" width="80" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="730" font-size="9" fill="#1565c0">CLK_AVDD3V3</text>
+<text x="124" y="730" font-size="8" fill="#6b7280">电源</text>
+<rect x="10" y="738" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="750" font-size="9" fill="#1f3864">U52.40</text>
+<text x="82" y="750" font-size="8" fill="#6b7280">CLK_AVDD3V3</text>
+<line x1="22" y1="762" x2="22" y2="760" stroke="#9ca3af"/>
+<line x1="22" y1="762" x2="34" y2="762" stroke="#9ca3af"/>
+<rect x="36" y="758" width="80" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="770" font-size="9" fill="#1565c0">CLK_AVDD3V3</text>
+<text x="124" y="770" font-size="8" fill="#6b7280">电源</text>
+<rect x="10" y="778" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="790" font-size="9" fill="#1f3864">U52.43</text>
+<text x="82" y="790" font-size="8" fill="#6b7280">CLK_AVDD3V3</text>
+<line x1="22" y1="802" x2="22" y2="800" stroke="#9ca3af"/>
+<line x1="22" y1="802" x2="34" y2="802" stroke="#9ca3af"/>
+<rect x="36" y="798" width="80" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="810" font-size="9" fill="#1565c0">CLK_AVDD3V3</text>
+<text x="124" y="810" font-size="8" fill="#6b7280">电源</text>
+<rect x="10" y="818" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="830" font-size="9" fill="#1f3864">U52.46</text>
+<text x="82" y="830" font-size="8" fill="#6b7280">CLK_AVDD3V3</text>
+<line x1="22" y1="842" x2="22" y2="840" stroke="#9ca3af"/>
+<line x1="22" y1="842" x2="34" y2="842" stroke="#9ca3af"/>
+<rect x="36" y="838" width="80" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="850" font-size="9" fill="#1565c0">CLK_AVDD3V3</text>
+<text x="124" y="850" font-size="8" fill="#6b7280">电源</text>
+</svg>
+<svg viewBox="0 0 760 188" style="width:100%;height:auto;border:1px solid #d9e1ef;background:#fbfcfe">
+<text x="8" y="15" font-size="10" font-weight="700" fill="#1f3864">U52-C2 · OPEN · 2 件</text>
+<rect x="10" y="18" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="30" font-size="9" fill="#1f3864">U52.28</text>
+<text x="82" y="30" font-size="8" fill="#6b7280">CLK_IN0_P_TEST2_4_CELL_CLK_FANOUT1</text>
+<line x1="22" y1="42" x2="22" y2="40" stroke="#9ca3af"/>
+<line x1="22" y1="42" x2="34" y2="42" stroke="#9ca3af"/>
+<rect x="36" y="38" width="223" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="50" font-size="9" fill="#1565c0">CLK_IN0_P_TEST2_4_CELL_CLK_FANOUT1</text>
+<text x="267" y="50" font-size="8" fill="#6b7280">信号</text>
+<line x1="48" y1="62" x2="48" y2="60" stroke="#9ca3af"/>
+<line x1="48" y1="62" x2="60" y2="62" stroke="#9ca3af"/>
+<rect x="62" y="58" width="64" height="16" fill="#eefaf6" stroke="#0f766e"/>
+<text x="66" y="70" font-size="9" fill="#0f766e">C502</text>
+<text x="134" y="70" font-size="8" fill="#6b7280">C</text>
+<line x1="74" y1="82" x2="74" y2="80" stroke="#9ca3af"/>
+<line x1="74" y1="82" x2="86" y2="82" stroke="#9ca3af"/>
+<rect x="88" y="78" width="223" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="92" y="90" font-size="9" fill="#1565c0">N16645965_TEST2_4_CELL_CLK_FANOUT1</text>
+<text x="319" y="90" font-size="8" fill="#6b7280">信号</text>
+<rect x="10" y="98" width="64" height="16" fill="#eef2f9" stroke="#1f3864"/>
+<text x="14" y="110" font-size="9" fill="#1f3864">U52.29</text>
+<text x="82" y="110" font-size="8" fill="#6b7280">CLK_IN0_N_TEST2_4_CELL_CLK_FANOUT1</text>
+<line x1="22" y1="122" x2="22" y2="120" stroke="#9ca3af"/>
+<line x1="22" y1="122" x2="34" y2="122" stroke="#9ca3af"/>
+<rect x="36" y="118" width="223" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="40" y="130" font-size="9" fill="#1565c0">CLK_IN0_N_TEST2_4_CELL_CLK_FANOUT1</text>
+<text x="267" y="130" font-size="8" fill="#6b7280">信号</text>
+<line x1="48" y1="142" x2="48" y2="140" stroke="#9ca3af"/>
+<line x1="48" y1="142" x2="60" y2="142" stroke="#9ca3af"/>
+<rect x="62" y="138" width="64" height="16" fill="#eefaf6" stroke="#0f766e"/>
+<text x="66" y="150" font-size="9" fill="#0f766e">C517</text>
+<text x="134" y="150" font-size="8" fill="#6b7280">C</text>
+<line x1="74" y1="162" x2="74" y2="160" stroke="#9ca3af"/>
+<line x1="74" y1="162" x2="86" y2="162" stroke="#9ca3af"/>
+<rect x="88" y="158" width="223" height="16" fill="#eef5ff" stroke="#1565c0"/>
+<text x="92" y="170" font-size="9" fill="#1565c0">N16646761_TEST2_4_CELL_CLK_FANOUT1</text>
+<text x="319" y="170" font-size="8" fill="#6b7280">信号</text>
+</svg>
+  <div class="bar">图例：左列=芯片引脚；中列=无源元件；右侧连线=所属网络（绿=信号、橙=电源、红=地）。</div>
+ </div><div class="page-footer"><span>Accurate · Simple · Fast · Agile | General Test Systems Inc.</span><span>TDR8TR 核心拓扑报告</span></div></div>
+
+<div class="page">
+ <div class="page-header"><div><h1>四、连接器与大器件</h1>
+  <div class="subtitle">FT601（U69）· 120 针连接器（J1）</div></div>
+  <div class="doc-meta"><strong>2026-11-14</strong><br>内部技术报告</div></div>
+ <div class="main">
+  <div class="section-title">U69 · FT601 — 53 簇（节选）</div>
+  <table><thead><tr><th style="width:60px">簇</th><th style="width:70px">主角色</th><th style="width:50px" class="c">元件</th><th>角色集</th><th style="width:150px">联动引脚</th><th>成员</th></tr></thead>
+  <tbody><tr><td class='b'>U69-C1</td><td>BYPASS</td><td class='c'>53</td><td>BYPASS, FILTER_RC, PULLUP, SERIES_R</td><td>20, 24, 28, 38</td><td>C12, C13, C553, C555, C557…</td></tr>
+<tr><td class='b'>U69-C2</td><td>BYPASS</td><td class='c'>35</td><td>BYPASS, FILTER_RC, PULLDOWN, PULLUP, SERIES_R</td><td>14, 15, 16, 17, 18, 49</td><td>C14, C15, C554, C556, C586…</td></tr>
+<tr><td class='b'>U69-C3</td><td>BYPASS</td><td class='c'>12</td><td>BYPASS</td><td>2, 3, 30, 33, 39, 48</td><td>C601, C602, C603, C604, C605…</td></tr>
+<tr><td class='b'>U69-C4</td><td>BYPASS</td><td class='c'>3</td><td>BYPASS, FILTER_RC, PULLDOWN, SERIES_R</td><td>37</td><td>C630, R550, R558…</td></tr>
+<tr><td class='b'>U69-C5</td><td>SERIES_R</td><td class='c'>1</td><td>SERIES_R</td><td>10</td><td>R519…</td></tr>
+<tr><td class='b'>U69-C6</td><td>SERIES_R</td><td class='c'>1</td><td>SERIES_R</td><td>11</td><td>R520…</td></tr>
+<tr><td class='b'>U69-C7</td><td>SERIES_R</td><td class='c'>1</td><td>SERIES_R</td><td>12</td><td>R531…</td></tr>
+<tr><td class='b'>U69-C8</td><td>SERIES_R</td><td class='c'>1</td><td>SERIES_R</td><td>13</td><td>R533…</td></tr></tbody></table>
+  <div class="section-title">J1 · FX8-120 连接器 — 40 簇（节选）</div>
+  <table><thead><tr><th style="width:60px">簇</th><th style="width:70px">主角色</th><th style="width:50px" class="c">元件</th><th>角色集</th><th style="width:150px">联动引脚</th><th>成员</th></tr></thead>
+  <tbody><tr><td class='b'>J1-C1</td><td>FILTER_RC</td><td class='c'>5</td><td>FILTER_RC, SERIES_R</td><td>27, 28, 29, 30, 31</td><td>R489, R490, R491, R492, R497…</td></tr>
+<tr><td class='b'>J1-C2</td><td>SERIES_R</td><td class='c'>1</td><td>SERIES_R</td><td>1, 2, 3, 4, 15, 17</td><td>R11…</td></tr>
+<tr><td class='b'>J1-C3</td><td>OPEN</td><td class='c'>1</td><td>OPEN</td><td>100</td><td>C546…</td></tr>
+<tr><td class='b'>J1-C4</td><td>SERIES_R</td><td class='c'>1</td><td>SERIES_R</td><td>101</td><td>R543…</td></tr>
+<tr><td class='b'>J1-C5</td><td>SERIES_R</td><td class='c'>1</td><td>SERIES_R</td><td>103</td><td>R544…</td></tr>
+<tr><td class='b'>J1-C6</td><td>SERIES_R</td><td class='c'>1</td><td>SERIES_R</td><td>105</td><td>R545…</td></tr>
+<tr><td class='b'>J1-C7</td><td>SERIES_R</td><td class='c'>1</td><td>SERIES_R</td><td>107</td><td>R546…</td></tr>
+<tr><td class='b'>J1-C8</td><td>SERIES_R</td><td class='c'>1</td><td>SERIES_R</td><td>109</td><td>R547…</td></tr></tbody></table>
+  <div class="bar">说明：同一电源轨上的多颗去耦会合并为一簇（成员数保留），因此 U52 的主簇可达 72 件。</div>
+ </div><div class="page-footer"><span>Accurate · Simple · Fast · Agile | General Test Systems Inc.</span><span>TDR8TR 核心拓扑报告</span></div></div>
+
+<div class="page">
+ <div class="page-header"><div><h1>五、读取方式与边界</h1>
+  <div class="subtitle">如何复核本报告的数据</div></div>
+  <div class="doc-meta"><strong>2026-11-14</strong><br>内部技术报告</div></div>
+ <div class="main">
+  <div class="section-title">数据文件</div>
+  <table><thead><tr><th style="width:230px">文件</th><th>内容</th></tr></thead><tbody>
+   <tr><td class="b">topology/topology.json</td><td>每引脚的 <code>net/roles/detail</code>，以及 <code>chips.&lt;ref&gt;.clusters[]</code></td></tr>
+   <tr><td class="b">topology/summary.md</td><td>角色计数 + 前 12 芯片簇表</td></tr>
+   <tr><td class="b">receipt.json</td><td>步骤状态、核心器件数、引脚数、角色计数、verdict</td></tr>
+  </tbody></table>
+  <div class="section-title">簇的定义</div>
+  <p style="font-size:9.5px">同一芯片的引脚所连无源网络，按“共享非地网络”做并查集合并：并联在同一条电源上的电容 → 一个去耦簇；
+  一串 R–C → 一个滤波簇；跨到另一芯片引脚 → 串联/耦合簇。</p>
+  <div class="section-title">边界</div>
+  <ul class="small-list">
+   <li>深度 3 跳；超出记 <code>TRUNCATED</code>，不猜；</li>
+   <li>GND 引脚不展开（否则会重复计入全板电容）；</li>
+   <li>只有无源（R/C/L/FB）参与；有源器件内部通路不建模，在引脚处截断；</li>
+   <li>无 <code>VALUE</code>：不判阻值/容值，只判“角色是否存在、数量多少”；</li>
+   <li>角色计数是拓扑快照，本身不构成对错判定。</li>
+  </ul>
+  <div class="bar">复跑：<code>python tools/workflows/sch_review_topology/run.py --netlist &lt;pstxnet.dat&gt;</code></div>
+ </div><div class="page-footer"><span>Accurate · Simple · Fast · Agile | General Test Systems Inc.</span><span>TDR8TR 核心拓扑报告</span></div></div>
+</body></html>

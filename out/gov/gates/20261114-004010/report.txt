@@ -1,0 +1,12 @@
+﻿[doc-gate] rc=0 elapsed=0.07s
+  [INFO] CONTRACT-COUNT docs/CONTRACTS_REGISTRY.md: 登记 9 条契约
+  SUMMARY docs=21 tool_docs=10 FAIL=0 WARN=0 INFO=1 elapsed=0.02s verdict=PASS
+[tool-gate] rc=0 elapsed=0.05s
+  SUMMARY tools=14 triage=14 FAIL=0 verdict=PASS
+[tests] rc=0 elapsed=1.28s
+  ----------------------------------------------------------------------
+  Ran 29 tests in 1.199s
+  OK
+[gui-gate] rc=0 elapsed=0.37s
+  {"tabs": [{"tab": "网表导出", "buttons": ["▶ 运行"], "timeout": false, "state": "-", "run_dir": "-", "verdict": "-"}, {"tab": "差分极性检查", "buttons": ["▶ 运行"], "timeout": false, "state": "-", "run_dir": "-", "verdict": "-"}, {"tab": "图↔板审计", "buttons": ["▶ 运行"], "timeout": false, "state": "-", "run_dir": "-", "verdict": "-"}], "ok": true}
+SUMMARY verdict=PASS

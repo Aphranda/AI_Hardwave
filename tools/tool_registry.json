@@ -1,0 +1,597 @@
+{
+  "schema_version": 1,
+  "tools": [
+    {
+      "id": "TOOL-PST-NETLIST-LIB",
+      "purpose": "解析 Cadence PST 网表（pstxnet/pstxprt/pstchip）为结构化字典",
+      "domain": "sch",
+      "owner": "sch 工具维护",
+      "lifecycle": "EXPERIMENTAL",
+      "operation": "OFFLINE",
+      "entrypoints": [],
+      "files": [
+        {
+          "path": "tools/common/pst_netlist.py",
+          "role": "module"
+        }
+      ],
+      "depends_on": [],
+      "external_dependencies": [
+        "python>=3.10"
+      ],
+      "dependency_review": "PENDING",
+      "aliases": [],
+      "validation": [
+        "tools/tests/test_pst_netlist.py"
+      ],
+      "handoff_evidence": "out/sch/netlist-read/20261113-01/summary.md",
+      "notes": "只读文本解析，零 Cadence 依赖；不声明独立入口"
+    },
+    {
+      "id": "TOOL-SCH-NETLIST-READ",
+      "purpose": "把网表目录读成 JSON + Markdown 摘要并做结构检查",
+      "domain": "sch",
+      "owner": "sch 工具维护",
+      "lifecycle": "EXPERIMENTAL",
+      "operation": "OFFLINE",
+      "entrypoints": [
+        "tools/domains/sch/netlist_read/run.py"
+      ],
+      "files": [
+        {
+          "path": "tools/domains/sch/netlist_read/run.py",
+          "role": "entrypoint"
+        },
+        {
+          "path": "tools/domains/sch/netlist_read/README.md",
+          "role": "documentation"
+        }
+      ],
+      "depends_on": [
+        "TOOL-PST-NETLIST-LIB"
+      ],
+      "external_dependencies": [
+        "python>=3.10"
+      ],
+      "dependency_review": "PENDING",
+      "aliases": [],
+      "validation": [
+        "tools/tests/test_pst_netlist.py"
+      ],
+      "handoff_evidence": "out/sch/netlist-read/20261113-01/netlist.json",
+      "notes": "退出码 0=OK(含WARN) / 2=输入缺失 / 3=解析失败 / 4=结构检查 ERROR"
+    },
+    {
+      "id": "TOOL-SCH-NETLIST-COMPARE",
+      "purpose": "比较两份 PST 网表的网络名与连接，输出差异 JSON",
+      "domain": "sch",
+      "owner": "sch 工具维护",
+      "lifecycle": "EXPERIMENTAL",
+      "operation": "OFFLINE",
+      "entrypoints": [
+        "tools/domains/sch/netlist_compare/run.py"
+      ],
+      "files": [
+        {
+          "path": "tools/domains/sch/netlist_compare/run.py",
+          "role": "entrypoint"
+        }
+      ],
+      "depends_on": [
+        "TOOL-PST-NETLIST-LIB"
+      ],
+      "external_dependencies": [
+        "python>=3.10"
+      ],
+      "dependency_review": "PENDING",
+      "aliases": [],
+      "validation": [
+        "tools/tests/test_netlist_compare.py"
+      ],
+      "handoff_evidence": "out/sch/netlist-wf/20261113-180704/diff-vs-reference.json",
+      "notes": "退出码 0=完全一致 / 5=有差异 / 2=输入缺失"
+    },
+    {
+      "id": "TOOL-SCH-DSN-EXPORT",
+      "purpose": "无 GUI 从 OrCAD Capture .DSN 导出 Allegro 网表",
+      "domain": "sch",
+      "owner": "sch 工具维护",
+      "lifecycle": "EXPERIMENTAL",
+      "operation": "DEVICE_READ",
+      "entrypoints": [
+        "tools/domains/sch/dsn_export/run.py"
+      ],
+      "files": [
+        {
+          "path": "tools/domains/sch/dsn_export/run.py",
+          "role": "entrypoint"
+        },
+        {
+          "path": "tools/domains/sch/dsn_export/export_netlist.tcl",
+          "role": "module"
+        },
+        {
+          "path": "tools/domains/sch/dsn_export/README.md",
+          "role": "documentation"
+        }
+      ],
+      "depends_on": [],
+      "external_dependencies": [
+        "Cadence SPB 24.1 (tclsh.exe, orDb_Dll_Tcl64.dll, orPstSwp64.dll)"
+      ],
+      "dependency_review": "PENDING",
+      "aliases": [],
+      "validation": [
+        "out/sch/netlist-wf/20261113-180704/diff-vs-reference.json"
+      ],
+      "handoff_evidence": "out/sch/netlist-export/20261113-01/export.json",
+      "notes": "只读打开设计，不保存 .DSN；每次调用新建 tclsh 进程；固定 14 参数（backup=1, partTypeLength=255）"
+    },
+    {
+      "id": "TOOL-WF-SCH-NETLIST",
+      "purpose": "编排“导出网表 → 读取为 JSON”并产生 receipt",
+      "domain": "sch",
+      "owner": "sch 工具维护",
+      "lifecycle": "EXPERIMENTAL",
+      "operation": "DEVICE_READ",
+      "entrypoints": [
+        "tools/workflows/sch_netlist/run.py"
+      ],
+      "files": [
+        {
+          "path": "tools/workflows/sch_netlist/run.py",
+          "role": "entrypoint"
+        },
+        {
+          "path": "tools/workflows/sch_netlist/WORKFLOWSPEC.md",
+          "role": "documentation"
+        },
+        {
+          "path": "tools/workflows/sch_netlist/README.md",
+          "role": "documentation"
+        }
+      ],
+      "depends_on": [
+        "TOOL-SCH-DSN-EXPORT",
+        "TOOL-SCH-NETLIST-READ"
+      ],
+      "external_dependencies": [
+        "python>=3.10",
+        "Cadence SPB 24.1"
+      ],
+      "dependency_review": "PENDING",
+      "aliases": [],
+      "validation": [
+        "out/sch/netlist-wf/20261113-180704/state.json"
+      ],
+      "handoff_evidence": "out/sch/netlist-wf/20261113-180704/receipt.json",
+      "notes": "wf.sch.netlist-export v1；state.json 为唯一状态源；支持 --run 续跑与 --stop-after 演练"
+    },
+    {
+      "id": "TOOL-INPUT-INVENTORY",
+      "purpose": "只读盘点输入资产目录：数量、体积、扩展名分布、关键产物与元数据指纹",
+      "domain": "input",
+      "owner": "input 域 owner",
+      "lifecycle": "EXPERIMENTAL",
+      "operation": "OFFLINE",
+      "entrypoints": [
+        "tools/domains/input/inventory/run.py"
+      ],
+      "files": [
+        {
+          "path": "tools/domains/input/inventory/run.py",
+          "role": "entrypoint"
+        }
+      ],
+      "depends_on": [],
+      "external_dependencies": [
+        "python>=3.10"
+      ],
+      "dependency_review": "PENDING",
+      "aliases": [],
+      "validation": [
+        "tools/tests/test_input_inventory.py"
+      ],
+      "handoff_evidence": "out/input/inventory/20261113-01/inventory.json",
+      "notes": "只读；默认只算 (路径,大小,mtime) 指纹，--hash 才做内容 sha256"
+    },
+    {
+      "id": "TOOL-GATE-DOCS",
+      "purpose": "只读检查 docs/ 元数据、命名、索引、链接、契约表与进展日志",
+      "domain": "gov",
+      "owner": "主控",
+      "lifecycle": "SUPPORTED",
+      "operation": "OFFLINE",
+      "entrypoints": [
+        "tools/gates/doc_gate/check_docs.py"
+      ],
+      "files": [
+        {
+          "path": "tools/gates/doc_gate/check_docs.py",
+          "role": "entrypoint"
+        },
+        {
+          "path": "tools/gates/doc_gate/README.md",
+          "role": "documentation"
+        },
+        {
+          "path": "tools/tests/test_doc_gate.py",
+          "role": "test_runner"
+        }
+      ],
+      "depends_on": [],
+      "external_dependencies": [
+        "python>=3.10"
+      ],
+      "dependency_review": "COMPLETE",
+      "aliases": [],
+      "validation": [
+        "tools/tests/test_doc_gate.py"
+      ],
+      "handoff_evidence": "out/gov/doc-gate/20261113-01/report.txt",
+      "notes": "只读；不 import 被检查工具；全量 <1 s"
+    },
+    {
+      "id": "TOOL-SCH-AUDIT",
+      "purpose": "原理图网表与板级 IPC-D-356 的连接性审计（P1–P7 分类）",
+      "domain": "sch",
+      "owner": "sch 工具维护",
+      "lifecycle": "EXPERIMENTAL",
+      "operation": "OFFLINE",
+      "entrypoints": [
+        "tools/domains/sch/sch_audit/run.py"
+      ],
+      "files": [
+        {
+          "path": "tools/domains/sch/sch_audit/run.py",
+          "role": "entrypoint"
+        }
+      ],
+      "depends_on": [
+        "TOOL-PST-NETLIST-LIB"
+      ],
+      "external_dependencies": [
+        "python>=3.10"
+      ],
+      "dependency_review": "PENDING",
+      "aliases": [],
+      "validation": [
+        "out/sch/analysis/20261113-01/findings.json"
+      ],
+      "handoff_evidence": "out/sch/analysis/20261113-01/report.md",
+      "notes": "只读；未写自动化用例（债务，待补）；IPC 2/3 位引脚号按 token 解析"
+    },
+    {
+      "id": "TOOL-WF-SCH-DIFFPAIR",
+      "purpose": "差分极性检查工作流：配对/穿越/引脚功能/层次端口（best-effort）",
+      "domain": "sch",
+      "owner": "sch 工具维护",
+      "lifecycle": "EXPERIMENTAL",
+      "operation": "OFFLINE",
+      "entrypoints": [
+        "tools/workflows/sch_diffpair/run.py"
+      ],
+      "files": [
+        {
+          "path": "tools/workflows/sch_diffpair/run.py",
+          "role": "entrypoint"
+        },
+        {
+          "path": "tools/workflows/sch_diffpair/WORKFLOWSPEC.md",
+          "role": "documentation"
+        },
+        {
+          "path": "tools/domains/sch/diffpair/pinmap.json",
+          "role": "resource"
+        },
+        {
+          "path": "tools/domains/sch/diffpair/baseline.json",
+          "role": "resource"
+        },
+        {
+          "path": "tools/domains/sch/diffpair/dump_ports.tcl",
+          "role": "module"
+        },
+        {
+          "path": "tools/domains/sch/diffpair/waivers.json",
+          "role": "resource"
+        },
+        {
+          "path": "tools/tests/test_diffpair.py",
+          "role": "test_runner"
+        },
+        {
+          "path": "tools/workflows/sch_diffpair/README.md",
+          "role": "documentation"
+        }
+      ],
+      "depends_on": [
+        "TOOL-PST-NETLIST-LIB"
+      ],
+      "external_dependencies": [
+        "python>=3.10",
+        "Cadence SPB 24.1 (可选, 端口抽取)"
+      ],
+      "dependency_review": "PENDING",
+      "aliases": [],
+      "validation": [
+        "out/sch/diffpair/20261113-223356/findings.json"
+      ],
+      "handoff_evidence": "out/sch/diffpair/20261113-223356/receipt.json",
+      "notes": "分类：端接 17 / 改名对交叉 10；端口交叉 6；三方核对 6（全 parent）；引脚冲突 2（FT2232 DPDM，datasheet）；含 baseline 与 fixlist"
+    },
+    {
+      "id": "TOOL-GATE-TOOLS",
+      "purpose": "只读校验工具登记表与判型表：schema、ID 唯一、入口存在、判型覆盖",
+      "domain": "gov",
+      "owner": "主控",
+      "lifecycle": "SUPPORTED",
+      "operation": "OFFLINE",
+      "entrypoints": [
+        "tools/gates/tool_gate/check_tools.py"
+      ],
+      "files": [
+        {
+          "path": "tools/gates/tool_gate/check_tools.py",
+          "role": "entrypoint"
+        }
+      ],
+      "depends_on": [],
+      "external_dependencies": [
+        "python>=3.10"
+      ],
+      "dependency_review": "COMPLETE",
+      "aliases": [],
+      "validation": [
+        "tools/tests/test_tool_gate.py"
+      ],
+      "handoff_evidence": "out/gov/tool-gate/20261113-01/report.txt",
+      "notes": "无第三方依赖的最小 schema 校验；与 doc gate 一起进汇总门禁"
+    },
+    {
+      "id": "TOOL-GATE-ALL",
+      "purpose": "汇总门禁：一条命令跑文档门禁、工具门禁与用例",
+      "domain": "gov",
+      "owner": "主控",
+      "lifecycle": "SUPPORTED",
+      "operation": "OFFLINE",
+      "entrypoints": [
+        "tools/gates/run_all.py"
+      ],
+      "files": [
+        {
+          "path": "tools/gates/run_all.py",
+          "role": "entrypoint"
+        }
+      ],
+      "depends_on": [
+        "TOOL-GATE-DOCS",
+        "TOOL-GATE-TOOLS"
+      ],
+      "external_dependencies": [
+        "python>=3.10"
+      ],
+      "dependency_review": "COMPLETE",
+      "aliases": [],
+      "validation": [
+        "out/gov/gates/20261113-01/report.txt"
+      ],
+      "handoff_evidence": "out/gov/gates/20261113-01/report.txt",
+      "notes": "无 Git 仓库阶段的提交前手动门禁；退出码 0=PASS / 1=FAIL"
+    },
+    {
+      "id": "TOOL-SCH-BRD-IPC",
+      "purpose": "从 Allegro .brd 无 GUI 导出 IPC-D-356，供图↔板一致性审计使用",
+      "domain": "sch",
+      "owner": "sch 工具维护",
+      "lifecycle": "EXPERIMENTAL",
+      "operation": "DEVICE_READ",
+      "entrypoints": [
+        "tools/domains/sch/brd_ipc/run.py"
+      ],
+      "files": [
+        {
+          "path": "tools/domains/sch/brd_ipc/run.py",
+          "role": "entrypoint"
+        }
+      ],
+      "depends_on": [],
+      "external_dependencies": [
+        "Cadence SPB 24.1 (tclsh.exe, orDb_Dll_Tcl64.dll, orPstSwp64.dll)"
+      ],
+      "dependency_review": "PENDING",
+      "aliases": [],
+      "validation": [
+        "out/sch/audit/20261113-04/brd_ipc.receipt.json"
+      ],
+      "handoff_evidence": "out/sch/audit/20261113-04/brd_ipc.receipt.json",
+      "notes": "依赖 Cadence ipc356_out.exe；输出 .ipc + brd_ipc.receipt.json"
+    },
+    {
+      "id": "TOOL-GUI-IMPORT",
+      "purpose": "GUI 平台：加载 plugins/*，以工作流形式编排差分极性检查、图↔板审计等能力",
+      "domain": "sch",
+      "owner": "sch 工具维护",
+      "lifecycle": "EXPERIMENTAL",
+      "operation": "OFFLINE",
+      "entrypoints": [
+        "tools/gui/app.py"
+      ],
+      "files": [
+        {
+          "path": "tools/gui/app.py",
+          "role": "entrypoint"
+        },
+        {
+          "path": "tools/gui/tabs/diffpair/tab.json",
+          "role": "resource"
+        },
+        {
+          "path": "tools/gui/tabs/diffpair/page.py",
+          "role": "module"
+        },
+        {
+          "path": "tools/gui/tabs/board_audit/tab.json",
+          "role": "resource"
+        },
+        {
+          "path": "tools/gui/tabs/board_audit/page.py",
+          "role": "module"
+        },
+        {
+          "path": "tools/gui/README.md",
+          "role": "documentation"
+        },
+        {
+          "path": "tools/gui/tabs/netlist/tab.json",
+          "role": "resource"
+        },
+        {
+          "path": "tools/gui/tabs/netlist/page.py",
+          "role": "module"
+        },
+        {
+          "path": "tools/workflows/sch_netlist/api.py",
+          "role": "module"
+        }
+      ],
+      "depends_on": [
+        "TOOL-SCH-DSN-EXPORT",
+        "TOOL-SCH-BRD-IPC",
+        "TOOL-WF-SCH-DIFFPAIR",
+        "TOOL-SCH-AUDIT"
+      ],
+      "external_dependencies": [
+        {
+          "name": "tkinter",
+          "kind": "python-stdlib"
+        }
+      ],
+      "dependency_review": "PENDING",
+      "aliases": [],
+      "validation": [
+        "tools/gui/README.md"
+      ],
+      "handoff_evidence": "",
+      "notes": "GUI 为编排器，结论以子工具 receipt 为准"
+    },
+    {
+      "id": "TOOL-WF-SCH-BOARD-AUDIT",
+      "purpose": "工作流：从 .brd 导出 IPC 并与原理图网表做一致性审计",
+      "domain": "sch",
+      "owner": "sch 工具维护",
+      "lifecycle": "EXPERIMENTAL",
+      "operation": "DEVICE_READ",
+      "entrypoints": [
+        "tools/workflows/sch_board_audit/run.py"
+      ],
+      "files": [
+        {
+          "path": "tools/workflows/sch_board_audit/run.py",
+          "role": "entrypoint"
+        },
+        {
+          "path": "tools/workflows/sch_board_audit/api.py",
+          "role": "module"
+        },
+        {
+          "path": "tools/workflows/sch_board_audit/WORKFLOWSPEC.md",
+          "role": "documentation"
+        }
+      ],
+      "depends_on": [
+        "TOOL-SCH-BRD-IPC",
+        "TOOL-SCH-AUDIT"
+      ],
+      "external_dependencies": [
+        {
+          "name": "Cadence SPB",
+          "kind": "tool"
+        }
+      ],
+      "dependency_review": "PENDING",
+      "aliases": [],
+      "validation": [
+        "tools/workflows/sch_board_audit/WORKFLOWSPEC.md"
+      ],
+      "handoff_evidence": "",
+      "notes": "GUI 页签通过 api.py 调用"
+    },
+    {
+      "id": "TOOL-WF-SCH-REVIEW-TOPOLOGY",
+      "purpose": "工作流：识别核心器件引脚的外围无源拓扑角色（版本审图的前置）",
+      "domain": "sch",
+      "owner": "sch 工具维护",
+      "lifecycle": "EXPERIMENTAL",
+      "operation": "OFFLINE",
+      "entrypoints": [
+        "tools/workflows/sch_review_topology/run.py"
+      ],
+      "files": [
+        {
+          "path": "tools/workflows/sch_review_topology/run.py",
+          "role": "entrypoint"
+        },
+        {
+          "path": "tools/workflows/sch_review_topology/WORKFLOWSPEC.md",
+          "role": "documentation"
+        },
+        {
+          "path": "tools/domains/sch/review_topology/run.py",
+          "role": "module"
+        }
+      ],
+      "depends_on": [
+        "TOOL-PST-NETLIST-LIB"
+      ],
+      "external_dependencies": [],
+      "dependency_review": "PENDING",
+      "aliases": [],
+      "validation": [
+        "out/sch/review-topology/20261114-102419/receipt.json"
+      ],
+      "handoff_evidence": "out/sch/review-topology/20261114-102419/receipt.json",
+      "notes": "角色计数为拓扑快照，不构成对错判定"
+    },
+    {
+      "id": "TOOL-WF-SCH-REVIEW-DIFF",
+      "purpose": "工作流：两版核心拓扑簇对比，输出核心改动/设计修订",
+      "domain": "sch",
+      "owner": "sch 工具维护",
+      "lifecycle": "EXPERIMENTAL",
+      "operation": "OFFLINE",
+      "entrypoints": [
+        "tools/workflows/sch_review_diff/run.py"
+      ],
+      "files": [
+        {
+          "path": "tools/workflows/sch_review_diff/run.py",
+          "role": "entrypoint"
+        },
+        {
+          "path": "tools/workflows/sch_review_diff/WORKFLOWSPEC.md",
+          "role": "documentation"
+        },
+        {
+          "path": "tools/domains/sch/review_topology/run.py",
+          "role": "module"
+        },
+        {
+          "path": "tools/workflows/sch_review_diff/report.py",
+          "role": "module"
+        }
+      ],
+      "depends_on": [
+        "TOOL-WF-SCH-REVIEW-TOPOLOGY"
+      ],
+      "external_dependencies": [],
+      "dependency_review": "PENDING",
+      "aliases": [],
+      "validation": [
+        "out/sch/review-diff/20261114-103311/receipt.json"
+      ],
+      "handoff_evidence": "out/sch/review-diff/20261114-103311/receipt.json",
+      "notes": "v1：簇级对比；位号重映射待接入"
+    }
+  ]
+}

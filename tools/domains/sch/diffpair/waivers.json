@@ -1,0 +1,6 @@
+{
+  "schema": "sch.diffpair.waivers.v1",
+  "updated": "2026-11-13",
+  "note": "已复核并接受的发现。id 形如 pinmap:<refdes>.<pin> / port:<page>:<owner>:<port> / three_way:<page>:<block>:<port> / bridge:<part>:<netA>:<netB>。带 expires 的过期后自动失效。",
+  "entries": []
+}

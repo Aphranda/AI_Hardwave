@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTS 施工日报扩展模板</title>
+<!--
+============================================================
+GTS 施工日报扩展模板（A4 纵向打印版）
+============================================================
+
+用途：
+- 现场施工进度日报
+- 安装/调试/复测日报
+- 人员协调与次日计划
+- 适合按固定流程导出 PDF；不建议直接从浏览器手动打印 HTML
+
+统一规则：
+1. 文件必须使用 UTF-8 编码。
+2. 页面固定为 A4 portrait：.page = 210mm × 297mm。
+3. 每页必须使用 .page / .page-header / .main / .page-footer 四段式结构。
+4. 页脚页码统一为“施工进度日报 | X / N”，增删页面后必须同步更新页码。
+5. 单页内容不得依赖滚动显示；表格过长时应拆页，不得压到页脚。
+6. 标签颜色统一：绿=完成/已协调，蓝=计划/记录，橙=准备中/待确认，紫=定位/专项，红=关键风险，灰=待执行。
+7. 图片统一使用 4:3 区域或固定高度，避免打印时撑开页面。
+8. Logo 必须使用与主模板一致的内嵌 SVG，不使用图片 Logo 或纯文字替代。
+9. 生成日报后必须先用 Edge headless 截图检查分页，再导出 PDF。
+10. 不建议直接 Ctrl+P 打印 HTML；浏览器打印框或打印驱动可能覆盖 `@page` 方向，导致纵向 A4 被横向输出。
+11. 对外发送或正式打印时优先使用导出的 PDF；PDF 导出后需校验页数和纸张方向，A4 纵向尺寸约为 595 × 842 pt。
+12. Edge headless 导出建议使用独立 `--user-data-dir`、`--allow-file-access-from-files`、`--print-to-pdf-no-header`；如遇 GPU 崩溃，可追加 `--no-sandbox`、`--disable-gpu-compositing`、`--disable-software-rasterizer`。
+
+PDF 导出固定流程（建议复制到项目 README 或执行记录）：
+1. 先截图预览分页：
+   - Edge 参数包含 `--headless --disable-gpu --no-first-run --disable-extensions --hide-scrollbars --allow-file-access-from-files`。
+   - 使用独立 `--user-data-dir=$env:TEMP\edge-codex-preview-日期`，窗口建议 `--window-size=900,2600`。
+   - 输出命名建议：`页面预览_日期_两页.png`。
+2. 检查截图：页数、页眉页脚、页码、表格、图片、结论条均应完整落在 A4 页面内。
+3. 再导出 PDF：
+   - Edge 参数包含 `--headless --disable-gpu --no-first-run --disable-extensions --allow-file-access-from-files --print-to-pdf-no-header`。
+   - 中文路径输出不稳定时，先导出到 `$env:TEMP` 的英文文件名，再复制回正式中文文件名。
+4. 导出后校验：PDF 页数应与页脚一致；A4 纵向页面尺寸约为 595 × 842 pt。
+5. 正式打印时打印 PDF 文件，不直接打印 HTML；如必须手动打印 HTML，打印对话框中必须选择 A4、纵向，并关闭自动旋转/自动适配方向。
+替换提示：
+- 将 {{...}} 占位符替换为项目实际内容。
+- 删除或新增行后检查是否仍完整落在 A4 页面内。
+============================================================
+-->
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  body {
+    font-family:"Microsoft YaHei","SimSun","DengXian",Arial,sans-serif;
+    background:#d7d9df;
+    color:#1f2328;
+    padding:18px;
+    line-height:1.42;
+  }
+  @page { size:A4 portrait; margin:0; }
+  .page {
+    width:210mm;
+    height:297mm;
+    margin:0 auto 18px;
+    background:#fff;
+    box-shadow:0 3px 14px rgba(0,0,0,.16);
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    break-after:page;
+    page-break-after:always;
+  }
+  .page:last-child { margin-bottom:0; }
+  .page-header {
+    padding:10mm 16mm 5mm;
+    border-bottom:5px solid #d9e1ef;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:18px;
+  }
+  .page-header .logo { height:28px; width:auto; display:block; overflow:visible; }
+  .svg-defs { position:absolute; width:0; height:0; overflow:hidden; }
+  .doc-meta { text-align:right; font-size:10.5px; color:#687381; white-space:nowrap; }
+  .doc-meta strong { display:block; color:#1f3864; font-size:13px; margin-bottom:3px; }
+  .main { flex:1; padding:6mm 16mm 6mm; }
+  .page-footer {
+    padding:3mm 16mm 4mm;
+    border-top:5px solid #d9e1ef;
+    color:#8b949e;
+    font-size:9px;
+    display:flex;
+    justify-content:space-between;
+  }
+  h1 { font-size:23px; color:#172033; letter-spacing:0; margin-bottom:3px; }
+  .subtitle { color:#5b6573; font-size:12px; }
+  .chips { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:0 0 9px; }
+  .chip { border:1px solid #d9e1ef; border-left:4px solid #1f3864; padding:6px 8px; min-height:44px; background:#f8fafc; }
+  .chip:nth-child(2) { border-left-color:#2e7d32; }
+  .chip:nth-child(3) { border-left-color:#d97706; }
+  .chip:nth-child(4) { border-left-color:#6a1b9a; }
+  .chip .k { display:block; color:#687381; font-size:9.5px; margin-bottom:1px; }
+  .chip .v { display:block; color:#111827; font-size:12px; font-weight:700; }
+  .section { margin-top:8px; }
+  .section-title {
+    font-size:14px;
+    color:#1f3864;
+    font-weight:700;
+    padding-bottom:4px;
+    border-bottom:2px solid #1f3864;
+    margin-bottom:6px;
+  }
+  table { width:100%; border-collapse:collapse; font-size:10.5px; border:1.5px solid #2f3542; }
+  th {
+    background:#1f3864;
+    color:#fff;
+    text-align:left;
+    padding:5px 7px;
+    border:1px solid #182b4c;
+    font-weight:700;
+  }
+  td { padding:5px 7px; border:1px solid #c8d1dc; vertical-align:top; }
+  tbody tr:nth-child(even) td { background:#f5f8fc; }
+  .compact td { padding-top:4px; padding-bottom:4px; }
+  .c { text-align:center; }
+  .b { font-weight:700; }
+  .tag {
+    display:inline-block;
+    color:#fff;
+    font-weight:700;
+    font-size:9.5px;
+    padding:1px 6px;
+    border-radius:3px;
+    white-space:nowrap;
+  }
+  .green { background:#2e7d32; }
+  .blue { background:#1565c0; }
+  .orange { background:#d97706; }
+  .purple { background:#6a1b9a; }
+  .gray { background:#6b7280; }
+  .red { background:#c62828; }
+  .summary {
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:10px;
+    align-items:stretch;
+  }
+  .note-box, .todo-box, .coord-box {
+    padding:8px 10px;
+    font-size:11px;
+  }
+  .note-box { background:#f7fbf5; border-left:4px solid #2e7d32; }
+  .note-box strong { color:#1b5e20; }
+  .todo-box { background:#fff8ed; border-left:4px solid #d97706; }
+  .todo-box strong { color:#a14d00; }
+  .coord-box { background:#f5f7ff; border-left:4px solid #6a1b9a; }
+  .coord-box strong { color:#4a148c; }
+  ul { padding-left:17px; }
+  li { margin:1px 0; }
+  .photo-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+  figure {
+    border:1px solid #d5dce6;
+    background:#f8fafc;
+    padding:6px;
+    break-inside:avoid;
+  }
+  figure img {
+    width:100%;
+    height:49mm;
+    object-fit:cover;
+    display:block;
+    background:#eef2f7;
+  }
+  figcaption {
+    padding-top:5px;
+    font-size:10.5px;
+    color:#374151;
+    font-weight:700;
+    text-align:center;
+  }
+  .placeholder-photo {
+    width:100%;
+    height:49mm;
+    background:repeating-linear-gradient(135deg,#eef2f7,#eef2f7 10px,#e2e8f0 10px,#e2e8f0 20px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#64748b;
+    font-size:12px;
+    font-weight:700;
+  }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .small-list { font-size:10.8px; color:#2f3542; }
+  .bar {
+    margin-top:8px;
+    padding:7px 10px;
+    background:#172033;
+    color:#fff;
+    font-size:11.5px;
+    text-align:center;
+  }
+  .bar strong { color:#ffd166; }
+  @media print {
+    @page { size:A4 portrait; margin:0; }
+    html, body {
+      width:210mm;
+      min-width:210mm;
+      max-width:210mm;
+      background:#fff;
+      padding:0;
+      overflow:visible;
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+    .page {
+      width:210mm !important;
+      height:297mm !important;
+      min-height:297mm !important;
+      margin:0;
+      box-shadow:none;
+      break-after:page;
+      page-break-after:always;
+      transform:none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+<g id="gts-logo">
+<path fill="#D60037" fill-rule="nonzero" d="M7173.87 7805.86c65.71,49.76 152.92,-3.45 161.5,-85.48 34.14,-326.93 59.89,-778.58 -188.29,-867.15 -134.13,-47.88 -383.2,75.16 -647.9,276.41 -56.62,43.08 -58.44,137.1 -0.49,178.37 114.42,81.53 286.45,206.09 359.03,259.42 67.74,49.78 207.26,155.97 316.15,238.43z"/>
+  <path fill="#D60037" fill-rule="nonzero" d="M7010.48 8220.07c50.61,-15.73 89.1,44.99 53.52,84.38 -476,526.88 -1651.9,1775.4 -2028.19,1645.49 -295.42,-101.97 -217.57,-697.86 -167.67,-999.8 6.59,-39.95 38.12,-86.94 76.85,-98.98 300.73,-93.45 1586.52,-482.25 2065.49,-631.09z"/>
+  <path fill="#D60037" fill-rule="nonzero" d="M6289.45 9505.32c-45.04,49.87 -39.24,134.17 19.91,165.98 487.05,261.95 883.78,383.1 1180.58,206.51 339.14,-201.84 91.52,-1044.36 -91.35,-1494.25 -37.92,-93.31 -128.44,-95.32 -184.99,-20.01 -249.69,332.51 -548.72,726.2 -924.15,1141.77z"/>
+  <path fill="#D60037" fill-rule="nonzero" d="M6973.93 8073.83c88.35,-19.74 108.24,-132.68 33.57,-183.98 -760.56,-522.38 -1894.09,-1273.18 -2308.85,-988.78 -347.98,238.59 -54.33,1130.87 115.77,1565.41 18.63,47.61 69.13,74.43 118.96,63.29l2040.55 -455.94z"/>
+  <path fill="#000" fill-rule="nonzero" d="M9171.91 9327.15c-256.06,0 -459.29,-82.56 -609.64,-247.68 -150.37,-165.1 -225.55,-388.47 -225.55,-670.04 0,-287.18 78.19,-515.1 234.52,-683.81 156.33,-168.7 367.72,-253.07 634.14,-253.07 213.77,0 389.85,53.47 528.29,160.35 138.37,106.9 219.12,251.26 242.27,433.12l-367.33 0c-9.58,-76.57 -52.72,-143.74 -129.37,-201.61 -76.67,-57.83 -161.31,-86.75 -253.93,-86.75 -159.73,0 -284.72,55.26 -374.96,165.72 -90.24,110.51 -135.35,263.83 -135.35,460.05 0,199.45 43.3,351.2 129.86,455.31 86.57,104.07 213.26,156.11 380.02,156.11l-1.19 0c142.02,0 252.93,-54.22 332.73,-162.7 43.87,-61.43 76.2,-133.59 96.96,-216.58l0 -3.6 -414.07 0 0 -302.7 736.66 0 0 948.82 -245.28 0 -35.89 -227.36 -21.54 28.74c-123.64,165.12 -291.16,247.68 -502.55,247.68l1.2 0z"/>
+  <path fill="#000" fill-rule="nonzero" d="M11057 8494.38c-7.98,-78.18 -28.71,-139.2 -62.23,-183.06 -43.88,-58.22 -112.08,-87.35 -204.58,-87.35 -88.55,0 -155.98,33.93 -202.24,101.71 -28.72,43.08 -49.45,99.29 -62.22,168.7l531.27 0zm-262.03 818.41c-197.84,0 -350.41,-61.02 -457.67,-183.06 -107.3,-122.03 -160.94,-295.93 -160.94,-521.68 0,-208.2 54.65,-371.1 163.93,-488.76 109.26,-117.66 260.84,-176.5 454.68,-176.5 198.6,0 351.57,60.03 458.85,180.08 107.28,120.06 160.91,290.93 160.91,512.7 1.61,25.55 -0.39,51.43 -5.96,77.76l-886.62 0c7.97,102.91 30.71,179.89 68.2,230.92 47.87,63.84 127.63,95.72 239.3,95.72 51.85,0 99.92,-14.74 144.17,-44.27 44.28,-29.49 70.79,-64.99 79.59,-106.47l349.38 0c-29.52,132.41 -97.93,236.11 -205.21,311.09 -107.3,74.98 -241.5,112.47 -402.61,112.47z"/>
+  <path fill="#000" fill-rule="nonzero" d="M11604.85 7977.48l162.71 0 163.92 0 0 192.65c13.57,-23.13 28.32,-45.07 44.27,-65.82 84.55,-107.67 207.38,-161.52 368.53,-161.52 137.18,0 244.69,40.69 322.46,122.03 77.78,81.37 116.66,194.25 116.66,338.6l0 875.87 -171.1 0 -172.29 0 0 -813.65c0,-80.53 -17.37,-140.15 -52.06,-178.83 -34.68,-38.72 -87.92,-58.07 -159.74,-58.07 -90.14,0 -159.32,27.14 -207.57,81.35 -48.27,54.29 -72.4,132.46 -72.4,234.53l0 734.67 -171.09 0 -172.3 0 0 -1301.81z"/>
+  <path fill="#000" fill-rule="nonzero" d="M13843.63 8494.38c-7.99,-78.18 -28.72,-139.2 -62.22,-183.06 -43.9,-58.22 -112.07,-87.35 -204.6,-87.35 -88.55,0 -155.96,33.93 -202.22,101.71 -28.72,43.08 -49.45,99.29 -62.21,168.7l531.25 0zm-262.04 818.41c-197.83,0 -350.39,-61.02 -457.67,-183.06 -107.29,-122.03 -160.91,-295.93 -160.91,-521.68 0,-208.2 54.62,-371.1 163.9,-488.76 109.28,-117.66 260.84,-176.5 454.68,-176.5 198.6,0 351.58,60.03 458.87,180.08 107.26,120.06 160.92,290.93 160.92,512.7 1.59,25.55 -0.42,51.43 -5.98,77.76l-886.61 0c7.97,102.91 30.69,179.89 68.18,230.92 47.87,63.84 127.64,95.72 239.3,95.72 51.85,0 99.92,-14.74 144.2,-44.27 44.25,-29.49 70.77,-64.99 79.56,-106.47l349.39 0c-29.53,132.41 -97.92,236.11 -205.22,311.09 -107.29,74.98 -241.5,112.47 -402.61,112.47z"/>
+  <path fill="#000" fill-rule="nonzero" d="M14390.55 7977.48l162.7 0 163.93 0 0 233.32c11.98,-25.53 25.53,-50.23 40.7,-74.19 80.57,-129.21 184.63,-193.82 312.29,-193.82l77.77 1.2 0 350.57c-30.33,-3.19 -64.61,-4.78 -102.91,-4.78 -104.5,0 -182.45,25.92 -233.9,77.75 -51.46,51.87 -77.19,130.45 -77.19,235.74l0 676.02 -171.08 0 -172.31 0 0 -1301.81z"/>
+  <path fill="#000" fill-rule="nonzero" d="M16032.68 8798.3l0 -149.57c-39.89,22.33 -92.54,40.27 -157.94,53.84l-126.83 23.94c-59.84,11.17 -105.3,31.71 -136.41,61.6 -31.1,29.92 -46.65,67.61 -46.65,113.08 0,51.87 13.94,92.57 41.87,122.05 27.91,29.51 67.01,44.28 117.27,44.28 110.05,0 197.79,-38.69 263.21,-116.07 12.75,-15.13 23.53,-37.49 32.32,-67.02 8.75,-29.5 13.16,-58.2 13.16,-86.13zm-412.8 514.49c-120.44,0 -217.37,-34.49 -290.75,-103.48 -73.4,-69.02 -110.08,-159.77 -110.08,-272.22 0,-118.82 33.09,-213.97 99.32,-285.37 66.2,-71.38 162.72,-116.26 289.53,-134.61l226.14 -31.1c59.03,-7.99 108.08,-21.56 147.18,-40.68 16.74,-7.98 29.73,-22.32 38.89,-43.09 9.17,-20.72 12.57,-41.88 10.17,-63.4 -4.78,-36.68 -23.52,-65.42 -56.24,-86.17 -39.1,-24.7 -95.31,-37.08 -168.72,-37.08 -65.4,0 -116.44,15.97 -153.14,47.88 -36.69,31.9 -56.22,76.97 -58.62,135.19l-329.05 0c7.2,-152.32 59.03,-266.43 155.55,-342.21 96.51,-75.75 238.12,-113.65 424.76,-113.65 161.94,0 289.75,34.13 383.47,102.4 93.73,68.27 140.6,161.48 140.6,279.64l0 728.12c0,58.3 4.78,99.21 14.36,122.76 9.58,23.58 28.72,42.13 57.43,55.7l0 1.18 0 46.68 -185.46 0 -185.44 0 0 -1.18c-15.19,-52.66 -25.14,-104.11 -29.92,-154.35l-1.2 -2.42c-107.69,127.65 -247.28,191.46 -418.78,191.46z"/>
+  <polygon fill="#000" fill-rule="nonzero" points="16634.66,7520.42 16805.76,7520.42 16978.05,7520.42 16978.05,9279.28 16806.96,9279.28 16634.66,9279.28 "/>
+  <polygon fill="#000" fill-rule="nonzero" points="18393.51,7832.71 17862.26,7832.71 17862.26,7677.19 17862.26,7520.42 19292.09,7520.42 19292.09,7675.94 19292.09,7832.71 18760.84,7832.71 18760.84,9279.28 18577.78,9279.28 18393.51,9279.28 "/>
+  <path fill="#000" fill-rule="nonzero" d="M20018.43 8494.38c-7.98,-78.18 -28.72,-139.2 -62.21,-183.06 -43.9,-58.22 -112.08,-87.35 -204.6,-87.35 -88.54,0 -155.96,33.93 -202.22,101.71 -28.72,43.08 -49.48,99.29 -62.22,168.7l531.25 0zm-262.03 818.41c-197.84,0 -350.4,-61.02 -457.67,-183.06 -107.3,-122.03 -160.92,-295.93 -160.92,-521.68 0,-208.2 54.62,-371.1 163.91,-488.76 109.28,-117.66 260.83,-176.5 454.68,-176.5 198.6,0 351.56,60.03 458.86,180.08 107.26,120.06 160.92,290.93 160.92,512.7 1.59,25.55 -0.41,51.43 -5.98,77.76l-886.6 0c7.94,102.91 30.68,179.89 68.17,230.92 47.88,63.84 127.64,95.72 239.3,95.72 51.87,0 99.92,-14.74 144.18,-44.27 44.27,-29.49 70.81,-64.99 79.58,-106.47l349.39 0c-29.52,132.41 -97.91,236.11 -205.21,311.09 -107.3,74.98 -241.5,112.47 -402.61,112.47z"/>
+  <path fill="#000" fill-rule="nonzero" d="M21307.05 8367.53c0,-50.23 -20.77,-90.52 -62.27,-120.85 -41.51,-30.29 -96.58,-45.43 -165.21,-45.43 -66.26,0 -117.96,11.34 -155.05,34.08 -37.14,22.74 -55.69,54.45 -55.69,95.13 0,28.69 21.13,53.46 63.42,74.19 41.48,19.95 115.3,41.87 221.4,65.79 210.64,47.07 351.47,98.52 422.5,154.35 71.18,55.86 106.78,143.61 106.78,263.25 0,127.62 -51.67,230.31 -154.97,308.09 -103.31,77.77 -239.54,116.67 -408.67,116.67 -200.28,0 -354.43,-38.31 -462.55,-114.87 -108.09,-76.6 -165.72,-188.25 -172.91,-335.02l349.38 0c2.4,59.83 28.94,106.67 79.58,140.58 50.68,33.92 119.5,50.84 206.46,50.84 68.6,0 122.28,-11.74 160.99,-35.29 38.69,-23.5 58.04,-56.41 58.04,-98.72 0,-29.48 -18.74,-54.62 -56.21,-75.37 -37.49,-19.9 -103.33,-40.27 -197.46,-61.01 -220.2,-49.45 -367.39,-101.72 -441.58,-156.75 -74.08,-54.25 -111.11,-138.38 -111.11,-252.46 0,-129.23 48.03,-233.51 144.14,-312.88 96.08,-79.35 222.71,-119.06 379.81,-119.06 177.05,0 319.8,38.89 428.28,116.66 108.48,77.77 162.71,180.5 162.71,308.08l-339.81 0z"/>
+  <path fill="#000" fill-rule="nonzero" d="M22489.62 9286.48c-57.44,4.78 -128.03,7.16 -211.8,7.16 -121.27,0 -208.38,-21.71 -261.43,-65.2 -53.05,-43.47 -79.57,-114.67 -79.57,-213.59l0 -796.85 -180.66 0 0 -240.52 180.66 0 0 -350.57 343.39 0 0 350.57 209.41 0 0 240.52 -209.41 0 0 739.43c0,30.31 9,50.25 26.93,59.82 17.96,9.58 55.21,14.35 111.88,14.35l70.6 0 0 254.88z"/>
+ </g>
+  </defs>
+</svg>
+
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>差分极性检查 · 专项报告</h1>
+      <div class="subtitle">TDR8TR 原理图审查 | 工作流 wf.sch.diffpair-polarity v1</div>
+    </div>
+    <svg class="logo" viewBox="0 0 180 50" role="img" aria-label="DHRT100" style="height:32px;width:auto"><rect x="5" y="5" width="32" height="32" fill="none" stroke="#d60037" stroke-width="2"/><rect x="29" y="29" width="16" height="16" fill="#d60037"/><text x="52" y="32" fill="#1f3864" font-family="Arial, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" letter-spacing="2">DHRT100</text></svg>
+    <div class="doc-meta">
+      <strong>2026年11月13日</strong>
+      星期四<br>
+      内部 | 技术报告
+    </div>
+  </div>
+  <div class="main">
+    <div class="chips">
+      <div class="chip"><span class="k">差分对</span><span class="v">101 对</span></div>
+      <div class="chip"><span class="k">引脚级反接</span><span class="v">6 条</span></div>
+      <div class="chip"><span class="k">路径反相</span><span class="v">8 组</span></div>
+      <div class="chip"><span class="k">跨层端口交叉</span><span class="v">6 处</span></div>
+    </div>
+
+    <div class="summary">
+      <div class="note-box">
+        <strong>结论先行：</strong>verdict = FAIL。6 条反接全部有 datasheet 页码支撑：FT2232 DPDM 2 条、
+        HD3SS3212（U70）USB3 RX 两分支 4 条；端到端路径独立复现 8 组反相，全部经过 U70 的 B0/C0。
+        跨层端口另有 6 处 P/N 交叉，三方核对全部落在<b>父页</b>。
+      </div>
+      <div class="todo-box">
+        <strong>下一步：</strong>先核对 U70 B0/C0 走线（改图或确认飞线），再处理 FT2232 DPDM，
+        然后按 fixlist 修父页端口交叉；J2/J51 端点语义待补。
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">一、总体状态摘要</div>
+      <table class="compact">
+        <thead><tr><th style="width:130px;">维度</th><th style="width:170px;">结果</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td class="b">网络/节点</td><td>1343 / 7142</td><td>与 2026-03 参考网表逐项一致（equal=True）</td></tr>
+          <tr><td class="b">差分配对</td><td>101 对，落单 0</td><td>修正 _IN/_EN 误判后落单由 3 降为 0</td></tr>
+          <tr><td class="b">串联穿越</td><td>27 处</td><td>端接 17（正常）、改名对交叉 10（需审查）</td></tr>
+          <tr><td class="b">引脚功能冲突</td><td>6 条</td><td>全部 datasheet 级，驱动 verdict=FAIL</td></tr>
+          <tr><td class="b">端到端路径</td><td>36 条，反相 8 组</td><td>未建模终止 40 处（出板连接器按边界停住）</td></tr>
+          <tr><td class="b">层次端口</td><td>2083 行，交叉 6 处</td><td>三方核对 6 条 issue 全为 parent</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-title">二、错误路径示意（USB3 RX 两对）</div>
+      <svg viewBox="0 0 720 210" style="width:100%;height:auto;border:1px solid #d9e1ef;background:#fbfcfe">
+        <defs>
+          <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 z" fill="#c62828"/></marker>
+          <marker id="ag" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 z" fill="#2e7d32"/></marker>
+        </defs>
+        <rect x="8" y="60" width="120" height="90" fill="#fff" stroke="#1f3864" stroke-width="1.5"/>
+        <text x="68" y="82" text-anchor="middle" font-size="12" fill="#1f3864" font-weight="700">FT601</text>
+        <text x="68" y="98" text-anchor="middle" font-size="10" fill="#5b6573">U69</text>
+        <text x="68" y="118" text-anchor="middle" font-size="10">RXD1_P / RXD1_N</text>
+        <text x="68" y="134" text-anchor="middle" font-size="10">TXD1_A0_P / N</text>
+
+        <rect x="250" y="35" width="170" height="140" fill="#fff" stroke="#1f3864" stroke-width="1.5"/>
+        <text x="335" y="56" text-anchor="middle" font-size="12" fill="#1f3864" font-weight="700">U70 HD3SS3212</text>
+        <text x="335" y="72" text-anchor="middle" font-size="9" fill="#5b6573">2:1 差分 mux（SEL 选 B 或 C）</text>
+        <text x="262" y="96" font-size="10">A0p 3 / A0n 4</text>
+        <text x="262" y="116" font-size="10">A1p 7 / A1n 8</text>
+        <text x="352" y="96" font-size="10" fill="#c62828">B0p 19 / B0n 18</text>
+        <text x="352" y="116" font-size="10" fill="#c62828">C0p 15 / C0n 14</text>
+
+        <rect x="560" y="35" width="150" height="140" fill="#fff" stroke="#1f3864" stroke-width="1.5"/>
+        <text x="635" y="56" text-anchor="middle" font-size="12" fill="#1f3864" font-weight="700">J57 Type-C</text>
+        <text x="635" y="72" text-anchor="middle" font-size="9" fill="#5b6573">B10/B11 · A10/A11</text>
+        <text x="572" y="96" font-size="10">SSRX1_P / N</text>
+        <text x="572" y="116" font-size="10">SSRX2_P / N</text>
+
+        <line x1="128" y1="80" x2="250" y2="88" stroke="#2e7d32" stroke-width="1.6" marker-end="url(#ag)"/>
+        <line x1="128" y1="88" x2="250" y2="96" stroke="#2e7d32" stroke-width="1.6" marker-end="url(#ag)"/>
+
+        <line x1="420" y1="88" x2="560" y2="104" stroke="#c62828" stroke-width="1.8" marker-end="url(#ar)"/>
+        <line x1="420" y1="104" x2="560" y2="88" stroke="#c62828" stroke-width="1.8" marker-end="url(#ar)"/>
+        <line x1="420" y1="120" x2="560" y2="136" stroke="#c62828" stroke-width="1.8" marker-end="url(#ar)"/>
+        <line x1="420" y1="136" x2="560" y2="120" stroke="#c62828" stroke-width="1.8" marker-end="url(#ar)"/>
+        <text x="490" y="84" text-anchor="middle" font-size="13" fill="#c62828" font-weight="700">✕</text>
+        <text x="490" y="150" text-anchor="middle" font-size="13" fill="#c62828" font-weight="700">✕</text>
+
+        <text x="14" y="196" font-size="10" fill="#2e7d32">■ 正确：A0p/A0n 由 FT601 侧进入，极性保持</text>
+        <text x="330" y="196" font-size="10" fill="#c62828">■ 错误：B0/C0 两支 P↔N 交叉，接至 J57 的 SSRX 时反相</text>
+      </svg>
+      <div class="subtitle" style="margin-top:4px">
+        实测端点：U70.19(B0p)→SSRX1_N、U70.18(B0n)→SSRX1_P、U70.15(C0p)→SSRX2_N、U70.14(C0n)→SSRX2_P；
+        路径检查独立复现 8 组反相，链路均经该两分支。
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">三、当前可引用证据</div>
+      <table class="compact">
+        <thead><tr><th style="width:150px;">证据</th><th>路径 / 内容</th></tr></thead>
+        <tbody>
+          <tr><td class="b">运行目录</td><td><code>out/sch/diffpair/20261113-225929-265/</code></td></tr>
+          <tr><td class="b">路径结果</td><td><code>path/paths.json</code>：paths=36、inverted=8、unmodeled=40</td></tr>
+          <tr><td class="b">datasheet</td><td>HD3SS3212 SLASE74F p.6（<code>out/_scratch/20261113-05/pinfn_2.png</code>）</td></tr>
+          <tr><td class="b">门禁</td><td><code>run_all.py</code>：docs=16、tool_docs=8、29 tests、PASS</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>Accurate · Simple · Fast · Agile | General Test Systems Inc.</span>
+    <span>AI_Hardwave 差分极性检查报告 | 1 / 2</span>
+  </div>
+</div>
+
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>主要发现与修复建议</h1>
+      <div class="subtitle">按“证据强度”排序 | 2026-11-13 更新</div>
+    </div>
+    <svg class="logo" viewBox="0 0 180 50" role="img" aria-label="DHRT100" style="height:32px;width:auto"><rect x="5" y="5" width="32" height="32" fill="none" stroke="#d60037" stroke-width="2"/><rect x="29" y="29" width="16" height="16" fill="#d60037"/><text x="52" y="32" fill="#1f3864" font-family="Arial, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" letter-spacing="2">DHRT100</text></svg>
+    <div class="doc-meta">
+      <strong>2026年11月13日</strong>
+      星期四<br>
+      内部 | 技术报告
+    </div>
+  </div>
+  <div class="main">
+    <div class="section" style="margin-top:0;">
+      <div class="section-title">四、主要发现（按证据强度）</div>
+      <table>
+        <thead><tr><th style="width:96px;">强度</th><th style="width:150px;">位置</th><th>问题</th><th style="width:120px;">影响</th></tr></thead>
+        <tbody>
+          <tr><td class="c"><span class="tag red">datasheet</span></td><td class="b">U70.14/15</td><td>C0n/C0p 接成 SSRX2_P / SSRX2_N</td><td>USB3 RX0 反相</td></tr>
+          <tr><td class="c"><span class="tag red">datasheet</span></td><td class="b">U70.18/19</td><td>B0n/B0p 接成 SSRX1_P / SSRX1_N</td><td>USB3 RX1 反相</td></tr>
+          <tr><td class="c"><span class="tag red">datasheet</span></td><td class="b">U59.7 / U59.8</td><td>DM 接 USB2_D_P、DP 接 USB2_D_N</td><td>USB2 枚举失败</td></tr>
+          <tr><td class="c"><span class="tag orange">路径复现</span></td><td class="b">U70 → J57</td><td>8 组反相路径，均经 B0/C0 到 SSRX1/2</td><td>与上三条互证</td></tr>
+          <tr><td class="c"><span class="tag blue">三方核对</span></td><td class="b">父页 3 处</td><td>SATA1_RX、CLK_SAMP、SFP_RX 父网与端口极性相反</td><td>子页一致，改父页</td></tr>
+          <tr><td class="c"><span class="tag purple">需审查</span></td><td class="b">C487–C498 等</td><td>10 处“改名对交叉”（TRIG↔CLK、SRX↔SATA）</td><td>可能为设计意图</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-title">五、修复建议</div>
+      <table>
+        <thead><tr><th style="width:60px;">顺序</th><th style="width:190px;">动作</th><th>依据 / 输出</th></tr></thead>
+        <tbody>
+          <tr><td class="c b">1</td><td>核对并修正 U70 B0/C0 的 RX 走线</td><td>改图或确认飞线；依据 <code>fixlist.md</code> 与 datasheet p.6</td></tr>
+          <tr><td class="c b">2</td><td>确认 FT2232 DPDM 是否即飞线修复点</td><td>板侧同步核对，避免只改图不改板</td></tr>
+          <tr><td class="c b">3</td><td>按父页清单修 SATA1_RX / CLK_SAMP / SFP_RX</td><td>三方核对已定位 parent，勿改子页</td></tr>
+          <tr><td class="c b">4</td><td>补 J2/J51 端点语义或维持边界</td><td>40 处 unmodeled 属“未判定”，非通过</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section two-col">
+      <div>
+        <div class="section-title">六、风险与关注点</div>
+        <ul class="small-list">
+          <li>契约 8 条仍 pending，verdict 语义缺独立复核签字。</li>
+          <li>缓存里的 3212 符号为 20 脚且编号与 datasheet 错位，已判定以 datasheet 为准。</li>
+          <li>10 处改名对交叉未定性，存在误报/漏报可能。</li>
+          <li>网表与 PCB 侧尚未做 net→pin 比对（SCH-M2-03）。</li>
+        </ul>
+      </div>
+      <div>
+        <div class="section-title">七、方法与边界</div>
+        <div class="coord-box"><strong>六步：</strong>前置 → 配对/穿越 → 引脚功能 → 端口+三方 → 路径 → 凭证。</div>
+        <div class="coord-box" style="margin-top:10px;"><strong>边界：</strong>只沿“带极性的串联件 + 已登记直通模型”前进；出板连接器终止并计入 unmodeled。</div>
+      </div>
+    </div>
+
+    <div class="bar">
+      后续主线：<strong>U70 RX 修正</strong>、<strong>父页端口交叉修正</strong>；报告与证据不一致时以 <code>findings.json</code> 为准。
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>Accurate · Simple · Fast · Agile | General Test Systems Inc.</span>
+    <span>AI_Hardwave 差分极性检查报告 | 2 / 2</span>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+ "id": "board_audit",
+ "title": "图↔板审计",
+ "module": "page",
+ "workflow": "sch_audit(brd_ipc)",
+ "form": "WORKFLOW",
+ "entry": "tools/domains/sch/sch_audit/run.py",
+ "evidence_root": "out/gui/audit/",
+ "order": 3
+}

@@ -1,0 +1,10 @@
+{
+ "id": "versiondiff",
+ "title": "版本审图",
+ "module": "page",
+ "workflow": "wf.sch.review-diff",
+ "form": "WORKFLOW",
+ "entry": "tools/workflows/sch_review_diff/run.py",
+ "evidence_root": "out/gui/versiondiff/",
+ "order": 4
+}

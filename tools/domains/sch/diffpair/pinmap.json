@@ -1,0 +1,96 @@
+{
+  "schema": "sch.diffpair.pinmap.v1",
+  "updated": "2026-11-13",
+  "note": "极性敏感器件的引脚功能表。function 末尾的 P/N 用于和网络名后缀比对；confidence=assumed 的条目只做提示不做 FAIL。",
+  "devices": [
+    {
+      "part": "FT2232HQ_QFN_32HQ-REEL_FTD",
+      "refdes": [
+        "U59"
+      ],
+      "confidence": "datasheet",
+      "source": "FT2232H datasheet p.48 参考图（DM=7, DP=8）",
+      "pins": {
+        "7": "DM",
+        "8": "DP"
+      }
+    },
+    {
+      "part": "FT601Q-B-T_QFN76_FTD",
+      "refdes": [
+        "U69"
+      ],
+      "confidence": "assumed",
+      "source": "待 FT601 数据手册确认",
+      "pins": {
+        "23": "DP",
+        "25": "DM"
+      }
+    },
+    {
+      "part": "AD4080BBCZ",
+      "refdes": [
+        "U12",
+        "U17",
+        "U22",
+        "U27",
+        "U32",
+        "U37",
+        "U42",
+        "U47"
+      ],
+      "confidence": "datasheet",
+      "source": "AD4080 datasheet Rev.A p.9 Table 6（A4/A5=CNV+/CNV-, A7=CLK-/DCS, B7=CLK+）",
+      "pins": {
+        "A4": "CNV_P",
+        "A5": "CNV_N",
+        "A7": "CLK_N",
+        "B7": "CLK_P"
+      }
+    },
+    {
+      "part": "HD3SS3212RKSR_RKS0020A",
+      "refdes": [
+        "U70"
+      ],
+      "confidence": "datasheet",
+      "source": "HD3SS3212 SLASE74F p.6 Table 6",
+      "pins": {
+        "3": "A0P",
+        "4": "A0N",
+        "7": "A1P",
+        "8": "A1N",
+        "12": "C1N",
+        "13": "C1P",
+        "14": "C0N",
+        "15": "C0P",
+        "16": "B1N",
+        "17": "B1P",
+        "18": "B0N",
+        "19": "B0P"
+      }
+    },
+    {
+      "part": "1054500101-USB_CONN_105450-0101_MOL",
+      "refdes": [
+        "J57"
+      ],
+      "confidence": "standard",
+      "source": "USB Type-C 规范（A2/A3=SSTX1±, B2/B3=SSTX2±, A10/A11=SSRX2∓, B10/B11=SSRX1∓, A6/A7/B6/B7=Dp/Dn）",
+      "pins": {
+        "A2": "SSTX_P",
+        "A3": "SSTX_N",
+        "B2": "SSTX_P",
+        "B3": "SSTX_N",
+        "A11": "SSRX_P",
+        "A10": "SSRX_N",
+        "B11": "SSRX_P",
+        "B10": "SSRX_N",
+        "A6": "DP",
+        "A7": "DM",
+        "B6": "DP",
+        "B7": "DM"
+      }
+    }
+  ]
+}

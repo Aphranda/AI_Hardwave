@@ -1,0 +1,79 @@
+# GOV 待办
+
+Status: Active
+Domain: gov
+Canonical: `docs/gov/GOV_TODO.md`
+Related: `docs/gov/GOV_ARCHITECTURE.md`, `docs/gov/GOV_TASK_PROGRESS.md`, `docs/sch/SCH_TODO.md`
+Last updated: 2026-11-13
+
+## 文档接口与状态规则
+
+本文件只写治理域的里程碑与任务状态，不写语义（进架构）、不写单次结果（进进度日志）。
+状态枚举：`TODO` / `DOING` / `BLOCKED` / `DONE`；`DONE` 必须有证据路径。
+task ID 稳定，格式 `GOV-M<里程碑>-<NN>`。
+
+## 已有基线
+
+- 规范来源：`STANDARDS_PROJECT_MANAGEMENT_SYSTEM_ARCHITECTURE(1).docx` v1.0（2026-11-06）已读并裁剪。
+- M0 基线盘点完成：仓库为 Cadence 工程 + 器件库，包含 `.DSN`、`.brd`、Gerber、ADS 模型。
+- 入口 `AGENTS.md`、索引 `docs/README.md`、两域三件套、契约登记表已建立。
+- 门禁 `tools/gates/doc_gate/check_docs.py` 与 6 条正反用例已通过。
+
+## 当前主线
+
+M1：把文档与契约从“已建立”推进到“可机检、被真实使用”，并让每个结论都能追到证据。
+
+## 里程碑总览
+
+| 里程碑 | 目标 | 退出门禁 |
+|---|---|---|
+| GOV-M0 基线 | 盘点、选点、建入口 | 知道有什么、缺什么 |
+| GOV-M1 文档与契约 | 元数据/索引/契约可机检 | 新文档 100% 过门禁，≥3 条契约登记 |
+| GOV-M2 工具与工作流 | 工具登记 + 判型 + 1 条可恢复 workflow | 试点流程可中断恢复、有 receipt |
+| GOV-M3 协作与评审 | 角色/写域/独立复核 | 关键改动有独立复核记录 |
+| GOV-M4 规模化 | 度量与审计节奏 | 门禁不靠人盯 |
+
+## 分阶段任务
+
+| ID | 任务 | 状态 | 完成或退出门禁 |
+|---|---|---|---|
+| GOV-M0-01 | 读规范并裁剪出本项目范围 | DONE | `GOV_ARCHITECTURE.md` §范围与边界 |
+| GOV-M0-02 | 建 `AGENTS.md` 入口与 `docs/README.md` 索引 | DONE | 门禁 `INDEX-COVERAGE` 通过 |
+| GOV-M1-01 | 建立 gov/sch 两域三件套 | DONE | 6 份文档过元数据检查 |
+| GOV-M1-02 | 契约登记表首版（≥3 条） | DONE | 每条有 clause_loc + code_anchor + check |
+| GOV-M1-03 | 文档门禁 + 正反用例 | DONE | `tools/tests/test_doc_gate.py` 6/6 通过 |
+| GOV-M1-04 | 门禁接入提交前（pre-commit 或等价） | BLOCKED | 仓库尚无 Git；已提供 `tools/gates/run_all.py` 作为手动单一入口 |
+| GOV-M1-05 | 契约独立复核（3 条 pending → active/VIOLATED） | TODO | 复核单含证据与结论 |
+| GOV-M1-06 | 首个 Skill（`sch-netlist`）落地并指针化 | DONE | `.agents/skills/sch-netlist/SKILL.md` 只指权威、命令可跑 |
+| GOV-M1-07 | 根目录清理：临时脚本移入 `out/_scratch/` | DONE | 根目录只剩入口、总索引来源、规范原文 |
+| GOV-M1-08 | 汇总门禁 `run_all.py`（文档门禁 + 用例） | DONE | `python tools/gates/run_all.py` → `verdict=PASS`，退出码 0 |
+| GOV-M1-09 | 交接包（接手路线/已知坑/复现判据） | DONE | `docs/gov/GOV_HANDOFF_PLAYBOOK.md` 6 段齐全 |
+| GOV-M1-10 | 门禁增强：契约锚点、文档引用、冲突标记、进度日志 | DONE | `check_docs.py` 新增 5 类检查，门禁全绿 |
+| GOV-M1-11 | 域入口 README + 索引 canonical/进度路由表 | DONE | `docs/gov/README.md`、`docs/sch/README.md`、`docs/README.md` §2/§3/§5 |
+| GOV-M1-12 | 工具登记 schema + 工具门禁 | DONE | `tool_registry.schema.json`、`tools/gates/tool_gate/check_tools.py`、`test_tool_gate.py` |
+| GOV-M1-13 | pre-commit 模板（按改动分类路由） | DONE | `.githooks/pre-commit`；待 `git init` 后激活 |
+| GOV-M1-14 | 新鲜度检查：契约冻结后顶层文档 7 天内刷新 | TODO | 借鉴 HDRT100 环1；门禁新增 FRESHNESS 检查 |
+| GOV-M1-15 | 硬数字校验：文档常量须登记或标“快照” | TODO | 借鉴 HDRT100 `--constants` |
+| GOV-M1-16 | Skill 与权威同步检查（skill-sync） | TODO | 借鉴 HDRT100；冲突时修 skill |
+| GOV-M2-01 | 工具登记 + 四型判型覆盖 | DONE | `tools/tool_registry.json` 5 条、`tool_workflow_triage.json` 5 条，入口一一对应 |
+| GOV-M2-02 | 网表 workflow 可中断恢复 | DONE | `out/sch/netlist-wf/<run>/receipt.json` |
+| GOV-M2-03 | workflow 恢复演练（中断后续跑） | DONE | 完成态续跑 + 输入不匹配拒绝，见 `SCH_TASK_PROGRESS.md` SCH-20261113-005 |
+| GOV-M2-05 | 输入域三件套 + 只读契约 + 盘点工具 | DONE | `docs/input/**` 4 篇、`TOOL-INPUT-INVENTORY`、`INPUT-READ-01`，二次盘点指纹 `equal=True` |
+| GOV-M2-06 | 输入统一到 `input/` + 项目映射清单 | DONE | 迁移前后指纹一致；见 INPUT-20261113-003 |
+| GOV-M2-07 | 输入按项目分层（libs / projects/TDR8TR）+ 4T4R 谱系判定 | DONE | `INPUT_PROJECTS_REGISTRY.md` Active；网表回归 `equal=True`；见 INPUT-20261113-004/005 |
+| GOV-M3-01 | 写域与角色表落地到评审单模板 | TODO | `docs/gov/GOV_*_REVIEW.md` 模板存在且用过一次 |
+| GOV-M4-01 | 度量脚本（新鲜度/契约覆盖/门禁通过率） | TODO | 只读脚本 + 首份月度报告 |
+
+## 当前阻塞
+
+1. **独立复核人缺失**：契约仍为 `pending`，按规范 §3.2 不能升 `active`。需要项目负责人以只读方式复核并签字。
+2. **门禁未接提交**：仓库尚未初始化 Git hook；`GOV-M1-04` 被此项阻塞。
+
+## 完成定义
+
+一个 GOV 任务算完成，必须同时满足：
+
+- 产物存在且路径写进本表；
+- 证据在 `out/gov/<task>/<run-id>/` 或 `docs/gov/GOV_TASK_PROGRESS.md` 可追；
+- 相关索引/契约已同步；
+- 若改变语义，先改 `GOV_ARCHITECTURE.md` 并登记契约。

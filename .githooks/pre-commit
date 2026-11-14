@@ -1,0 +1,64 @@
+#!/bin/sh
+# AI_Hardwave pre-commit（模板，借鉴 HDRT100 .githooks/pre-commit）
+#
+# 当前仓库尚未 git init，本文件是“接线就绪但未激活”的模板：
+#   git init && git config core.hooksPath .githooks
+#   chmod +x .githooks/pre-commit   （Git for Windows 可忽略）
+#
+# 改动分类（docs / tools / other）→ 选择对应门禁：
+#   docs   -> doc-gate + tool-gate（文档与登记表一致性）
+#   tools  -> tool-gate + 用例
+#   其他   -> 只跑用例
+# 任一失败即阻断提交。允许 --no-verify 逃生，但必须在进度日志留痕。
+
+set -e
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+# 选择带 numpy 的解释器：hook 环境里的 python 可能不是项目运行时
+PY="${AW_PYTHON:-}"
+if [ -z "$PY" ]; then
+    if python -c "import numpy" >/dev/null 2>&1; then PY=python
+    elif py -3 -c "import numpy" >/dev/null 2>&1; then PY="py -3"
+    else echo "[pre-commit] 找不到带 numpy 的 python，可用 AW_PYTHON 指定"; exit 1
+    fi
+fi
+echo "[pre-commit] interpreter: $PY"
+
+staged="$(git diff --cached --name-only)"
+if [ -z "$staged" ]; then
+    echo "[pre-commit] nothing staged"
+    exit 0
+fi
+
+needs_docs=0
+needs_tools=0
+for f in $staged; do
+    case "$f" in
+        docs/*|AGENTS.md) needs_docs=1 ;;
+        tools/*|.githooks/*|.agents/*) needs_tools=1 ;;
+    esac
+done
+
+if [ "$needs_docs" -eq 1 ]; then
+    echo "[pre-commit] doc-gate..."
+    $PY tools/gates/doc_gate/check_docs.py || {
+        echo "doc-gate FAILED - fix docs before committing"
+        exit 1
+    }
+fi
+
+if [ "$needs_docs" -eq 1 ] || [ "$needs_tools" -eq 1 ]; then
+    echo "[pre-commit] tool-gate..."
+    $PY tools/gates/tool_gate/check_tools.py || {
+        echo "tool-gate FAILED - register/triage the tool or fix the path"
+        exit 1
+    }
+    echo "[pre-commit] tests..."
+    $PY -m unittest discover -s tools/tests -v || {
+        echo "tests FAILED - fix before committing"
+        exit 1
+    }
+fi
+
+echo "[pre-commit] gates OK"
+exit 0

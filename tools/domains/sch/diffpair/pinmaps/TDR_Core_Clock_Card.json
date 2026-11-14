@@ -1,0 +1,391 @@
+{
+ "schema": "sch.diffpair.pinmap.v1",
+ "updated": "2026-11-14",
+ "project": "TDR_Core_Clock_Card",
+ "note": "U12/U20/U22/U31/U33/T1 datasheet 级；SMP 连接器按“两枚一对差分、极性由组件定义”记录，并给出 connector_pairs 映射；J17 为单端参考输出。",
+ "devices": [
+  {
+   "part": "SMP-MSLD-PCS-17T_SMP-MSLD-PCS-17T",
+   "refdes": [
+    "J18",
+    "J19",
+    "J20",
+    "J21",
+    "J22",
+    "J23",
+    "J24",
+    "J25",
+    "J26",
+    "J27",
+    "J28",
+    "J29"
+   ],
+   "confidence": "assembly",
+   "source": "SMP 为单端同轴连接器：每枚只引出 1 根信号（pin1）+ 地（2/3/4）。两枚 SMP 组成一对差分，P/N 由线缆/组件决定，不由连接器本身定义。",
+   "pins": {
+    "1": "N"
+   },
+   "observed": [
+    {
+     "refdes": "J18",
+     "pin": "1",
+     "net": "LMKP_CLKOUT5_P",
+     "polarity": "P"
+    },
+    {
+     "refdes": "J19",
+     "pin": "1",
+     "net": "LMKP_CLKOUT6_P",
+     "polarity": "P"
+    },
+    {
+     "refdes": "J20",
+     "pin": "1",
+     "net": "LMKP_CLKOUT5_N",
+     "polarity": "N"
+    },
+    {
+     "refdes": "J21",
+     "pin": "1",
+     "net": "LMKP_CLKOUT6_N",
+     "polarity": "N"
+    },
+    {
+     "refdes": "J22",
+     "pin": "1",
+     "net": "LMKP_CLKOUT7_P",
+     "polarity": "P"
+    },
+    {
+     "refdes": "J23",
+     "pin": "1",
+     "net": "LMKP_CLKOUT7_N",
+     "polarity": "N"
+    },
+    {
+     "refdes": "J24",
+     "pin": "1",
+     "net": "LMKS_CLKOUT5_P",
+     "polarity": "P"
+    },
+    {
+     "refdes": "J25",
+     "pin": "1",
+     "net": "LMKS_CLKOUT6_P",
+     "polarity": "P"
+    },
+    {
+     "refdes": "J26",
+     "pin": "1",
+     "net": "LMKS_CLKOUT5_N",
+     "polarity": "N"
+    },
+    {
+     "refdes": "J27",
+     "pin": "1",
+     "net": "LMKS_CLKOUT6_N",
+     "polarity": "N"
+    },
+    {
+     "refdes": "J28",
+     "pin": "1",
+     "net": "LMKS_CLKOUT7_P",
+     "polarity": "P"
+    },
+    {
+     "refdes": "J29",
+     "pin": "1",
+     "net": "LMKS_CLKOUT7_N",
+     "polarity": "N"
+    }
+   ]
+  },
+  {
+   "part": "LMK1D1204RGTT_VQFN16_RGT_TEX",
+   "refdes": [
+    "U31"
+   ],
+   "confidence": "datasheet",
+   "source": "TI LMK1D1204 SNAS815C p.6 Table 5-1（IN0_P=6/IN0_N=7，IN1_P=3/IN1_N=4，OUT0_P=9/OUT0_N=10，OUT1_P=11/OUT1_N=12，OUT2_P=13/OUT2_N=14，OUT3_P=15/OUT3_N=16）",
+   "pins": {
+    "6": "P",
+    "7": "N",
+    "9": "P",
+    "10": "N",
+    "11": "P",
+    "12": "N",
+    "13": "P",
+    "14": "N"
+   },
+   "observed": [
+    {
+     "refdes": "U31",
+     "pin": "10",
+     "net": "OUT0_N",
+     "polarity": "N"
+    },
+    {
+     "refdes": "U31",
+     "pin": "11",
+     "net": "TRIG0_BUFF1_P",
+     "polarity": "P"
+    },
+    {
+     "refdes": "U31",
+     "pin": "12",
+     "net": "TRIG0_BUFF1_N",
+     "polarity": "N"
+    },
+    {
+     "refdes": "U31",
+     "pin": "13",
+     "net": "TRIG0_BUFF2_P",
+     "polarity": "P"
+    },
+    {
+     "refdes": "U31",
+     "pin": "14",
+     "net": "TRIG0_BUFF2_N",
+     "polarity": "N"
+    },
+    {
+     "refdes": "U31",
+     "pin": "6",
+     "net": "TRIG0_DOUT2_P",
+     "polarity": "P"
+    },
+    {
+     "refdes": "U31",
+     "pin": "7",
+     "net": "TRIG0_DOUT2_N",
+     "polarity": "N"
+    },
+    {
+     "refdes": "U31",
+     "pin": "9",
+     "net": "OUT0_P",
+     "polarity": "P"
+    }
+   ]
+  },
+  {
+   "part": "LMK01010ISQENOPB_SQA48A",
+   "refdes": [
+    "U20",
+    "U22"
+   ],
+   "confidence": "datasheet",
+   "source": "TI LMK01010 SNAS437G p.4 Pin Descriptions：28/29=CLKin0/CLKin0*，34/35=CLKin1/CLKin1*，38/39=CLKout4/CLKout4*，41/42=CLKout5/CLKout5*，44/45=CLKout6/CLKout6*，47/48=CLKout7/CLKout7*（非加星=P，加星=N）",
+   "pins": {
+    "28": "P",
+    "29": "N",
+    "34": "P",
+    "35": "N",
+    "38": "P",
+    "39": "N",
+    "41": "P",
+    "42": "N",
+    "44": "P",
+    "45": "N",
+    "47": "P",
+    "48": "N"
+   },
+   "observed": [
+    {
+     "refdes": "U20",
+     "pin": "28",
+     "net": "CLK1IN0_P",
+     "polarity": "P"
+    },
+    {
+     "refdes": "U20",
+     "pin": "29",
+     "net": "CLK1IN0_N",
+     "polarity": "N"
+    },
+    {
+     "refdes": "U20",
+     "pin": "34",
+     "net": "CLK1IN1_P",
+     "polarity": "P"
+    },
+    {
+     "refdes": "U20",
+     "pin": "35",
+     "net": "CLK1IN1_N",
+     "polarity": "N"
+    },
+    {
+     "refdes": "U22",
+     "pin": "28",
+     "net": "CLK2IN0_P",
+     "polarity": "P"
+    },
+    {
+     "refdes": "U22",
+     "pin": "29",
+     "net": "CLK2IN0_N",
+     "polarity": "N"
+    }
+   ]
+  },
+  {
+   "part": "MAX9172ESA_21-0041B_8_MXM",
+   "refdes": [
+    "U33"
+   ],
+   "confidence": "datasheet",
+   "source": "Maxim MAX9171/MAX9172 Rev.6 p.6 Pin Description（SO/TDFN 8 脚：1=IN1-、2=IN1+、3=IN2+、4=IN2-、6=OUT2、7=OUT1；+ 为 P，- 为 N）",
+   "pins": {
+    "1": "N",
+    "2": "P",
+    "3": "P",
+    "4": "N"
+   },
+   "observed": [
+    {
+     "refdes": "U33",
+     "pin": "1",
+     "net": "TRIG0_BUFF2_N",
+     "polarity": "N"
+    },
+    {
+     "refdes": "U33",
+     "pin": "2",
+     "net": "TRIG0_BUFF2_P",
+     "polarity": "P"
+    },
+    {
+     "refdes": "U33",
+     "pin": "3",
+     "net": "TRIG0_BUFF1_P",
+     "polarity": "P"
+    },
+    {
+     "refdes": "U33",
+     "pin": "4",
+     "net": "TRIG0_BUFF1_N",
+     "polarity": "N"
+    }
+   ]
+  },
+  {
+   "part": "ADT1-1WT_CD542_MNC",
+   "refdes": [
+    "T1"
+   ],
+   "confidence": "datasheet",
+   "source": "Mini-Circuits ADT1-1WT+ p.2 PIN CONNECTIONS：PRIMARY DOT=3，PRIMARY=1，SECONDARY DOT=6，SECONDARY=4，SECONDARY CT=2，NOT USED=5（dot 侧视为 P）",
+   "pins": {
+    "3": "P",
+    "1": "N",
+    "6": "P",
+    "4": "N"
+   },
+   "observed": [
+    {
+     "refdes": "T1",
+     "pin": "4",
+     "net": "LMKP_CLKOUT4_N",
+     "polarity": "N"
+    },
+    {
+     "refdes": "T1",
+     "pin": "6",
+     "net": "LMKP_CLKOUT4_P",
+     "polarity": "P"
+    }
+   ]
+  },
+  {
+   "part": "ADF4002BCPZ_CP_20_1_ADI",
+   "refdes": [
+    "U12"
+   ],
+   "confidence": "datasheet",
+   "source": "ADI ADF4002 Rev.0 p.6 Table 5（LFCSP: 4=RFINB 互补输入→N，5=RFINA 输入→P）",
+   "pins": {
+    "4": "N",
+    "5": "P"
+   },
+   "observed": [
+    {
+     "refdes": "U12",
+     "pin": "4",
+     "net": "PLL_RFIN_N",
+     "polarity": "N"
+    },
+    {
+     "refdes": "U12",
+     "pin": "5",
+     "net": "PLL_RFIN_P",
+     "polarity": "P"
+    }
+   ]
+  },
+  {
+   "part": "ADN4661BRZ_R_8_ADI",
+   "refdes": [
+    "U32"
+   ],
+   "confidence": "netname",
+   "source": "由网表反推（网络名极性），仅作占位；需 datasheet 确认后改为 datasheet",
+   "pins": {
+    "7": "P",
+    "8": "N"
+   },
+   "observed": [
+    {
+     "refdes": "U32",
+     "pin": "7",
+     "net": "TRIG0_DOUT1_P",
+     "polarity": "P"
+    },
+    {
+     "refdes": "U32",
+     "pin": "8",
+     "net": "TRIG0_DOUT1_N",
+     "polarity": "N"
+    }
+   ]
+  }
+ ],
+ "connector_pairs": [
+  {
+   "pair": "LMKP_CLKOUT5",
+   "p": "J18",
+   "n": "J20"
+  },
+  {
+   "pair": "LMKP_CLKOUT6",
+   "p": "J19",
+   "n": "J21"
+  },
+  {
+   "pair": "LMKP_CLKOUT7",
+   "p": "J22",
+   "n": "J23"
+  },
+  {
+   "pair": "LMKS_CLKOUT5",
+   "p": "J24",
+   "n": "J26"
+  },
+  {
+   "pair": "LMKS_CLKOUT6",
+   "p": "J25",
+   "n": "J27"
+  },
+  {
+   "pair": "LMKS_CLKOUT7",
+   "p": "J28",
+   "n": "J29"
+  }
+ ],
+ "single_ended": [
+  {
+   "net": "EXT_REF_OUT",
+   "refdes": "J17"
+  }
+ ]
+}

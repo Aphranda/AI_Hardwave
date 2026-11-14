@@ -1,0 +1,92 @@
+# ============================================================
+# AI_Hardwave .gitignore
+# 原则：只跟踪“自有资产”（docs/、tools/、AGENTS.md、配置）；
+#       外部输入与大体积证据留在工作区，用清单/指纹保证完整性。
+# ============================================================
+
+# ---------- 外部输入（只读、约 2.3 GB、不属于本仓库历史） ----------
+input/
+
+# ---------- 证据与运行产物（按 run-id 追加，体积大） ----------
+# 保留少量治理证据（audit/gates）与交付报告，其余不进历史
+out/sch/
+out/input/
+out/pcb/
+out/gui/
+out/gui_verify/
+out/_scratch/
+out/archive/
+!out/archive/
+out/**/topology/
+out/**/metrics/
+out/**/*.pdf
+!out/reports/*.pdf
+
+# 归档区纳入版本管理（只归档不删除）
+!out/archive/
+
+# 治理与审计证据保留
+!out/gov/
+!out/reports/
+out/gov/gates/*.json
+
+# ---------- Cadence / Allegro 衍生文件 ----------
+*.DSNlck
+*.dsnlck
+*.BRDlck
+*.brdlck
+*.jrl
+*.log,*
+allegro.jrl
+signoise.log
+ipc356_out.log*
+*.opj.bak
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# ---------- 编辑器 / 系统 ----------
+.vscode/
+.idea/
+*.swp
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store
+~$*
+
+# ---------- 临时脚本与 PowerShell 重定向残留 ----------
+$out
+$txt
+*.tmp
+*.temp
+*.bak
+Temp/
+tmp/
+
+# ---------- Office 临时文件 ----------
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# ---------- 打包产物 ----------
+*.7z
+*.zip
+*.tar
+*.gz
+
+# ---------- 本地环境与凭据 ----------
+.env
+.env.*
+!.env.example
+
+# 归档区最终例外（放在最后，确保不被前面的日志/衍生规则重新忽略）
+!out/archive/**

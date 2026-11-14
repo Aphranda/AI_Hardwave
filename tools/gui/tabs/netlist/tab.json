@@ -1,0 +1,9 @@
+{
+ "id": "netlist",
+ "title": "网表导出",
+ "module": "page",
+ "workflow": "wf.sch.netlist-export",
+ "form": "WORKFLOW",
+ "entry": "tools/workflows/sch_netlist/run.py",
+ "order": 1
+}

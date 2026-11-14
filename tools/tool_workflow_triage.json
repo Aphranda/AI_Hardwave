@@ -1,0 +1,121 @@
+{
+  "schema": "TOOLS_WORKFLOW_TRIAGE_V1",
+  "rule": "每个工具族只判型一次：WORKFLOW（分阶段编排，声明证据根与续跑方式，满足 WORKFLOWSPEC）、STEP（被 WORKFLOW 调用，无独立副作用）、STANDALONE（单一目的工具）、LIBRARY（被 import，无入口）。新脚本先用后判型禁止；默认按 WORKFLOW 设计，判成其他形态必须在 reason 里说明。以 *_workflow.py 命名的入口必须是 WORKFLOW。未判型的工具不得进入正式依赖；登记表里的每个 id 必须在此有且仅有一行。",
+  "entries": [
+    {
+      "tool": "TOOL-PST-NETLIST-LIB",
+      "form": "LIBRARY",
+      "reason": "被 reader/compare/workflow 复用，无独立入口；固化为 LIBRARY 防止被误当命令行工具"
+    },
+    {
+      "tool": "TOOL-SCH-NETLIST-READ",
+      "form": "STANDALONE",
+      "entry": "tools/domains/sch/netlist_read/run.py",
+      "evidence_root": "out/sch/netlist-read/",
+      "reason": "单次命令、单一目的（网表 → JSON），无阶段、无设备、无凭证，不需要恢复"
+    },
+    {
+      "tool": "TOOL-SCH-NETLIST-COMPARE",
+      "form": "STANDALONE",
+      "entry": "tools/domains/sch/netlist_compare/run.py",
+      "evidence_root": "out/sch/",
+      "reason": "单次只读比对，输入两份网表、输出差异 JSON；无阶段、无设备、无需恢复"
+    },
+    {
+      "tool": "TOOL-SCH-DSN-EXPORT",
+      "form": "STEP",
+      "entry": "tools/domains/sch/dsn_export/run.py",
+      "evidence_root": "out/sch/netlist-export/",
+      "reason": "被 wf.sch.netlist-export 调用的单个步骤：只做导出；恢复与凭证由所属 workflow 负责"
+    },
+    {
+      "tool": "TOOL-WF-SCH-NETLIST",
+      "form": "WORKFLOW",
+      "entry": "tools/workflows/sch_netlist/run.py",
+      "evidence_root": "out/sch/netlist-wf/",
+      "resume": "python tools/workflows/sch_netlist/run.py --run <run目录>",
+      "reason": "多步（前置检查/导出/读取/凭证）、可能因 Cadence 崩溃失败、需要 state 与 receipt"
+    },
+    {
+      "tool": "TOOL-INPUT-INVENTORY",
+      "form": "STANDALONE",
+      "entry": "tools/domains/input/inventory/run.py",
+      "evidence_root": "out/input/inventory/",
+      "reason": "单次只读盘点，输出清单与指纹；无阶段、无设备、无需恢复"
+    },
+    {
+      "tool": "TOOL-SCH-AUDIT",
+      "form": "STANDALONE",
+      "entry": "tools/domains/sch/sch_audit/run.py",
+      "evidence_root": "out/sch/analysis/",
+      "reason": "单次只读审计，输入两份连接清单、输出分类发现；无阶段、无设备、无需恢复"
+    },
+    {
+      "tool": "TOOL-WF-SCH-DIFFPAIR",
+      "form": "WORKFLOW",
+      "entry": "tools/workflows/sch_diffpair/run.py",
+      "evidence_root": "out/sch/diffpair/",
+      "resume": "python tools/workflows/sch_diffpair/run.py --run <run目录>",
+      "reason": "多步（配对/引脚表/端口抽取/凭证）、端口抽取可能失败需降级、需要 state 与 receipt"
+    },
+    {
+      "tool": "TOOL-GATE-DOCS",
+      "form": "STANDALONE",
+      "entry": "tools/gates/doc_gate/check_docs.py",
+      "evidence_root": "out/gov/doc-gate/",
+      "reason": "单次只读检查，输出即证据；无状态、无恢复语义"
+    },
+    {
+      "tool": "TOOL-GATE-TOOLS",
+      "form": "STANDALONE",
+      "entry": "tools/gates/tool_gate/check_tools.py",
+      "evidence_root": "out/gov/tool-gate/",
+      "reason": "静态治理检查器：单次命令、stdout 输出、不碰设备"
+    },
+    {
+      "tool": "TOOL-GATE-ALL",
+      "form": "STANDALONE",
+      "entry": "tools/gates/run_all.py",
+      "evidence_root": "out/gov/gates/",
+      "reason": "单次汇总检查：按序调用各门禁并聚合退出码；无状态"
+    },
+    {
+      "tool": "TOOL-SCH-BRD-IPC",
+      "form": "STANDALONE",
+      "entry": "tools/domains/sch/brd_ipc/run.py",
+      "evidence_root": "out/sch/audit/",
+      "reason": "只读导出：从 .brd 生成 IPC-D-356，供图↔板审计；一次性运行，无续跑"
+    },
+    {
+      "tool": "TOOL-GUI-IMPORT",
+      "form": "STANDALONE",
+      "entry": "tools/gui/app.py",
+      "evidence_root": "out/gui/",
+      "reason": "人工选择输入的编排器，不做判定；结果引用子工具证据"
+    },
+    {
+      "tool": "TOOL-WF-SCH-BOARD-AUDIT",
+      "form": "WORKFLOW",
+      "entry": "tools/workflows/sch_board_audit/run.py",
+      "evidence_root": "out/sch/board-audit/",
+      "reason": "两步流程（IPC 导出 + 审计），需要凭证与可复跑",
+      "resume": "无（按 run-id 重跑）"
+    },
+    {
+      "tool": "TOOL-WF-SCH-REVIEW-TOPOLOGY",
+      "form": "WORKFLOW",
+      "entry": "tools/workflows/sch_review_topology/run.py",
+      "evidence_root": "out/sch/review-topology/",
+      "resume": "无（按 run-id 重跑）",
+      "reason": "拓扑识别是版本审图的前置步骤，需要可复跑凭证"
+    },
+    {
+      "tool": "TOOL-WF-SCH-REVIEW-DIFF",
+      "form": "WORKFLOW",
+      "entry": "tools/workflows/sch_review_diff/run.py",
+      "evidence_root": "out/sch/review-diff/",
+      "resume": "无（按 run-id 重跑）",
+      "reason": "版本审图主工作流，需可复跑凭证"
+    }
+  ]
+}

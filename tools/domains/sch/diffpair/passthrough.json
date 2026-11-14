@@ -1,0 +1,49 @@
+{
+  "schema": "sch.diffpair.passthrough.v1",
+  "updated": "2026-11-13",
+  "note": "直通器件的内部通道模型。pairs=A↔B 直通；SEL 选择 B 或 C 接到 A（两条分支都登记）。",
+  "devices": [
+    {
+      "part": "HD3SS3212RKSR_RKS0020A",
+      "refdes": [
+        "U70"
+      ],
+      "confidence": "datasheet",
+      "source": "HD3SS3212 SLASE74F p.6 Table 6（RKS 20-pin：A0p3/A0n4, A1p7/A1n8, SEL9, C1n12/C1p13/C0n14/C0p15, B1n16/B1p17/B0n18/B0p19）",
+      "pairs": [
+        [
+          "3",
+          "19"
+        ],
+        [
+          "4",
+          "18"
+        ],
+        [
+          "3",
+          "15"
+        ],
+        [
+          "4",
+          "14"
+        ],
+        [
+          "7",
+          "17"
+        ],
+        [
+          "8",
+          "16"
+        ],
+        [
+          "7",
+          "13"
+        ],
+        [
+          "8",
+          "12"
+        ]
+      ]
+    }
+  ]
+}

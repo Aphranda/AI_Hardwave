@@ -1,0 +1,27 @@
+{
+  "schema": "sch.diffpair.baseline.v1",
+  "updated": "2026-11-13",
+  "design": "input/projects/TDR8TR/Schematic/TDR_8TR_PROBE_UNIT.DSN",
+  "netlist_sha256_prefix": "115838ce2640570a",
+  "note": "回归基线：设计不变时这些计数不应变化；变化必须解释后再更新本文件。",
+  "counts": {
+    "nets": 1343,
+    "pins": 7142,
+    "pairs": 101,
+    "unpaired": 0,
+    "pinmap_mismatch": 6,
+    "port_rows": 2083,
+    "port_crossings": 6,
+    "terminations": 17,
+    "crossed_pair_bridges": 10,
+    "same_pair_bridges": 0,
+    "unrelated_bridges": 0,
+    "three_way_mismatch": 6,
+    "unmatched_blocks": 1,
+    "crossings": 27,
+    "waived": 0,
+    "path_pairs": 36,
+    "path_inverted": 8,
+    "path_unmodeled": 40
+  }
+}

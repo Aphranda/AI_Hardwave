@@ -1,0 +1,34 @@
+(---------------------------------------------------------------------)
+(                                                                     )
+(    IPC-D-356                                                        )
+(                                                                     )
+(    Software Version : 24.1S008                                      )
+(    Date/Time        : Sat Nov 14 09:44:40 2026                      )
+(                                                                     )
+(---------------------------------------------------------------------)
+
+
+Warning: String PTH_C591SLOT354X354S1OFF0X0 exceeds record length on line 61 at column 4
+Warning: String PTH_C591SLOT354X354S1 exceeds record length on line 62 at column 4
+Warning: String PTH_SLOT_M250W800H500 exceeds record length on line 64 at column 4
+Warning: String PTH_SLOT_M250W770H500 exceeds record length on line 65 at column 4
+Warning: String PTH_SLOT_M250W750H500 exceeds record length on line 66 at column 4
+Warning: String PTH_SLOT_M250W860H500 exceeds record length on line 67 at column 4
+Warning: String PTH_SLOT_M250W700H500 exceeds record length on line 68 at column 4
+Warning: String PTH_SLOT_M250W270H550 exceeds record length on line 69 at column 4
+Warning: String S_R120T140M120_140P120_140 exceeds record length on line 109 at column 4
+Warning: String S_R84T32D2M84_32P84_32 exceeds record length on line 122 at column 4
+Warning: String S_R28T156D2M156_28P156_28 exceeds record length on line 123 at column 4
+Warning: String S_R156T28D2M156_28P156_28 exceeds record length on line 124 at column 4
+Warning: String PTH_C2087SLOT1299X1301S2 exceeds record length on line 141 at column 4
+Warning: String PTH_S787SLOT551X551S1 exceeds record length on line 154 at column 4
+Warning: String PTH_C787SLOT551X551S1 exceeds record length on line 155 at column 4
+Warning: String S_R790T229M790_229P790_229 exceeds record length on line 156 at column 4
+Warning: String S_R340T229M340_229P340_229 exceeds record length on line 157 at column 4
+Warning: String S_R380T250M380_250P380_250 exceeds record length on line 158 at column 4
+
+
+------------------------------------------
+SUMMARY:
+  Errors:       0
+  Warnings:    18

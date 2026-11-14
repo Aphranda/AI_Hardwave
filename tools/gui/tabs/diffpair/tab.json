@@ -1,0 +1,10 @@
+{
+ "id": "diffpair",
+ "title": "差分极性检查",
+ "module": "page",
+ "workflow": "wf.sch.diffpair-polarity",
+ "form": "WORKFLOW",
+ "entry": "tools/workflows/sch_diffpair/run.py",
+ "evidence_root": "out/gui/diffpair/",
+ "order": 2
+}

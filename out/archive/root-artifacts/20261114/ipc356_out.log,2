@@ -1,0 +1,46 @@
+(---------------------------------------------------------------------)
+(                                                                     )
+(    IPC-D-356                                                        )
+(                                                                     )
+(    Software Version : 24.1S008                                      )
+(    Date/Time        : Sat Nov 14 00:12:41 2026                      )
+(                                                                     )
+(---------------------------------------------------------------------)
+
+
+Warning: String PTH_C787SLOT472X472S4 exceeds record length on line 46 at column 4
+Warning: String PTH_S787SLOT472X472S4 exceeds record length on line 47 at column 4
+Warning: String PTH_S413SLOT276X276S1 exceeds record length on line 50 at column 4
+Warning: String PTH_C413SLOT276X276S1 exceeds record length on line 51 at column 4
+Warning: String IDC-TH_10P-P2_54_C5665_PAD_60X60 exceeds record length on line 52 at column 4
+Warning: String VQFN-40_L6_0-W6_0-P0_50-TL-EP4_2_PAD_31X11 exceeds record length on line 53 at column 4
+Warning: String VQFN-40_L6_0-W6_0-P0_50-TL-EP4_2_PAD_11X31 exceeds record length on line 54 at column 4
+Warning: String VQFN-40_L6_0-W6_0-P0_50-TL-EP4_2_PAD_163X163 exceeds record length on line 55 at column 4
+Warning: String S_R39T430M39_430P39_430 exceeds record length on line 121 at column 4
+Warning: String PTH_S591SLOT394X394S2 exceeds record length on line 125 at column 4
+Warning: String PTH_C591SLOT394X394S2OFF0X0 exceeds record length on line 126 at column 4
+Warning: String PTH_C413SLOT291X291S2OFF0X0 exceeds record length on line 127 at column 4
+Warning: String PTH_C787SLOT532X532S2OFF0X0 exceeds record length on line 128 at column 4
+Warning: String PTH_C906SLOT630X630S1OFF0X0 exceeds record length on line 130 at column 4
+Warning: String PTH_O984X630SLOT315X748S1 exceeds record length on line 131 at column 4
+Warning: String PTH_O906X984SLOT512X709S1 exceeds record length on line 132 at column 4
+Warning: String S_R165T165M165_165P104_104 exceeds record length on line 189 at column 4
+Warning: String S_R26T88D2M88_26P88_26 exceeds record length on line 190 at column 4
+Warning: String S_R88T26D2M88_26P88_26 exceeds record length on line 191 at column 4
+Warning: String S_R200T50M200_50P200_50 exceeds record length on line 211 at column 4
+Warning: String S_R105T82M105_82P105_82 exceeds record length on line 219 at column 4
+Warning: String S_R105T86M105_86P105_86 exceeds record length on line 220 at column 4
+Warning: String S_R790T229M790_229P790_229 exceeds record length on line 221 at column 4
+Warning: String S_R340T229M340_229P340_229 exceeds record length on line 222 at column 4
+Warning: String S_R380T250M380_250P380_250 exceeds record length on line 223 at column 4
+Warning: String S_R105T60M105_60P105_60 exceeds record length on line 226 at column 4
+Warning: String SD_DATA3_2_MODULE_INTERNAL_PERIPHERALS_4_CELL_STORAGE_SD3.0 exceeds record length on line 563 at column 15
+Warning: String SD_DATA2_2_MODULE_INTERNAL_PERIPHERALS_4_CELL_STORAGE_SD3.0 exceeds record length on line 575 at column 15
+Warning: String SD_DATA0_2_MODULE_INTERNAL_PERIPHERALS_4_CELL_STORAGE_SD3.0 exceeds record length on line 577 at column 15
+Warning: String SD_DATA1_2_MODULE_INTERNAL_PERIPHERALS_4_CELL_STORAGE_SD3.0 exceeds record length on line 579 at column 15
+
+
+------------------------------------------
+SUMMARY:
+  Errors:       0
+  Warnings:    30
