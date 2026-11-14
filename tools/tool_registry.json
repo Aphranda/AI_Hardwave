@@ -624,6 +624,38 @@
       ],
       "handoff_evidence": "out/sch/erc-single/20261114-174537/receipt.json",
       "notes": "分类为命名启发式；POWER 单点判 FAIL"
+    },
+    {
+      "id": "TOOL-WF-SCH-ERC-POWER",
+      "purpose": "工作流：电源网络是否被驱动（ERC-02）",
+      "domain": "sch",
+      "owner": "sch 工具维护",
+      "lifecycle": "EXPERIMENTAL",
+      "operation": "OFFLINE",
+      "entrypoints": [
+        "tools/workflows/sch_erc_power/run.py"
+      ],
+      "files": [
+        {
+          "path": "tools/workflows/sch_erc_power/run.py",
+          "role": "entrypoint"
+        },
+        {
+          "path": "tools/workflows/sch_erc_power/WORKFLOWSPEC.md",
+          "role": "documentation"
+        }
+      ],
+      "depends_on": [
+        "TOOL-PST-NETLIST-LIB"
+      ],
+      "external_dependencies": [],
+      "dependency_review": "PENDING",
+      "aliases": [],
+      "validation": [
+        "out/sch/erc-power/20261114-181429-313/receipt.json"
+      ],
+      "handoff_evidence": "out/sch/erc-power/20261114-181429-313/receipt.json",
+      "notes": "单节点无驱动源判 FAIL；多节点负载判 WARN"
     }
   ]
 }

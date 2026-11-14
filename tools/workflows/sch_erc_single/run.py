@@ -44,7 +44,7 @@ def main(argv=None) -> int:
     ap.add_argument("--project", default="")
     args = ap.parse_args(argv)
 
-    run = os.path.join(args.out_root, time.strftime("%Y%m%d-%H%M%S"))
+    run = os.path.join(args.out_root, time.strftime("%Y%m%d-%H%M%S") + ("-%03d" % (time.time_ns() // 1_000_000 % 1000)))
     os.makedirs(run, exist_ok=True)
     steps = []
     counts = {"POWER": 0, "TESTPOINT": 0, "NC": 0, "SIGNAL": 0}

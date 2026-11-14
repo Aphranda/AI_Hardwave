@@ -124,6 +124,14 @@
       "evidence_root": "out/sch/erc-single/",
       "resume": "无（按 run-id 重跑）",
       "reason": "单点网分类是 ERC 审查的可交付检查项"
+    },
+    {
+      "tool": "TOOL-WF-SCH-ERC-POWER",
+      "form": "WORKFLOW",
+      "entry": "tools/workflows/sch_erc_power/run.py",
+      "evidence_root": "out/sch/erc-power/",
+      "resume": "无（按 run-id 重跑）",
+      "reason": "ERC-02 电源驱动检查是审查域可交付项"
     }
   ]
 }
