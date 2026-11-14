@@ -82,6 +82,7 @@ Last updated: 2026-11-14
 - 导出参数：`orExecutePst` 必须 14 个参数且 `partTypeLength=255`，否则长网络名被截断。
 - 一个 `tclsh` 进程只能导出一次（第二次 `0xC0000409`）。
 - `pstchip.dat` 没有 `VALUE`：BOM 取不到，别拿网表当 BOM。
+- Capture 导出会写 `.DSNlck`；`wf.sch.netlist-export` 收尾自动归档到 `out/archive/dsnlck/<run-id>/`，并记入 `receipt.byproducts`（见 `docs/input/INPUT_ASSETS_ARCHITECTURE.md` 副产物处置）。
 - 输入目录里有大量历史版本（45 个 `.brd`、4 个 `.DSN`）：`TDR_4T4R_*` 是 8TR 的中间版本，不是独立项目；canonical 只有一份（见 `docs/input/INPUT_PROJECTS_REGISTRY.md`）。
 - 仓库已纳入 Git：`core.hooksPath=.githooks`，提交前自动跑 doc-gate/tool-gate/tests；也可手动跑 `run_all.py`（含 archive-gate）。hook 需带 numpy 的解释器，可用 `AW_PYTHON` 指定。
 

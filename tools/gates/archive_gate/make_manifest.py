@@ -15,7 +15,7 @@ import json
 import os
 
 MANIFEST = os.path.join("docs", "gov", "ARCHIVE_MANIFEST.json")
-SKIP_EXT = {".lck", ".jrl", ".log", ".bak", ".tmp", ".swp"}
+SKIP_EXT = {".lck", ".dsnlck", ".jrl", ".log", ".bak", ".tmp", ".swp"}
 DEFAULT_ROOTS = ["input/projects", "docs/CONTRACTS_REGISTRY.md", "AGENTS.md"]
 
 

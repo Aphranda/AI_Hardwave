@@ -11,6 +11,15 @@ Last updated: 2026-11-13
 只追加的执行证据日志；不冻结契约、不替代 TODO 状态、不改写旧失败。
 最新条目在上；失败必须保留原始错误与回退结果。
 
+### S-20261114-001：DSNlck 副产物自动归档
+
+- **任务**：输入边界（AGENTS 约束 1 / 14）
+- **变更**：`wf.sch.netlist-export` 收尾调用 `archive_dsn_locks`，把 `.DSNlck` 移入
+  `out/archive/dsnlck/<run-id>/`，写入 `receipt.byproducts`；archive-gate 对锁文件按“副产物已归档”放行
+- **验证**：run `20261114-171150` → `input/` 无 `.DSNlck`；归档 1 个文件；`archive_gate=824 fail=0`
+- **结果**：PASS
+- **证据**：`out/sch/netlist-wf/20261114-171150/receipt.json`
+
 ## 当前 checkpoint
 
 `wf.sch.netlist-export` v1 打通：`.DSN` → 三份网表 → JSON/摘要 → receipt。

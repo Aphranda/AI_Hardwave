@@ -41,11 +41,19 @@ def main(argv=None) -> int:
     data = json.load(open(mp, encoding="utf-8"))
     entries = data.get("entries", {})
     fail = warn = 0
+    def find_archived(name: str) -> str:
+        root = os.path.join(repo, "out", "archive")
+        for dirpath, _, names in os.walk(root):
+            if name in names:
+                return os.path.join(dirpath, name)
+        return ""
+
     for rel, meta in sorted(entries.items()):
         p = os.path.join(repo, rel)
         if not os.path.exists(p):
             archive = os.path.join(repo, "out", "archive", rel)
-            if os.path.exists(archive):
+            is_lock = rel.lower().endswith((".dsnlck", ".lck"))
+            if os.path.exists(archive) or (is_lock and find_archived(os.path.basename(rel))):
                 print(f"[INFO] ARCHIVED {rel}（归档副本存在）")
             else:
                 print(f"[FAIL] MISSING {rel}（未归档即消失：违反“只归档不删除”）")
