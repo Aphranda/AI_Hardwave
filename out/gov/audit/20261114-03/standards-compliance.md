@@ -38,6 +38,17 @@ Last updated: 2026-11-14
 | PASS | 第 4 章 工具 | 登记表与判型表 1:1（16/16），引用文件存在 | `tool_registry.json` | — |
 | PASS | 第 9 章 里程碑 | 里程碑报告存在 | `out/gov/milestone/20261113-01/report.md` | — |
 
+## 2.1 修复记录（2026-11-14）
+
+| 原项 | 状态 | 证据 |
+|---|---|---|
+| FAIL 输入只读（.DSNlck 等） | 部分修复：残留已归档；rd_ipc 改 cwd=输出目录，运行后 input/ 新增 0 文件；门禁 rchive-gate 已拦截删除/改写 | out/archive/root-artifacts/20261114/、out/sch/brd-ipc/20261114-114000/ |
+| FAIL 证据被覆盖 | **已修复**：报告渲染落 out/reports/<run-id>/，run 目录只追加 | 提交 d1091e6、out/reports/20261114-111941/ |
+| WARN 决策与证据混放 | 未修 | — |
+| WARN 索引缺 owner | 未修 | — |
+| WARN 架构含漂移数字 | 未修 | — |
+| WARN 缺 Skill 治理 | 未修 | — |
+
 ## 3. 优先修正顺序
 
 1. 输入只读（FAIL）——影响“事实源可信”，最高优先；
