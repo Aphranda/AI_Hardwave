@@ -9,6 +9,10 @@
   `+15V-FIT/+3.3VD` = 0.1272；另有 `+15V/+15V-FIT` = 0.2078（与 RULES 报告 8.18 mil 一致）。
 - 处置清单（`--triage`，需配合 `--sweep`）：把每对转成“电压/缺口/引脚/建议动作”，写 `<run>/TRIAGE.md`；
   缺口 = `max(0, 0.2032 − 间距)`，低于 0.5 时给“记录豁免或外扩”建议；`--netlist` 用于引脚数。
+- 多层扫描（`--layers "ETCH/GND02,ETCH/BOTTOM"`）：单次 Skill 导出多层，层内两两比较（bbox 预筛加速），
+  写 `findings.layers[]` 与合并 `TRIAGE.md`。MTS-500 实测：GND02 3 网 2 对（DGND/PGND 0.2184、AGND/DGND 0.414）；
+  BOTTOM 12 网 9 对（+15V-FIT/AGND **0.1272**、DCIN/N16752242 0.1272、DGND/N40601 0.1272 等）。
+- 单层/多层/单对三种模式互斥：`--layers` > `--sweep` > `--net-a/--net-b`。
 - 步骤：s1 前置 → s2 Skill 抽多边形 + Allegro 批处理 → s3 计算 → s4 凭证。
 - 实现要点：
   - 复制 `.brd` 到 `<run>/`，`allegro -p . -expert -nographic -s load.scr <copy>`；

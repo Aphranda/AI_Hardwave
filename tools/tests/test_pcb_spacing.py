@@ -116,6 +116,23 @@ class SpacingTest(unittest.TestCase):
         self.assertIn("分割面处置清单", md)
         self.assertIn("+3.3VD", md)
 
+    def test_layers_parse(self):
+        import tempfile
+        text = ("LAYER ETCH/GND02\nSHAPE DGND\n0 0\n0 1\n1 1\nEND\n"
+                "LAYER ETCH/BOTTOM\nSHAPE +15V-FIT\n5 0\n5 1\n6 1\nEND\n")
+        with tempfile.TemporaryDirectory() as td:
+            p = os.path.join(td, "v.txt")
+            open(p, "w", encoding="utf-8").write(text)
+            by = sp.parse_verts_by_layer(p)
+        self.assertEqual(sorted(by), ["ETCH/BOTTOM", "ETCH/GND02"])
+        self.assertIn("DGND", by["ETCH/GND02"])
+        self.assertIn("+15V-FIT", by["ETCH/BOTTOM"])
+
+    def test_build_skill_layers(self):
+        txt = sp.build_skill_layers(["ETCH/GND02", "ETCH/BOTTOM"], "C:/tmp/v.txt")
+        self.assertIn('fprintf(p "LAYER ETCH/GND02', txt)
+        self.assertIn('axlDBGetShapes("ETCH/BOTTOM")', txt)
+
     def test_missing_brd(self):
         rc = sp.main(["--brd", "nope.brd", "--net-a", "A", "--net-b", "B",
                       "--out-root", os.path.join(REPO, "out", "_scratch", "sp-test")])

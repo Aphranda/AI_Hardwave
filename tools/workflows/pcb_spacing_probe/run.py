@@ -173,14 +173,21 @@ def build_skill_all(layer: str, out_file: str) -> str:
 
 
 def sweep_gaps(sec: dict, threshold_mm: float) -> list[dict]:
-    """所有网络两两最小间距（≤ 阈值），按间距升序。"""
+    """所有网络两两最小间距（≤ 阈值），按间距升序；bbox 预筛加速。"""
     names = sorted(sec)
     out = []
     for i in range(len(names)):
         for j in range(i + 1, len(names)):
-            g = min_gap(sec, names[i], names[j])
-            if g["distance_mm"] is not None and g["distance_mm"] <= threshold_mm:
-                out.append({"a": names[i], "b": names[j], **g})
+            a, b = sec[names[i]], sec[names[j]]
+            best = None
+            for sa in a:
+                for sb in b:
+                    d = poly_gap(sa, sb, limit=threshold_mm)
+                    if d is not None and (best is None or d < best):
+                        best = d
+            if best is not None and best <= threshold_mm:
+                out.append({"a": names[i], "b": names[j], "distance_mm": round(best, 6),
+                            "shapes_a": len(a), "shapes_b": len(b)})
     out.sort(key=lambda x: x["distance_mm"])
     return out
 
@@ -227,6 +234,82 @@ def render_triage(rows: list[dict], layer: str) -> str:
     return "\n".join(lines) + "\n"
 
 
+def build_skill_layers(layers: list[str], out_file: str) -> str:
+    """多层：每个层写一行 'LAYER <name>'，再按 net 写 SHAPE/顶点。"""
+    lines = ['p = outfile("%s" "w")' % out_file.replace("\\", "/")]
+    for layer in layers:
+        lines.append('fprintf(p "LAYER %s\\n")' % layer)
+        lines.append('foreach(s axlDBGetShapes("%s")' % layer)
+        lines.append("  when(s->net")
+        lines.append("    nm = s->net->name")
+        lines.append("    poly = car(axlPolyFromDB(s))")
+        lines.append('    fprintf(p "SHAPE %s\\n" nm)')
+        lines.append("    foreach(v poly->vertices")
+        lines.append("      xy = car(v)")
+        lines.append('      fprintf(p "%g %g\\n" car(xy) cadr(xy))')
+        lines.append("    )")
+        lines.append('    fprintf(p "END\\n")')
+        lines.append("  )")
+        lines.append(")")
+    lines.append("close(p)")
+    return "\n".join(lines) + "\n"
+
+
+def parse_verts_by_layer(path: str) -> dict:
+    """解析含 'LAYER' 标记的顶点文件：{layer: {net: [polys]}}。"""
+    out: dict = {}
+    cur_layer, cur_net, cur_shape = None, None, None
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            t = line.strip()
+            if not t:
+                continue
+            if t.startswith("LAYER "):
+                cur_layer = t[6:].strip()
+                out.setdefault(cur_layer, {})
+                cur_net, cur_shape = None, None
+            elif t.startswith("SHAPE "):
+                cur_net = t[6:].strip()
+                cur_shape = []
+                out.setdefault(cur_layer or "", {}).setdefault(cur_net, []).append(cur_shape)
+            elif t == "END":
+                cur_shape = None
+            elif cur_net is not None and cur_shape is not None:
+                parts = t.split()
+                if len(parts) == 2:
+                    cur_shape.append((float(parts[0]), float(parts[1])))
+    return out
+
+
+def _bbox(pts):
+    xs = [p[0] for p in pts]
+    ys = [p[1] for p in pts]
+    return (min(xs), min(ys), max(xs), max(ys))
+
+
+def _bbox_gap(b1, b2) -> float:
+    dx = max(0.0, max(b1[0], b2[0]) - min(b1[2], b2[2]))
+    dy = max(0.0, max(b1[1], b2[1]) - min(b1[3], b2[3]))
+    return (dx * dx + dy * dy) ** 0.5
+
+
+def poly_gap(sa, sb, limit=None):
+    """两个多边形的最小线段距离；给定 limit 时先用 bbox 预筛。"""
+    if len(sa) < 2 or len(sb) < 2:
+        return None
+    if limit is not None and _bbox_gap(_bbox(sa), _bbox(sb)) > limit:
+        return None
+    best = None
+    for i in range(len(sa)):
+        a1, a2 = sa[i], sa[(i + 1) % len(sa)]
+        for j in range(len(sb)):
+            b1, b2 = sb[j], sb[(j + 1) % len(sb)]
+            d = seg_dist(a1, a2, b1, b2)
+            if best is None or d < best:
+                best = d
+    return best
+
+
 def build_tighten_skill(layer_sub: str, req_mm: float, out_file: str) -> str:
     """在会话内收紧 shape_shape 间距 → 重算 DRC → 记录 before/set/update/count。
 
@@ -265,6 +348,7 @@ def main(argv=None) -> int:
     ap.add_argument("--net-a", default="", help="网络 A（单对模式必填）")
     ap.add_argument("--net-b", default="", help="网络 B（单对模式必填）")
     ap.add_argument("--sweep", action="store_true", help="全层扫描：所有网络两两最小间距")
+    ap.add_argument("--layers", default="", help="多层扫描：逗号分隔层名（如 ETCH/GND02,ETCH/BOTTOM）")
     ap.add_argument("--threshold", type=float, default=0.5, help="扫描阈值（mm，默认 0.5）")
     ap.add_argument("--triage", action="store_true", help="把扫描结果转成处置清单（TRIAGE.md）")
     ap.add_argument("--netlist", default="", help="可选：pstxnet.dat 或其目录")
@@ -276,8 +360,8 @@ def main(argv=None) -> int:
     ap.add_argument("--tighten", action="store_true",
                     help="会话内把 shape_shape 收紧到 --req-mm 并重算 DRC（约束不落盘）")
     args = ap.parse_args(argv)
-    if not args.sweep and not (args.net_a and args.net_b):
-        print("[ERROR] 单对模式需要 --net-a 与 --net-b（或用 --sweep）")
+    if not (args.sweep or args.layers) and not (args.net_a and args.net_b):
+        print("[ERROR] 单对模式需要 --net-a 与 --net-b（或用 --sweep / --layers）")
         return 2
 
     brd = os.path.abspath(args.brd)
@@ -300,6 +384,9 @@ def main(argv=None) -> int:
         il = os.path.join(run, "dump.il")
         if args.sweep:
             open(il, "w", encoding="utf-8").write(build_skill_all(args.layer, verts))
+        elif args.layers:
+            open(il, "w", encoding="utf-8").write(build_skill_layers(
+                [s.strip() for s in args.layers.split(",") if s.strip()], verts))
         else:
             open(il, "w", encoding="utf-8").write(build_skill(args.layer, [args.net_a, args.net_b], verts))
         scr = os.path.join(run, "load.scr")
@@ -316,23 +403,49 @@ def main(argv=None) -> int:
         sec = parse_verts(verts) if os.path.exists(verts) else {}
         pins = {}
         pairs = []
-        if args.sweep:
+        triage = []
+        layers_report = []
+        if args.layers:
+            by_layer = parse_verts_by_layer(verts) if os.path.exists(verts) else {}
+            union = sorted({n for s0 in by_layer.values() for n in s0})
+            pins_all = net_pins(args.netlist, union) if args.netlist else {}
+            for lname, s0 in by_layer.items():
+                lp = sweep_gaps(s0, args.threshold)
+                lt = triage_rows(lp, pins_all) if (args.triage and lp) else []
+                for r in lt:
+                    r["layer"] = lname
+                layers_report.append({"layer": lname, "nets": len(s0),
+                                      "shapes": sum(len(v) for v in s0.values()),
+                                      "pairs": lp, "triage": lt})
+                triage.extend(lt)
+            all_pairs = [p for r in layers_report for p in r["pairs"]]
+            all_pairs.sort(key=lambda p: p["distance_mm"])
+            pairs = all_pairs
+            gap = ({"distance_mm": all_pairs[0]["distance_mm"], "points": None,
+                    "shapes_a": 0, "shapes_b": 0}
+                   if all_pairs else {"distance_mm": None, "points": None,
+                                      "shapes_a": 0, "shapes_b": 0})
+            if triage:
+                parts = [render_triage(r["triage"], r["layer"])
+                         for r in layers_report if r["triage"]]
+                open(os.path.join(run, "TRIAGE.md"), "w", encoding="utf-8").write("\n".join(parts))
+                steps.append({"id": "s6_triage", "status": "DONE", "rows": len(triage)})
+        elif args.sweep:
             pairs = sweep_gaps(sec, args.threshold)
-            gap = ({"distance_mm": pairs[0]["distance_mm"], "points": pairs[0]["points"],
+            gap = ({"distance_mm": pairs[0]["distance_mm"], "points": None,
                     "shapes_a": pairs[0]["shapes_a"], "shapes_b": pairs[0]["shapes_b"]}
                    if pairs else {"distance_mm": None, "points": None,
                                   "shapes_a": 0, "shapes_b": 0})
+            if args.triage and pairs:
+                names = sorted({p["a"] for p in pairs} | {p["b"] for p in pairs})
+                pins_all = net_pins(args.netlist, names) if args.netlist else {}
+                triage = triage_rows(pairs, pins_all)
+                open(os.path.join(run, "TRIAGE.md"), "w", encoding="utf-8").write(
+                    render_triage(triage, args.layer))
+                steps.append({"id": "s6_triage", "status": "DONE", "rows": len(triage)})
         else:
             gap = min_gap(sec, args.net_a, args.net_b)
             pins = net_pins(args.netlist, [args.net_a, args.net_b]) if args.netlist else {}
-        triage = []
-        if args.sweep and args.triage and pairs:
-            names = sorted({p["a"] for p in pairs} | {p["b"] for p in pairs})
-            pins_all = net_pins(args.netlist, names) if args.netlist else {}
-            triage = triage_rows(pairs, pins_all)
-            open(os.path.join(run, "TRIAGE.md"), "w", encoding="utf-8").write(
-                render_triage(triage, args.layer))
-            steps.append({"id": "s6_triage", "status": "DONE", "rows": len(triage)})
         ok = gap["distance_mm"] is not None
         verdict = "PASS" if ok else "FAIL"
         steps.append({"id": "s3_gap", "status": "DONE" if ok else "FAIL",
@@ -392,7 +505,8 @@ def main(argv=None) -> int:
             "brd": {"path": brd, "sha256": sha256(brd)},
             "layer": args.layer, "nets": [args.net_a, args.net_b],
             "gap": gap, "pins": pins,
-            "pairs": pairs if args.sweep else [],
+            "pairs": pairs if (args.sweep or args.layers) else [],
+            "layers": layers_report,
             "triage": triage,
             "marker": marker, "drc": drc, "tighten": tighten,
             "vertices_file": verts, "verdict": verdict, "steps": steps,

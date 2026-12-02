@@ -19,6 +19,16 @@ GOV-M1 主体完成：入口、索引、两域三件套、契约登记表、只�
 
 ## 记录
 
+### GOV-20261202-017：多层间距扫描（M2）
+
+- **任务**：GOV-M2-19（二期 M2）
+- **变更/提交**：`pcb_spacing_probe` 增 `--layers`（单次 Skill 导出多层、层内两两比较、bbox 预筛）、`parse_verts_by_layer`/`build_skill_layers`；TRIAGE 合并多层；WORKFLOWSPEC 补多层语义；用例 +2（13/13）
+- **验证**：MTS-500：GND02（3 网 3 shape）2 对——DGND/PGND 0.2184、AGND/DGND 0.414；BOTTOM（12 网）9 对——+15V-FIT/AGND **0.1272**、DCIN/N16752242 0.1272、DGND/N40601 0.1272、N16751257/VCC_IN_15V 0.2367 等
+- **结果**：PASS（M2 完成）
+- **证据**：`out/pcb/spacing/20261202-171853-238/{findings.json, TRIAGE.md, verts.txt}`
+- **失败/回退**：首版 `--layers` 被参数校验拒绝（只认 `--sweep`），修 guard 后通过
+- **下一步**：M3 约束持久化（预置约束集副本/保存 cset），或先把 BOTTOM 的 0.127 并入处置清单
+
 ### GOV-20261202-016：分割面处置清单（M1）
 
 - **任务**：GOV-M2-18（二期 M1）
