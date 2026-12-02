@@ -64,6 +64,8 @@ T-04（空 cfg 无 VALUE/PINUSE）属导出配置问题，维持文档声明的�
 
 ## 5. 仍未解决 / 待办
 
+- **DRC 工具陷阱**：atch_drc.exe 是 GUI（Input/Output Design 对话框），不是 CLI；批处理 DRC 用 dbdoctor.exe
+  （MTS-500 证据：out/sch/drc-mts500/20261202-134920/dbdoctor.log，0 错）。无头改约束需 Allegro 批处理 + Skill，未验证。
 - **input 域缺失**：本工作区 `tools/domains/input/`、`docs/input/**`、`out/input/**` 均不在，
   导致 `test_input_inventory` 2 例失败、doc-gate 16 项、tool-gate 25 项、archive-gate 823 项基线失败；
   与本次改动无关，补齐后才能要求 `run_all.py` 全绿。
