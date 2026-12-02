@@ -19,6 +19,17 @@ GOV-M1 主体完成：入口、索引、两域三件套、契约登记表、只�
 
 ## 记录
 
+### GOV-20261202-010：wf.pcb.spacing-probe 几何深挖（M2/M3）
+
+- **任务**：GOV-M2-15 / GOV-M2-16
+- **变更/提交**：新增 `tools/workflows/pcb_spacing_probe/{run.py, WORKFLOWSPEC.md}`、`tools/tests/test_pcb_spacing.py`；登记 `TOOL-WF-PCB-SPACING`
+- **实现**：`allegro -p . -expert -nographic -s load.scr <副本>` + Skill（`axlDBGetShapes("ETCH/PWR03")` → `s->net->name` → `axlPolyFromDB` → `poly->vertices`）导出顶点，Python 线段-线段距离求最小间距与最近点；`--netlist` join 引脚
+- **验证**：MTS-500 / PWR03 / `+3.3VD` vs `+15V-FIT` → **0.1272 mm**（与 Allegro Measure 0.1272、DFM 0.127 一致）；最近点 x≈65.33–65.46、y≈30.6–31.0；引脚 44 / 9；`test_pcb_spacing` 4/4；doc-gate PASS；tool-gate 21（无新增）
+- **结果**：PASS（几何路径），约束收紧 DRC 路径转 GOV-M2-17
+- **证据**：`out/pcb/spacing/20261202-163410-933/{verts.txt, findings.json, receipt.json, dump.il, load.scr}`
+- **失败/回退**：`axlCnsSetSpacing`/`axlCnsGetSpacing` 等 API 名称未确认（boundp 不可靠、无文档），方案 A 暂缓；改用几何直接算（更贴近“间距是多少、在哪”）
+- **下一步**：M2-17 探测约束 API（或 B：预置约束集副本），补 DRC marker 级证据
+
 ### GOV-20261202-009：wf.pcb.drc 登记与 MTS-500 复跑（M1）
 
 - **任务**：GOV-M2-14
