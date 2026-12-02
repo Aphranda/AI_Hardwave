@@ -19,6 +19,16 @@ GOV-M1 主体完成：入口、索引、两域三件套、契约登记表、只�
 
 ## 记录
 
+### GOV-20261202-009：wf.pcb.drc 登记与 MTS-500 复跑（M1）
+
+- **任务**：GOV-M2-14
+- **变更/提交**：新增 `tools/workflows/pcb_drc/{run.py, WORKFLOWSPEC.md}`、`tools/tests/test_pcb_drc.py`；登记 `TOOL-WF-PCB-DRC`（WORKFLOW，operation DEVICE_READ）；`batch_drc -nographic <副本> batch_drc.log`（cwd=run，日志参数是文件名）
+- **构建/验证**：MTS-500 原板（只读）→ 副本 → **0 错**（10 个检查阶段，3.5 s），verdict PASS；原板 sha256 `f57c47c0…`，副本更新后 `eb5f8aab…`，`.orig` 保留原板；`test_pcb_drc` 4/4；doc-gate PASS；tool-gate 21（既有，无新增）
+- **结果**：PASS（M1 完成）
+- **证据**：`out/pcb/drc/20261202-162741-332/{batch_drc.log, dbdoctor.log, findings.json, receipt.json, MTS-500.brd, MTS-500.brd.orig}`
+- **失败/回退**：首版用相对 run 路径 + cwd=run，batch_drc 静默 0.3 s 退出（找不到板）；改绝对路径后正常
+- **下一步**：M2 间距深挖——验证无头改约束（方案 A：Allegro 批处理+Skill），否则退方案 B（预置 PWR 约束集副本）
+
 ### GOV-20261202-008：提交落地与门禁绕过记录
 
 - **任务**：GOV-M2-08..M2-13（收尾）

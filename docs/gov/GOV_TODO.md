@@ -67,7 +67,7 @@ M1：把文档与契约从“已建立”推进到“可机检、被真实使用
 | GOV-M2-11 | PCB/DFM 报告接入 `wf.pcb.dfm-review`（M5） | DONE | `out/review/MTS-500-pcb/20261202-153000/`（P2/P3/P9 引用 `out/pcb/dfm-review/20261202-160259-073/findings.json`；HTML/PDF 9 页） |
 | GOV-M2-12 | 平台加固（M6 a/b）：input 文档与工具、HTML→PDF 导出登记 | DONE | `docs/input/**` 5 篇（doc-gate PASS 0）、`tools/domains/input/inventory/run.py`、`TOOL-PDF-EXPORT`、`out/reports/pdf/20261202-01/` |
 | GOV-M2-13 | 平台加固（M6 c）：BOM/取值限制（空 `netlist.cfg` 无 `VALUE`/`PINUSE`） | DONE | `netlist_read` 增 `BOM-VALUE-MISSING`（INFO）+ 单测；`SCH_ARCHITECTURE.md` FR-3 补 `--cfg` 与披露；里程碑报告 `out/gov/milestone/20261202-01/report.md` |
-| GOV-M2-14 | DRC 能力登记：`wf.pcb.drc`（`dbdoctor` 批处理，解析 marker → JSON） | TODO | 用 MTS-500 副本复跑（0 错）→ 证据 `out/pcb/drc/<run>/`；入 registry + triage + WORKFLOWSPEC + 用例 |
+| GOV-M2-14 | DRC 能力登记：`wf.pcb.drc`（`dbdoctor`/`batch_drc` 批处理，解析日志 → JSON） | DONE | `out/pcb/drc/20261202-162741-332/`（MTS-500 副本 0 错）；registry/triage/WORKFLOWSPEC/用例齐 |
 | GOV-M2-15 | 内层间距深挖：`wf.pcb.spacing-probe`（收紧约束副本 + DRC + 网表影响） | TODO | 0.127 mm 案例产出“层/网络/坐标/实际间距/影响器件/建议”；方案 A（Allegro 批处理 + Skill）优先，B（预置约束集副本）降级，C 仅评估 |
 | GOV-M2-16 | 几何级分析预研：IPC-2581/ODB++ 或 Gerber 抽取 + 异网距离计算 | TODO | 给出可行性与样例（不依赖 GUI）；与 GOV-M2-15 二选一推进 |
 | GOV-M3-01 | 写域与角色表落地到评审单模板 | TODO | `docs/gov/GOV_*_REVIEW.md` 模板存在且用过一次 |
