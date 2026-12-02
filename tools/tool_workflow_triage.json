@@ -163,6 +163,14 @@
       "evidence_root": "out/pcb/spacing/",
       "resume": "无中断恢复；每次新 run-id，可重跑",
       "reason": "单次只读：副本+Skill 抽几何 → 距离 → 证据"
+    },
+    {
+      "tool": "TOOL-WF-GROUND-SPLIT",
+      "form": "WORKFLOW",
+      "entry": "tools/workflows/pcb_ground_split/run.py",
+      "evidence_root": "out/pcb/ground-split/",
+      "resume": "无中断恢复；每次新 run-id",
+      "reason": "单次只读：netlist+IPC 分析 → 证据"
     }
   ]
 }

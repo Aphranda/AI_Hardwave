@@ -19,6 +19,16 @@ GOV-M1 主体完成：入口、索引、两域三件套、契约登记表、只�
 
 ## 记录
 
+### GOV-20261202-022：跨分割检查工具 `wf.pcb.ground-split`
+
+- **任务**：GOV-M2-22
+- **变更/提交**：新增 `tools/workflows/pcb_ground_split/{run.py, WORKFLOWSPEC.md}`、`tools/tests/test_pcb_ground_split.py`；登记 `TOOL-WF-GROUND-SPLIT`（WORKFLOW/OFFLINE）；netlist（地桥、跨分割）+ IPC-D-356（引脚坐标、桥距离）
+- **验证**：MTS-500 → 地桥 `FB14`（AGND-DGND）、`FB6`（DGND-PGND）、`Z1`（AGND-PGND，TVS）；跨分割 **31** 条（信号 28 / 电源 2 / NC 1）：AGND↔DGND（I2C1、SC0-4、SD0-4、USART2-6）、DGND↔PGND（SPI1_NSS、TRIG_SUBCARD、TXN/TXP、USART1）、AGND↔PGND（+15V、+15V-FIT）；桥距离 1.16–9.73 mm；用例 4/4、全量 **72 项 OK**、tool-gate 21（无新增）
+- **结果**：PASS
+- **证据**：`out/pcb/ground-split/20261202-185453-679/{findings.json, report.md, receipt.json}`
+- **失败/回退**：首版把上拉到 +3.3VD 的网络也并入（57 条误报），改为“只合并非地非电源两侧”后 31 条；IPC 引脚负号（`-1`）与网表（`1`）不一致，已归一
+- **下一步**：走线级几何（cline/artwork）确认实际跨越；把该检查接进 PCB 报告 P9
+
 ### GOV-20261202-021：min_gap 输出真实最近点对
 
 - **任务**：间距工具完善（GOV-M2-15 延伸）
