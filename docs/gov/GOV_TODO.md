@@ -71,6 +71,10 @@ M1：把文档与契约从“已建立”推进到“可机检、被真实使用
 | GOV-M2-15 | 内层间距深挖：`wf.pcb.spacing-probe`（几何路径） | DONE | `out/pcb/spacing/20261202-163410-933/`：PWR03 上 `+3.3VD` vs `+15V-FIT` = **0.1272 mm**（最近点 x≈65.33–65.46、y≈30.6–31.0），引脚 44/9；registry/triage/WORKFLOWSPEC/用例齐 |
 | GOV-M2-16 | 几何级分析预研：IPC-2581/ODB++ 或 Gerber 抽取 + 异网距离计算 | DONE | 已用 Skill `axlPolyFromDB` 顶点抽取 + 线段距离验证（见 M2-15）；IPC-2581 路径作为后续可选 |
 | GOV-M2-17 | 约束收紧 DRC 路径（方案 A/B）：探测 `axlCNS*` API / 预置约束集副本 | DONE | `out/pcb/spacing/20261202-164324-509/tighten.txt`：默认 0.127 → 收紧 0.5 → **DRC 11 条**（会话内 `axlDRCUpdate`）；约束不落盘（重开仍 0.127），跨进程需另存约束集 |
+| GOV-M2-18 | 分割面处置清单：sweep + triage → `TRIAGE.md` | DONE | `out/pcb/spacing/20261202-171710-167/TRIAGE.md`（13 对，含电压/缺口/引脚/建议） |
+| GOV-M2-19 | 多层扫描：GND02 / BOTTOM 的 subnet 与最低间距 | TODO | 各层扫描结果与层名确认 |
+| GOV-M2-20 | 约束持久化：预置约束集副本 / 保存 cset | TODO | `batch_drc` 能复现收紧后的违规 |
+| GOV-M2-21 | 报告联动：处置清单页/建议段 | TODO | 报告新增页或段 + PDF 重出 |
 | GOV-M3-01 | 写域与角色表落地到评审单模板 | TODO | `docs/gov/GOV_*_REVIEW.md` 模板存在且用过一次 |
 | GOV-M4-01 | 度量脚本（新鲜度/契约覆盖/门禁通过率） | TODO | 只读脚本 + 首份月度报告 |
 

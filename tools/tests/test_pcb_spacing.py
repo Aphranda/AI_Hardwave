@@ -99,6 +99,23 @@ class SpacingTest(unittest.TestCase):
         self.assertIn('axlDBGetShapes("ETCH/PWR03")', txt)
         self.assertIn("axlPolyFromDB", txt)
 
+    def test_voltage_of(self):
+        self.assertEqual(sp.voltage_of("+15V-FIT"), "15V")
+        self.assertEqual(sp.voltage_of("VCC_IN_15V"), "15V")
+        self.assertEqual(sp.voltage_of("N16751257"), "—")
+
+    def test_triage_rows(self):
+        pairs = [{"a": "+3.3VD", "b": "+15V-FIT", "distance_mm": 0.1272,
+                  "shapes_a": 1, "shapes_b": 1, "points": {}}]
+        rows = sp.triage_rows(pairs, {"+3.3VD": ["U1.1"], "+15V-FIT": ["L2.1", "C1.1"]})
+        self.assertEqual(rows[0]["voltage_a"], "3.3V")
+        self.assertAlmostEqual(rows[0]["deficit_min_mm"], 0.076, places=3)
+        self.assertEqual((rows[0]["pins_a"], rows[0]["pins_b"]), (1, 2))
+        self.assertIn("外扩", rows[0]["action"])
+        md = sp.render_triage(rows, "ETCH/PWR03")
+        self.assertIn("分割面处置清单", md)
+        self.assertIn("+3.3VD", md)
+
     def test_missing_brd(self):
         rc = sp.main(["--brd", "nope.brd", "--net-a", "A", "--net-b", "B",
                       "--out-root", os.path.join(REPO, "out", "_scratch", "sp-test")])

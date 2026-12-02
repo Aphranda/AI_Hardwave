@@ -185,6 +185,48 @@ def sweep_gaps(sec: dict, threshold_mm: float) -> list[dict]:
     return out
 
 
+def voltage_of(name: str) -> str:
+    m = re.search(r"(\d+(?:\.\d+)?)\s*V", name or "")
+    return m.group(1) + "V" if m else "—"
+
+
+def triage_rows(pairs: list[dict], pins_by_net: dict, min_mm: float = 0.2032,
+                rec_mm: float = 0.5) -> list[dict]:
+    """把扫描对转成处置清单：缺口、电压、引脚数、建议动作。"""
+    rows = []
+    for p in pairs:
+        gap = p["distance_mm"]
+        deficit = max(0.0, min_mm - gap)
+        if gap < min_mm:
+            action = "按 L3 下限 %.4f 外扩 %.3f mm（或书面豁免）" % (min_mm, deficit)
+        elif gap < rec_mm:
+            action = "低于推荐 %.3f，记录豁免或外扩 %.3f mm" % (rec_mm, rec_mm - gap)
+        else:
+            action = "达标"
+        rows.append({
+            "a": p["a"], "b": p["b"], "gap_mm": gap,
+            "voltage_a": voltage_of(p["a"]), "voltage_b": voltage_of(p["b"]),
+            "deficit_min_mm": round(deficit, 4),
+            "deficit_rec_mm": round(max(0.0, rec_mm - gap), 4),
+            "pins_a": len(pins_by_net.get(p["a"], [])),
+            "pins_b": len(pins_by_net.get(p["b"], [])),
+            "action": action,
+        })
+    rows.sort(key=lambda r: r["gap_mm"])
+    return rows
+
+
+def render_triage(rows: list[dict], layer: str) -> str:
+    lines = ["# 分割面处置清单（%s）" % layer, "",
+             "| # | 网络 A | 网络 B | 间距 mm | 电压 | 缺口(min 0.2032) | 引脚 A/B | 建议 |",
+             "|---|---|---|---:|---|---:|---:|---|"]
+    for i, r in enumerate(rows, 1):
+        lines.append("| %d | %s | %s | %.4f | %s/%s | %.3f | %d/%d | %s |" % (
+            i, r["a"], r["b"], r["gap_mm"], r["voltage_a"], r["voltage_b"],
+            r["deficit_min_mm"], r["pins_a"], r["pins_b"], r["action"]))
+    return "\n".join(lines) + "\n"
+
+
 def build_tighten_skill(layer_sub: str, req_mm: float, out_file: str) -> str:
     """在会话内收紧 shape_shape 间距 → 重算 DRC → 记录 before/set/update/count。
 
@@ -224,6 +266,7 @@ def main(argv=None) -> int:
     ap.add_argument("--net-b", default="", help="网络 B（单对模式必填）")
     ap.add_argument("--sweep", action="store_true", help="全层扫描：所有网络两两最小间距")
     ap.add_argument("--threshold", type=float, default=0.5, help="扫描阈值（mm，默认 0.5）")
+    ap.add_argument("--triage", action="store_true", help="把扫描结果转成处置清单（TRIAGE.md）")
     ap.add_argument("--netlist", default="", help="可选：pstxnet.dat 或其目录")
     ap.add_argument("--cdsroot", default=DEFAULT_CDSROOT)
     ap.add_argument("--out-root", default=os.path.join(REPO, "out", "pcb", "spacing"))
@@ -282,6 +325,14 @@ def main(argv=None) -> int:
         else:
             gap = min_gap(sec, args.net_a, args.net_b)
             pins = net_pins(args.netlist, [args.net_a, args.net_b]) if args.netlist else {}
+        triage = []
+        if args.sweep and args.triage and pairs:
+            names = sorted({p["a"] for p in pairs} | {p["b"] for p in pairs})
+            pins_all = net_pins(args.netlist, names) if args.netlist else {}
+            triage = triage_rows(pairs, pins_all)
+            open(os.path.join(run, "TRIAGE.md"), "w", encoding="utf-8").write(
+                render_triage(triage, args.layer))
+            steps.append({"id": "s6_triage", "status": "DONE", "rows": len(triage)})
         ok = gap["distance_mm"] is not None
         verdict = "PASS" if ok else "FAIL"
         steps.append({"id": "s3_gap", "status": "DONE" if ok else "FAIL",
@@ -342,6 +393,7 @@ def main(argv=None) -> int:
             "layer": args.layer, "nets": [args.net_a, args.net_b],
             "gap": gap, "pins": pins,
             "pairs": pairs if args.sweep else [],
+            "triage": triage,
             "marker": marker, "drc": drc, "tighten": tighten,
             "vertices_file": verts, "verdict": verdict, "steps": steps,
         }

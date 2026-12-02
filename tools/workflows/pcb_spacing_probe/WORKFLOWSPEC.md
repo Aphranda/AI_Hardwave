@@ -7,6 +7,8 @@
 - 全层扫描（`--sweep`）：导出该层所有带网络的 shape，两两算最小间距，输出 ≤ `--threshold`（默认 0.5 mm）的 pair 列表（升序）。
   MTS-500 PWR03 实测：≤0.6 mm 共 **13 对**，最低 `+4.5V-FIT1/+4.5VA2` = 0.1271 mm、`+4.5V-FIT3/+4.5VA5` = 0.1272、
   `+15V-FIT/+3.3VD` = 0.1272；另有 `+15V/+15V-FIT` = 0.2078（与 RULES 报告 8.18 mil 一致）。
+- 处置清单（`--triage`，需配合 `--sweep`）：把每对转成“电压/缺口/引脚/建议动作”，写 `<run>/TRIAGE.md`；
+  缺口 = `max(0, 0.2032 − 间距)`，低于 0.5 时给“记录豁免或外扩”建议；`--netlist` 用于引脚数。
 - 步骤：s1 前置 → s2 Skill 抽多边形 + Allegro 批处理 → s3 计算 → s4 凭证。
 - 实现要点：
   - 复制 `.brd` 到 `<run>/`，`allegro -p . -expert -nographic -s load.scr <copy>`；

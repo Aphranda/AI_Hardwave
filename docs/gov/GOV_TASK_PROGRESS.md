@@ -19,6 +19,16 @@ GOV-M1 主体完成：入口、索引、两域三件套、契约登记表、只�
 
 ## 记录
 
+### GOV-20261202-016：分割面处置清单（M1）
+
+- **任务**：GOV-M2-18（二期 M1）
+- **变更/提交**：`pcb_spacing_probe` 增 `--triage`（`voltage_of` / `triage_rows` / `render_triage`），写 `<run>/TRIAGE.md`；WORKFLOWSPEC 补语义；用例 +2（11/11）
+- **验证**：MTS-500 PWR03 sweep 13 对 → 清单含：0.1271（+4.5V-FIT1/+4.5VA2，缺口 0.076 mm）、0.1272（+4.5V-FIT3/+4.5VA5）、0.1272（+15V-FIT/+3.3VD，44/9 脚）、0.2078（+15V/+15V-FIT，低于推荐 0.292 mm）；均给出建议动作与引脚数
+- **结果**：PASS（M1 完成）
+- **证据**：`out/pcb/spacing/20261202-171710-167/{TRIAGE.md, findings.json, verts.txt}`
+- **失败/回退**：无
+- **下一步**：M2 多层扫描（GND02/BOTTOM 的 subnet 与最低间距）
+
 ### GOV-20261202-015：全层间距扫描 + 报告建议段（下一步完善）
 
 - **任务**：GOV-M2-15 延伸（间距能力完善）
