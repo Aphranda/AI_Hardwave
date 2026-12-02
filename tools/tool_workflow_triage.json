@@ -155,6 +155,14 @@
       "evidence_root": "out/pcb/drc/",
       "resume": "无中断恢复；每次新 run-id，可重跑",
       "reason": "单次只读：副本 DRC → 解析 → 证据，无设计写入"
+    },
+    {
+      "tool": "TOOL-WF-PCB-SPACING",
+      "form": "WORKFLOW",
+      "entry": "tools/workflows/pcb_spacing_probe/run.py",
+      "evidence_root": "out/pcb/spacing/",
+      "resume": "无中断恢复；每次新 run-id，可重跑",
+      "reason": "单次只读：副本+Skill 抽几何 → 距离 → 证据"
     }
   ]
 }

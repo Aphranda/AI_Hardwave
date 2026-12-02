@@ -1,0 +1,68 @@
+"""wf.pcb.spacing-probe 的几何与解析用例（不启动 Allegro）。"""
+
+from __future__ import annotations
+
+import importlib.util
+import os
+import sys
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+WF = os.path.join(REPO, "tools", "workflows", "pcb_spacing_probe")
+if WF not in sys.path:
+    sys.path.insert(0, WF)
+
+_spec = importlib.util.spec_from_file_location("spacing_run", os.path.join(WF, "run.py"))
+sp = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(sp)
+
+VERTS = """NET +3.3VD
+SHAPE +3.3VD
+0 0
+0 10
+10 10
+10 0
+END
+NET +15V-FIT
+SHAPE +15V-FIT
+10.5 0
+10.5 10
+20 10
+20 0
+END
+"""
+
+
+class SpacingTest(unittest.TestCase):
+    def test_parse_verts(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            p = os.path.join(td, "v.txt")
+            open(p, "w", encoding="utf-8").write(VERTS)
+            sec = sp.parse_verts(p)
+        self.assertEqual(len(sec["+3.3VD"]), 1)
+        self.assertEqual(len(sec["+3.3VD"][0]), 4)
+        self.assertEqual(len(sec["+15V-FIT"]), 1)
+
+    def test_min_gap(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            p = os.path.join(td, "v.txt")
+            open(p, "w", encoding="utf-8").write(VERTS)
+            sec = sp.parse_verts(p)
+        g = sp.min_gap(sec, "+3.3VD", "+15V-FIT")
+        self.assertAlmostEqual(g["distance_mm"], 0.5, places=6)
+
+    def test_seg_dist(self):
+        self.assertAlmostEqual(sp.seg_dist((0, 0), (0, 10), (1, 0), (1, 10)), 1.0)
+        self.assertAlmostEqual(sp.seg_dist((0, 0), (1, 0), (0, 1), (1, 1)), 1.0)
+
+    def test_missing_brd(self):
+        rc = sp.main(["--brd", "nope.brd", "--net-a", "A", "--net-b", "B",
+                      "--out-root", os.path.join(REPO, "out", "_scratch", "sp-test")])
+        self.assertEqual(rc, 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

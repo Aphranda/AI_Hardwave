@@ -770,6 +770,43 @@
       ],
       "handoff_evidence": "out/pcb/drc/20261202-162741-332/receipt.json",
       "notes": "batch_drc 日志参数是文件名（cwd）；原板只读，副本+.orig 留证"
+    },
+    {
+      "id": "TOOL-WF-PCB-SPACING",
+      "purpose": "从 .brd 副本抽取两层/两网络铜皮多边形，算最小间距与最近点（几何深挖）",
+      "domain": "pcb",
+      "owner": "pcb 工具维护",
+      "lifecycle": "EXPERIMENTAL",
+      "operation": "DEVICE_READ",
+      "entrypoints": [
+        "tools/workflows/pcb_spacing_probe/run.py"
+      ],
+      "files": [
+        {
+          "path": "tools/workflows/pcb_spacing_probe/run.py",
+          "role": "entrypoint"
+        },
+        {
+          "path": "tools/workflows/pcb_spacing_probe/WORKFLOWSPEC.md",
+          "role": "documentation"
+        },
+        {
+          "path": "tools/tests/test_pcb_spacing.py",
+          "role": "test_runner"
+        }
+      ],
+      "depends_on": [],
+      "external_dependencies": [
+        "python>=3.10",
+        "cadence-spb"
+      ],
+      "dependency_review": "PENDING",
+      "aliases": [],
+      "validation": [
+        "tools/tests/test_pcb_spacing.py"
+      ],
+      "handoff_evidence": "out/pcb/spacing/20261202-163410-933/receipt.json",
+      "notes": "Skill 抽 axlPolyFromDB 顶点 → Python 线段距离；原板只读，副本在 run 目录"
     }
   ]
 }

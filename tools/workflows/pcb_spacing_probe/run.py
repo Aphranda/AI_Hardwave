@@ -1,0 +1,212 @@
+"""wf.pcb.spacing-probe：从 .brd 副本抽取两层/两网络的铜皮多边形，算最小间距。
+
+做法（无需改约束、无需 GUI）：
+  1. 复制 .brd 到 <run>/；
+  2. 生成 Skill 脚本：按 layer + net 导出 shape 多边形顶点到 verts.txt；
+  3. `allegro -p . -expert -nographic -s load.scr <copy>` 执行；
+  4. Python 计算两个网络所有 shape 两两之间的最小线段距离与最近点；
+  5. 可选 --netlist：join 网表，列出两网络的引脚/器件。
+输出：<run>/{verts.txt, findings.json, receipt.json}。
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+sys.path.insert(0, os.path.join(REPO, "tools", "common"))
+WF_ID, WF_VERSION = "wf.pcb.spacing-probe", 1
+DEFAULT_CDSROOT = os.environ.get("CDSROOT") or r"D:\Hardware\Cadence\SPB_24.1"
+
+
+def sha256(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def parse_verts(path: str) -> dict:
+    """解析 verts.txt：NET <name> / SHAPE <name> / 顶点行 / END，返回 {net: [[(x,y)...], ...]}。"""
+    sec, cur_net, cur_shape = {}, None, None
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            t = line.strip()
+            if not t:
+                continue
+            if t.startswith("NET "):
+                cur_net = t[4:].strip()
+                sec.setdefault(cur_net, [])
+            elif t.startswith("SHAPE "):
+                cur_net = t[6:].strip()
+                cur_shape = []
+                sec.setdefault(cur_net, []).append(cur_shape)
+            elif t == "END":
+                cur_shape = None
+            elif cur_net is not None and cur_shape is not None:
+                parts = t.split()
+                if len(parts) == 2:
+                    cur_shape.append((float(parts[0]), float(parts[1])))
+    return sec
+
+
+def _pt_seg(p, a, b) -> float:
+    ax, ay = a
+    bx, by = b
+    px, py = p
+    dx, dy = bx - ax, by - ay
+    L = dx * dx + dy * dy
+    if L == 0:
+        return math.hypot(px - ax, py - ay)
+    t = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / L))
+    return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+
+
+def seg_dist(p, q, r, s) -> float:
+    return min(_pt_seg(p, r, s), _pt_seg(q, r, s), _pt_seg(r, p, q), _pt_seg(s, p, q))
+
+
+def min_gap(sec: dict, net_a: str, net_b: str) -> dict:
+    best = {"distance_mm": None, "points": None, "shapes_a": 0, "shapes_b": 0}
+    A = sec.get(net_a) or []
+    B = sec.get(net_b) or []
+    best["shapes_a"], best["shapes_b"] = len(A), len(B)
+    for sa in A:
+        for sb in B:
+            if len(sa) < 2 or len(sb) < 2:
+                continue
+            for i in range(len(sa)):
+                a1, a2 = sa[i], sa[(i + 1) % len(sa)]
+                for j in range(len(sb)):
+                    b1, b2 = sb[j], sb[(j + 1) % len(sb)]
+                    d = seg_dist(a1, a2, b1, b2)
+                    if best["distance_mm"] is None or d < best["distance_mm"]:
+                        best = {"distance_mm": round(d, 6),
+                                "points": {"a1": a1, "a2": a2, "b1": b1, "b2": b2},
+                                "shapes_a": len(A), "shapes_b": len(B)}
+    return best
+
+
+def net_pins(netlist_dir: str, names: list[str]) -> dict:
+    """可选：从 pstxnet 取两网络的引脚（refdes.pin）。"""
+    try:
+        import pst_netlist
+    except Exception:
+        return {}
+    path = netlist_dir
+    if os.path.isdir(path):
+        path = os.path.join(path, "pstxnet.dat")
+    if not os.path.isfile(path):
+        return {}
+    data = pst_netlist.load(path)
+    out = {n: [] for n in names}
+    for net in data["nets"]:
+        nm = net.get("name") or ""
+        if nm in out:
+            out[nm] = sorted(f"{nd['refdes']}.{nd['pin']}" for nd in net["nodes"])
+    return out
+
+
+def build_skill(layer: str, nets: list[str], out_file: str) -> str:
+    lines = ['p = outfile("%s" "w")' % out_file.replace("\\", "/")]
+    for n in nets:
+        lines.append('fprintf(p "NET %s\\n")' % n)
+    lines.append('foreach(s axlDBGetShapes("%s")' % layer)
+    lines.append("  when(s->net")
+    lines.append("    foreach(nm list(%s)" % " ".join('"%s"' % n for n in nets))
+    lines.append("      when(s->net->name == nm")
+    lines.append('        poly = car(axlPolyFromDB(s))')
+    lines.append('        fprintf(p "SHAPE %s\\n" nm)')
+    lines.append("        foreach(v poly->vertices")
+    lines.append("          xy = car(v)")
+    lines.append('          fprintf(p "%g %g\\n" car(xy) cadr(xy))')
+    lines.append("        )")
+    lines.append('        fprintf(p "END\\n")')
+    lines.append("      )")
+    lines.append("    )")
+    lines.append("  )")
+    lines.append(")")
+    lines.append("close(p)")
+    return "\n".join(lines) + "\n"
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=f"{WF_ID} v{WF_VERSION}")
+    ap.add_argument("--brd", required=True)
+    ap.add_argument("--layer", default="ETCH/PWR03")
+    ap.add_argument("--net-a", required=True)
+    ap.add_argument("--net-b", required=True)
+    ap.add_argument("--netlist", default="", help="可选：pstxnet.dat 或其目录")
+    ap.add_argument("--cdsroot", default=DEFAULT_CDSROOT)
+    ap.add_argument("--out-root", default=os.path.join(REPO, "out", "pcb", "spacing"))
+    args = ap.parse_args(argv)
+
+    brd = os.path.abspath(args.brd)
+    exe = os.path.join(args.cdsroot, "tools", "bin", "allegro.exe")
+    run = os.path.abspath(os.path.join(args.out_root, time.strftime("%Y%m%d-%H%M%S") + ("-%03d" % (time.time_ns() // 1_000_000 % 1000))))
+    os.makedirs(run, exist_ok=True)
+    steps = []
+    verdict = "FAIL"
+    if not os.path.isfile(brd):
+        steps.append({"id": "s1_precheck", "status": "FAIL", "reason": "brd 不存在"})
+        findings = {"schema": "pcb.spacing-probe.v1", "verdict": verdict, "steps": steps}
+    elif not os.path.isfile(exe):
+        steps.append({"id": "s1_precheck", "status": "FAIL", "reason": f"allegro 不存在: {exe}"})
+        findings = {"schema": "pcb.spacing-probe.v1", "verdict": verdict, "steps": steps}
+    else:
+        steps.append({"id": "s1_precheck", "status": "DONE"})
+        copy = os.path.join(run, os.path.basename(brd))
+        shutil.copy2(brd, copy)
+        verts = os.path.join(run, "verts.txt")
+        il = os.path.join(run, "dump.il")
+        open(il, "w", encoding="utf-8").write(build_skill(args.layer, [args.net_a, args.net_b], verts))
+        scr = os.path.join(run, "load.scr")
+        open(scr, "w", encoding="utf-8").write('skill load("%s")\nexit\n' % il.replace("\\", "/"))
+        env = dict(os.environ, CDSROOT=args.cdsroot, CDS_INST_DIR=args.cdsroot)
+        env["PATH"] = os.path.join(args.cdsroot, "tools", "bin") + ";" + env.get("PATH", "")
+        t0 = time.time()
+        proc = subprocess.run([exe, "-p", ".", "-expert", "-nographic", "-s", scr, copy],
+                              cwd=run, env=env, capture_output=True, text=True,
+                              encoding="utf-8", errors="replace", timeout=1800)
+        elapsed = round(time.time() - t0, 1)
+        steps.append({"id": "s2_skill", "status": "DONE" if proc.returncode == 0 else "FAIL",
+                      "rc": proc.returncode, "elapsed_s": elapsed})
+        sec = parse_verts(verts) if os.path.exists(verts) else {}
+        gap = min_gap(sec, args.net_a, args.net_b)
+        pins = net_pins(args.netlist, [args.net_a, args.net_b]) if args.netlist else {}
+        ok = gap["distance_mm"] is not None
+        verdict = "PASS" if ok else "FAIL"
+        steps.append({"id": "s3_gap", "status": "DONE" if ok else "FAIL",
+                      "distance_mm": gap["distance_mm"]})
+        findings = {
+            "schema": "pcb.spacing-probe.v1",
+            "workflow": WF_ID, "run": run,
+            "brd": {"path": brd, "sha256": sha256(brd)},
+            "layer": args.layer, "nets": [args.net_a, args.net_b],
+            "gap": gap, "pins": pins,
+            "vertices_file": verts, "verdict": verdict, "steps": steps,
+        }
+    json.dump(findings, open(os.path.join(run, "findings.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    receipt = {"schema": "wf.pcb.spacing-probe.receipt.v1",
+               "workflow": {"id": WF_ID, "version": WF_VERSION},
+               "run": run, "steps": steps, "verdict": verdict,
+               "outputs": {"findings": os.path.join(run, "findings.json")},
+               "generated": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    json.dump(receipt, open(os.path.join(run, "receipt.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    print("verdict=%s gap=%s run=%s" % (verdict, findings.get("gap", {}).get("distance_mm"), run))
+    return 0 if verdict == "PASS" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
