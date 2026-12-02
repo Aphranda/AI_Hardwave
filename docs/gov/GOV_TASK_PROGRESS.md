@@ -19,6 +19,16 @@ GOV-M1 主体完成：入口、索引、两域三件套、契约登记表、只�
 
 ## 记录
 
+### GOV-20261202-018：约束持久化与跨进程 DRC 复现（M3）+ 报告联动（M4）
+
+- **任务**：GOV-M2-20 / M2-21
+- **变更/提交**：`pcb_spacing_probe --tighten` 后自动跑 `batch_drc -nographic`，记录 `tighten.drc_errors` 与副本 sha256；`build_pcb.py` P9 建议条改为“间距扫描（多层）”并取最新多层结果；PDF 重出 `20261202-04`
+- **验证**：MTS-500：默认 `shape_shape` 0.127 → 收紧 0.5 → 会话内 `axlDRCUpdate`=11 → **`axlSaveDesign` 写盘后 `batch_drc` 仍报 11 条**（副本 sha256 `927659fe…`），说明约束确实持久化到副本；报告 9 页，P9=360，页 9 含 BOTTOM `+15V-FIT/AGND` 0.1272；用例 13/13、全量 67 项 OK；doc-gate PASS、tool-gate 21（无新增）
+- **结果**：PASS（M3/M4 完成）
+- **证据**：`out/pcb/spacing/20261202-172142-385/{tighten.txt, batch_drc.log, findings.json, MTS-500.brd}`；`out/reports/pdf/20261202-04/pcb-report.pdf`
+- **失败/回退**：先前“保存不落盘”的结论**不成立**——实际是 `axlSaveDesign` 把设计写到 **cwd** 下的同名 `.brd`；以 `cwd=<run>` 运行时副本被正确更新，约束随之持久化
+- **下一步**：M5 收尾（里程碑报告更新 + run_all 复核 + 目标完成判定）
+
 ### GOV-20261202-017：多层间距扫描（M2）
 
 - **任务**：GOV-M2-19（二期 M2）

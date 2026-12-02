@@ -467,6 +467,22 @@ def main(argv=None) -> int:
             tighten = parse_tighten(os.path.join(run, "tighten.txt"))
             tighten["req_mm"] = args.req_mm
             tighten["layer"] = sub
+            # 收紧后的约束随 axlSaveDesign 写回 cwd 下的副本，再用 batch_drc 跨进程复现
+            dp = subprocess.run([os.path.join(args.cdsroot, "tools", "bin", "batch_drc.exe"),
+                                 "-nographic", copy, "batch_drc.log"],
+                                cwd=run, env=env, capture_output=True, text=True,
+                                encoding="utf-8", errors="replace", timeout=1800)
+            lp = os.path.join(run, "batch_drc.log")
+            errs = None
+            if os.path.exists(lp):
+                m = re.search(r"Total number of DRC errors\s+(\d+)",
+                              open(lp, encoding="utf-8", errors="replace").read())
+                errs = int(m.group(1)) if m else None
+            tighten["drc_errors"] = errs
+            tighten["copy_sha256"] = sha256(copy) if os.path.exists(copy) else None
+            steps.append({"id": "s5_tighten_drc",
+                          "status": "DONE" if dp.returncode == 0 else "FAIL",
+                          "rc": dp.returncode, "drc_errors": errs})
         if ok and args.mark_drc:
             sub = args.layer.split("/")[-1]
             mil = os.path.join(run, "mark.il")
