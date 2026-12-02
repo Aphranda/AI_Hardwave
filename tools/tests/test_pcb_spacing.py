@@ -82,6 +82,23 @@ class SpacingTest(unittest.TestCase):
         self.assertEqual(d["before"], "0.127")
         self.assertEqual(d["count"], "11")
 
+    def test_sweep_gaps(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            p = os.path.join(td, "v.txt")
+            open(p, "w", encoding="utf-8").write(VERTS)
+            sec = sp.parse_verts(p)
+        pairs = sp.sweep_gaps(sec, 1.0)
+        self.assertEqual(len(pairs), 1)
+        self.assertAlmostEqual(pairs[0]["distance_mm"], 0.5, places=6)
+        self.assertEqual({pairs[0]["a"], pairs[0]["b"]}, {"+3.3VD", "+15V-FIT"})
+        self.assertEqual(sp.sweep_gaps(sec, 0.1), [])
+
+    def test_build_skill_all(self):
+        txt = sp.build_skill_all("ETCH/PWR03", "C:/tmp/v.txt")
+        self.assertIn('axlDBGetShapes("ETCH/PWR03")', txt)
+        self.assertIn("axlPolyFromDB", txt)
+
     def test_missing_brd(self):
         rc = sp.main(["--brd", "nope.brd", "--net-a", "A", "--net-b", "B",
                       "--out-root", os.path.join(REPO, "out", "_scratch", "sp-test")])

@@ -4,6 +4,9 @@
   （不改约束、不依赖 GUI、不碰原板）。
 - 输入：`--brd <file.brd>`、`--layer <ETCH/层名>`（默认 `ETCH/PWR03`）、`--net-a`、`--net-b`、
   `--netlist <pstxnet.dat 或目录>`（可选，join 引脚）、`--cdsroot`、`--out-root`（默认 `out/pcb/spacing/`）。
+- 全层扫描（`--sweep`）：导出该层所有带网络的 shape，两两算最小间距，输出 ≤ `--threshold`（默认 0.5 mm）的 pair 列表（升序）。
+  MTS-500 PWR03 实测：≤0.6 mm 共 **13 对**，最低 `+4.5V-FIT1/+4.5VA2` = 0.1271 mm、`+4.5V-FIT3/+4.5VA5` = 0.1272、
+  `+15V-FIT/+3.3VD` = 0.1272；另有 `+15V/+15V-FIT` = 0.2078（与 RULES 报告 8.18 mil 一致）。
 - 步骤：s1 前置 → s2 Skill 抽多边形 + Allegro 批处理 → s3 计算 → s4 凭证。
 - 实现要点：
   - 复制 `.brd` 到 `<run>/`，`allegro -p . -expert -nographic -s load.scr <copy>`；

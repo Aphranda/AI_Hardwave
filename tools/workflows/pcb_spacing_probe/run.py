@@ -153,6 +153,38 @@ def build_marker_skill(layer_sub: str, req_mm: float, point, actual_mm: float,
         % (req_mm, layer_sub, x, y, layer_sub, actual_mm, count_file.replace("\\", "/")))
 
 
+def build_skill_all(layer: str, out_file: str) -> str:
+    """导出该层所有带网络的 shape 顶点（用于全层扫描）。"""
+    lines = ['p = outfile("%s" "w")' % out_file.replace("\\", "/"),
+             'foreach(s axlDBGetShapes("%s")' % layer,
+             "  when(s->net",
+             "    nm = s->net->name",
+             "    poly = car(axlPolyFromDB(s))",
+             '    fprintf(p "SHAPE %s\\n" nm)',
+             "    foreach(v poly->vertices",
+             "      xy = car(v)",
+             '      fprintf(p "%g %g\\n" car(xy) cadr(xy))',
+             "    )",
+             '    fprintf(p "END\\n")',
+             "  )",
+             ")",
+             "close(p)"]
+    return "\n".join(lines) + "\n"
+
+
+def sweep_gaps(sec: dict, threshold_mm: float) -> list[dict]:
+    """所有网络两两最小间距（≤ 阈值），按间距升序。"""
+    names = sorted(sec)
+    out = []
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            g = min_gap(sec, names[i], names[j])
+            if g["distance_mm"] is not None and g["distance_mm"] <= threshold_mm:
+                out.append({"a": names[i], "b": names[j], **g})
+    out.sort(key=lambda x: x["distance_mm"])
+    return out
+
+
 def build_tighten_skill(layer_sub: str, req_mm: float, out_file: str) -> str:
     """在会话内收紧 shape_shape 间距 → 重算 DRC → 记录 before/set/update/count。
 
@@ -188,8 +220,10 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=f"{WF_ID} v{WF_VERSION}")
     ap.add_argument("--brd", required=True)
     ap.add_argument("--layer", default="ETCH/PWR03")
-    ap.add_argument("--net-a", required=True)
-    ap.add_argument("--net-b", required=True)
+    ap.add_argument("--net-a", default="", help="网络 A（单对模式必填）")
+    ap.add_argument("--net-b", default="", help="网络 B（单对模式必填）")
+    ap.add_argument("--sweep", action="store_true", help="全层扫描：所有网络两两最小间距")
+    ap.add_argument("--threshold", type=float, default=0.5, help="扫描阈值（mm，默认 0.5）")
     ap.add_argument("--netlist", default="", help="可选：pstxnet.dat 或其目录")
     ap.add_argument("--cdsroot", default=DEFAULT_CDSROOT)
     ap.add_argument("--out-root", default=os.path.join(REPO, "out", "pcb", "spacing"))
@@ -199,6 +233,9 @@ def main(argv=None) -> int:
     ap.add_argument("--tighten", action="store_true",
                     help="会话内把 shape_shape 收紧到 --req-mm 并重算 DRC（约束不落盘）")
     args = ap.parse_args(argv)
+    if not args.sweep and not (args.net_a and args.net_b):
+        print("[ERROR] 单对模式需要 --net-a 与 --net-b（或用 --sweep）")
+        return 2
 
     brd = os.path.abspath(args.brd)
     exe = os.path.join(args.cdsroot, "tools", "bin", "allegro.exe")
@@ -218,7 +255,10 @@ def main(argv=None) -> int:
         shutil.copy2(brd, copy)
         verts = os.path.join(run, "verts.txt")
         il = os.path.join(run, "dump.il")
-        open(il, "w", encoding="utf-8").write(build_skill(args.layer, [args.net_a, args.net_b], verts))
+        if args.sweep:
+            open(il, "w", encoding="utf-8").write(build_skill_all(args.layer, verts))
+        else:
+            open(il, "w", encoding="utf-8").write(build_skill(args.layer, [args.net_a, args.net_b], verts))
         scr = os.path.join(run, "load.scr")
         open(scr, "w", encoding="utf-8").write('skill load("%s")\nexit\n' % il.replace("\\", "/"))
         env = dict(os.environ, CDSROOT=args.cdsroot, CDS_INST_DIR=args.cdsroot)
@@ -231,8 +271,17 @@ def main(argv=None) -> int:
         steps.append({"id": "s2_skill", "status": "DONE" if proc.returncode == 0 else "FAIL",
                       "rc": proc.returncode, "elapsed_s": elapsed})
         sec = parse_verts(verts) if os.path.exists(verts) else {}
-        gap = min_gap(sec, args.net_a, args.net_b)
-        pins = net_pins(args.netlist, [args.net_a, args.net_b]) if args.netlist else {}
+        pins = {}
+        pairs = []
+        if args.sweep:
+            pairs = sweep_gaps(sec, args.threshold)
+            gap = ({"distance_mm": pairs[0]["distance_mm"], "points": pairs[0]["points"],
+                    "shapes_a": pairs[0]["shapes_a"], "shapes_b": pairs[0]["shapes_b"]}
+                   if pairs else {"distance_mm": None, "points": None,
+                                  "shapes_a": 0, "shapes_b": 0})
+        else:
+            gap = min_gap(sec, args.net_a, args.net_b)
+            pins = net_pins(args.netlist, [args.net_a, args.net_b]) if args.netlist else {}
         ok = gap["distance_mm"] is not None
         verdict = "PASS" if ok else "FAIL"
         steps.append({"id": "s3_gap", "status": "DONE" if ok else "FAIL",
@@ -292,6 +341,7 @@ def main(argv=None) -> int:
             "brd": {"path": brd, "sha256": sha256(brd)},
             "layer": args.layer, "nets": [args.net_a, args.net_b],
             "gap": gap, "pins": pins,
+            "pairs": pairs if args.sweep else [],
             "marker": marker, "drc": drc, "tighten": tighten,
             "vertices_file": verts, "verdict": verdict, "steps": steps,
         }
