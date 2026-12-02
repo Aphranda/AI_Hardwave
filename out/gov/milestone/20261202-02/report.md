@@ -19,7 +19,7 @@ Domain: gov
 | M1 DRC 工作流 | `wf.pcb.drc`：副本 + `batch_drc -nographic` + 日志解析（errors/checks） | `out/pcb/drc/20261202-162741-332/`（0 错，10 阶段） |
 | M2 间距深挖 | `wf.pcb.spacing-probe`：Skill 抽多边形 → 最小距离 + 最近点 + 网表 join | `out/pcb/spacing/20261202-163410-933/`（0.1272 mm，44/9 脚） |
 | M3 几何路径 | 同 M2（自研线段距离），无需 IPC-2581/Gerber | 同上；`verts.txt` 可复核 |
-| M2-17 约束/标记 | `axlDBCreateExternalDRC` 生成标记（会话内 count=1） | `out/pcb/spacing/20261202-163936-397/{mark.il, marker_count.txt}` |
+| M2-17 约束/标记 | `--tighten`：默认 0.127 → 收紧 0.5 → **DRC 11 条**（会话内）；`axlDBCreateExternalDRC` 标记 count=1 | `out/pcb/spacing/20261202-164324-509/{tighten.txt, findings.json}`；`20261202-163936-397/{mark.il, marker_count.txt}` |
 | M4 收尾 | registry/triage/WORKFLOWSPEC/用例/证据/账；报告 P8 接入 | `tools/tool_registry.json`、`tools/tests/test_pcb_drc.py`、`test_pcb_spacing.py`、`out/reports/pdf/20261202-02/` |
 
 ## 3. 关键数字
@@ -32,7 +32,7 @@ Domain: gov
 
 ## 4. 限制与未做
 
-1. **约束收紧未通**：`axlCNSSetSpacing` 调用返回 nil 且 `axlCNSGetSpacing` 仍 nil；`axlCNSGetSpacing(nil nil nil)` 可列默认表（未实现）。
+1. **约束收紧可用但不落盘**：`axlCNSSetSpacing` 会话内生效（0.127→0.5，DRC 11 条），但 `axlSaveDesign` 后重开仍 0.127；跨进程复跑需另存约束集或在 GUI 预置。
 2. **外部 DRC 标记仅会话级**：`dbdoctor` 重算 DRC 清掉标记，`batch_drc` 仍 0；持久化需注册外部 DRC 例程。
 3. 圆弧按弦近似（bulge 很小时误差可忽略）；未做 IPC-2581/ODB++ 路径（M3 用 Skill 顶点替代）。
 4. `run_all.py` 仍 FAIL：archive-gate（缺 input/）与 tool-gate 21（旧证据）为既有缺口。

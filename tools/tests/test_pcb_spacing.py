@@ -65,6 +65,23 @@ class SpacingTest(unittest.TestCase):
         self.assertIn("PWR03", txt)
         self.assertIn("axlSaveDesign", txt)
 
+    def test_tighten_skill(self):
+        txt = sp.build_tighten_skill("PWR03", 0.5, "C:/tmp/t.txt")
+        self.assertIn("axlCNSGetSpacing", txt)
+        self.assertIn("axlCNSSetSpacing", txt)
+        self.assertIn("axlDRCUpdate", txt)
+        self.assertIn("0.5", txt)
+
+    def test_parse_tighten(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            p = os.path.join(td, "t.txt")
+            open(p, "w", encoding="utf-8").write(
+                "before=0.127\nset=t\nupdate=11\ncount=11\n")
+            d = sp.parse_tighten(p)
+        self.assertEqual(d["before"], "0.127")
+        self.assertEqual(d["count"], "11")
+
     def test_missing_brd(self):
         rc = sp.main(["--brd", "nope.brd", "--net-a", "A", "--net-b", "B",
                       "--out-root", os.path.join(REPO, "out", "_scratch", "sp-test")])

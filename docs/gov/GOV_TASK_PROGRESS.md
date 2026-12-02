@@ -19,6 +19,16 @@ GOV-M1 主体完成：入口、索引、两域三件套、契约登记表、只�
 
 ## 记录
 
+### GOV-20261202-014：约束收紧 DRC 打通（M2-17 完成）
+
+- **任务**：GOV-M2-17
+- **变更/提交**：`pcb_spacing_probe/run.py` 增 `--tighten`：同会话 `axlCNSGetSpacing` → `axlCNSSetSpacing` → `axlDRCUpdate(t)` → `axlDRCGetCount`，写 `tighten.txt`；WORKFLOWSPEC 补参数与限制；用例 +2（7/7）
+- **验证**：MTS-500 / PWR03：默认 `shape_shape` = **0.127**；收紧到 **0.5** → `axlDRCUpdate` 返回 **11**、`axlDRCGetCount` = **11**；几何实测 0.1272 mm 与之吻合；doc-gate PASS、全量 61 项 OK、tool-gate 21（无新增）
+- **结果**：PASS（会话内）；约束不落盘（重开仍 0.127）为已知限制
+- **证据**：`out/pcb/spacing/20261202-164324-509/{tighten.txt, findings.json, verts.txt}`
+- **失败/回退**：`axlSaveDesign` 不持久化约束；`batch_drc` 复跑仍 0（dbdoctor 重算不读内存约束）
+- **下一步**：M4 收尾已就绪；目标 M1–M4 全部有证据，可判断完成
+
 ### GOV-20261202-013：PCB 深挖里程碑报告（M4 收尾）
 
 - **任务**：M4 / GOV-M2-14..17

@@ -153,6 +153,37 @@ def build_marker_skill(layer_sub: str, req_mm: float, point, actual_mm: float,
         % (req_mm, layer_sub, x, y, layer_sub, actual_mm, count_file.replace("\\", "/")))
 
 
+def build_tighten_skill(layer_sub: str, req_mm: float, out_file: str) -> str:
+    """在会话内收紧 shape_shape 间距 → 重算 DRC → 记录 before/set/update/count。
+
+    注意：约束改动只在会话内存生效（axlSaveDesign 不持久化约束），所以 DRC 必须在同一会话里重算。
+    """
+    p = out_file.replace("\\", "/")
+    return "\n".join([
+        'b = axlCNSGetSpacing("" "%s" \'shape_shape)' % layer_sub,
+        's = axlCNSSetSpacing(nil "%s" \'shape_shape %g)' % (layer_sub, req_mm),
+        'u = axlDRCUpdate(t)',
+        'c = axlDRCGetCount()',
+        'p = outfile("%s" "w")' % p,
+        'fprintf(p "before=%s\\n" sprintf(nil "%L" b))',
+        'fprintf(p "set=%s\\n" sprintf(nil "%L" s))',
+        'fprintf(p "update=%s\\n" sprintf(nil "%L" u))',
+        'fprintf(p "count=%s\\n" sprintf(nil "%L" c))',
+        'close(p)',
+    ]) + "\n"
+
+
+def parse_tighten(path: str) -> dict:
+    out = {}
+    if not os.path.isfile(path):
+        return out
+    for line in open(path, encoding="utf-8", errors="replace"):
+        if "=" in line:
+            k, v = line.strip().split("=", 1)
+            out[k] = v
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=f"{WF_ID} v{WF_VERSION}")
     ap.add_argument("--brd", required=True)
@@ -165,6 +196,8 @@ def main(argv=None) -> int:
     ap.add_argument("--mark-drc", action="store_true", help="把实测间距写成 Allegro 外部 DRC 标记（副本）")
     ap.add_argument("--req-mm", type=float, default=0.2032, help="标记使用的规则阈值（mm）")
     ap.add_argument("--drc", action="store_true", help="标记后跑 batch_drc 验证 marker 被计入")
+    ap.add_argument("--tighten", action="store_true",
+                    help="会话内把 shape_shape 收紧到 --req-mm 并重算 DRC（约束不落盘）")
     args = ap.parse_args(argv)
 
     brd = os.path.abspath(args.brd)
@@ -204,7 +237,23 @@ def main(argv=None) -> int:
         verdict = "PASS" if ok else "FAIL"
         steps.append({"id": "s3_gap", "status": "DONE" if ok else "FAIL",
                       "distance_mm": gap["distance_mm"]})
-        marker, drc = None, None
+        marker, drc, tighten = None, None, None
+        if ok and args.tighten:
+            sub = args.layer.split("/")[-1]
+            til = os.path.join(run, "tighten.il")
+            open(til, "w", encoding="utf-8").write(
+                build_tighten_skill(sub, args.req_mm, os.path.join(run, "tighten.txt")))
+            tscr = os.path.join(run, "tighten.scr")
+            open(tscr, "w", encoding="utf-8").write('skill load("%s")\nexit\n' % til.replace("\\", "/"))
+            t1 = time.time()
+            tp = subprocess.run([exe, "-p", ".", "-expert", "-nographic", "-s", tscr, copy],
+                                cwd=run, env=env, capture_output=True, text=True,
+                                encoding="utf-8", errors="replace", timeout=1800)
+            steps.append({"id": "s4_tighten", "status": "DONE" if tp.returncode == 0 else "FAIL",
+                          "rc": tp.returncode, "elapsed_s": round(time.time() - t1, 1)})
+            tighten = parse_tighten(os.path.join(run, "tighten.txt"))
+            tighten["req_mm"] = args.req_mm
+            tighten["layer"] = sub
         if ok and args.mark_drc:
             sub = args.layer.split("/")[-1]
             mil = os.path.join(run, "mark.il")
@@ -243,7 +292,7 @@ def main(argv=None) -> int:
             "brd": {"path": brd, "sha256": sha256(brd)},
             "layer": args.layer, "nets": [args.net_a, args.net_b],
             "gap": gap, "pins": pins,
-            "marker": marker, "drc": drc,
+            "marker": marker, "drc": drc, "tighten": tighten,
             "vertices_file": verts, "verdict": verdict, "steps": steps,
         }
     json.dump(findings, open(os.path.join(run, "findings.json"), "w", encoding="utf-8"),
