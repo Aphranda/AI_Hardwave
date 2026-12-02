@@ -85,7 +85,7 @@ backup  partTypeLength
 |---|---|---|---|
 | FR-1 | `CDSROOT` 指向错误版本 | 产物大小/primitive 数异常，或 DLL 打不开 | 显式传 `--cdsroot`；receipt 记录实际值 |
 | FR-2 | 同一进程内二次导出 | 进程 0xC0000409 崩溃、产物缺失 | 每次导出新建 `tclsh` 进程（已由 `run.py` 保证） |
-| FR-3 | `pstchip.dat` 缺 `VALUE` | primitive 按“元件名+封装”合并（90 vs 210），元件值只在 primitive 名后缀 | 连通性与网络名可用；**BOM/元件值禁用**，需另找配置或改读设计属性（SCH-M2-04） |
+| FR-3 | `pstchip.dat` 缺 `VALUE` | primitive 按“元件名+封装”合并（90 vs 210），元件值只在 primitive 名后缀 | 连通性与网络名可用；**BOM/元件值禁用**，需另找配置或改读设计属性（SCH-M2-04）。导出支持 `--cfg` 指定 `netlist.cfg`（默认空）；`netlist_read` 对“全部元件无 VALUE”输出 `BOM-VALUE-MISSING`（INFO）作为显式披露 |
 | FR-4 | `.DSN` 被高版本工具打开后保存 | 版本升级、旧工具不可读 | 导出流程只读，不保存设计；若需保存先复制 `.DSN` 副本 |
 | FR-5 | 缺少 `pstxprt.dat` | 读取器退出码 2 | 重新导出；不要手工补文件 |
 | FR-6 | 网络名为空/重复 | 读取器 `NET-DUP-NAME` 报 ERROR | 回原理图修正后重导；不得在网表侧改名 |

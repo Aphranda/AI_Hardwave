@@ -4,13 +4,90 @@ Status: Active
 Domain: gov
 Canonical: `docs/gov/GOV_TASK_PROGRESS.md`
 Related: `docs/gov/GOV_TODO.md`, `docs/gov/GOV_ARCHITECTURE.md`, `out/gov/`
-Last updated: 2026-11-13
+Last updated: 2026-12-02
 
 ## 文档接口
 
 只追加的执行证据日志；不冻结契约、不替代 TODO 状态、不改写旧失败。
 新条目写在“当前 checkpoint”之后，按时间倒序（最新在上）。
 单文件上限 200 KB，超过后最旧连续段归档到 `legacy/gov/`。
+
+## 当前 checkpoint
+
+GOV-M1 主体完成：入口、索引、两域三件套、契约登记表、只读门禁与正反用例均已落地并跑通。
+阻塞：契约仍为 `pending`（缺独立复核）；门禁未接提交前。
+
+## 记录
+
+### GOV-20261202-007：BOM 限制显式化与里程碑收尾（M6 c）
+
+- **任务**：GOV-M2-13
+- **变更/提交**：`tools/common/pst_netlist.py` 增 `BOM-VALUE-MISSING`（全部元件无 VALUE 时 INFO 披露）；`test_pst_netlist.py` 增 2 例（缺失告警 / 有值不告警）；`docs/sch/SCH_ARCHITECTURE.md` FR-3 补 `--cfg` 与披露口径；新增里程碑报告 `out/gov/milestone/20261202-01/report.md`
+- **构建/验证**：MTS-500 网表 `294/294 无 VALUE` → `BOM-VALUE-MISSING INFO`，summary verdict 仍 PASS；全量单测 OK（50 项）；doc-gate PASS
+- **结果**：PASS（M6 c 以“披露 + 文档化”收口；补导出实验留待挂载 Cadence 工程后）
+- **证据**：`out/gov/milestone/20261202-01/report.md`；`out/sch/netlist-wf/20261202-134827/netlist/`（摘要复算）
+- **失败/回退**：BOM 检查首次插到 `add()` 定义之前导致 `UnboundLocalError`，已移到 checks 之后
+- **下一步**：目标收尾（M1–M6 均已有证据）；后续用 `netlist.cfg`/设计属性补 BOM 值
+
+### GOV-20261202-006：input 域文档恢复 + PDF 导出登记（M6 a/b）
+
+- **任务**：GOV-M2-12
+- **变更/提交**：新增 `docs/input/` 下 5 篇（README、INPUT_ASSETS_ARCHITECTURE、INPUT_PROJECTS_REGISTRY、INPUT_TODO、INPUT_TASK_PROGRESS），补 `INPUT-READ-01` clause 与全部引用；新增 `tools/reports/pdf_export/run.py` + `tools/tests/test_pdf_export.py`，登记 `TOOL-PDF-EXPORT`（STANDALONE）；修复测试模块名冲突（`run` 重名改为 importlib 唯一名）
+- **构建/验证**：doc-gate **FAIL 15→0（PASS）**；tool-gate 21（与上轮同，无新增失败）；`48 tests OK`；PDF 导出一致（PCB 902,161 B / 原理图 1,239,838 B）
+- **结果**：PASS（M6 a/b）
+- **证据**：`docs/input/**`；`out/reports/pdf/20261202-01/{pcb-report.pdf, sch-report.pdf}`；`out/input/inventory/20261202-01/`
+- **失败/回退**：Edge 首次导出因目标目录不存在报 0x3，工具补 `makedirs` 后复跑成功
+- **下一步**：M6 c——`netlist.cfg` 空导致无 `VALUE`/`PINUSE`，给出补导出方案并记录限制；之后收尾（milestone 报告）
+
+### GOV-20261202-005：input 盘点工具恢复（M6-a）
+
+- **任务**：GOV-M2-12
+- **变更/提交**：新增 `tools/domains/input/inventory/run.py`（`TOOL-INPUT-INVENTORY` 已登记但文件此前缺失）；registry `handoff_evidence` 指向 `out/input/inventory/20261202-01/inventory.json`
+- **构建/验证**：`test_input_inventory` 3/3 通过；全量 `45 tests OK`；`tool_gate` FAIL 25→21（该条目 files/entry/handoff 三项修复）；盘点 MTS-500（8 文件 / 5.98 MB）与 RULES（358 文件 / 16.2 MB）
+- **结果**：PARTIAL（工具恢复；`docs/input/**` 仍缺，doc-gate 16 不变）
+- **证据**：`out/input/inventory/20261202-01/{inventory.json, summary.md}`
+- **失败/回退**：未在本机找到 `docs/input/**` 原稿（D:\Work、E:\、H:\ 均无），不臆造文档
+- **下一步**：决定 `docs/input` 是补写还是裁剪并在 `AGENTS.md`/`docs/README.md` 声明；报告生成器登记进 registry
+
+### GOV-20261202-004：PCB/DFM 报告接入引擎（M5）
+
+- **任务**：GOV-M2-11
+- **变更/提交**：`out/review/MTS-500-pcb/20261202-153000/build_pcb.py` 新增 `latest_engine()`，P2 结论表增“引擎复核（全量 24 条）”行、P3 数据来源增引擎路径、P9 增复核注记；重生成 HTML/PDF（9 页）
+- **构建/验证**：报告 P2 显示 `引擎复核（全量 24 条） FAIL 危险 14 / 警告 4 / 人工复核 6`；P3 指向 `out/pcb/dfm-review/20261202-160259-073/findings.json`；P9 注记“等级与厂商报告 14/14 一致”；PDF 9 页 840×473 pt；页面高度 p2=427、p9=324（≤443）
+- **结果**：PASS（M5 完成）
+- **证据**：`out/review/MTS-500-pcb/20261202-153000/MTS-500_PCB_DFM评审报告.{html,pdf}`；`out/pcb/dfm-review/20261202-160259-073/findings.json`
+- **失败/回退**：插入引擎行时括号错位一次（B_ul 少一个 `)`），已修并重跑
+- **下一步**：M6 拆解——(a) 补 `tools/domains/input/inventory/run.py` 与 `docs/input/**`（修 2 例单测 + 16 项 doc-gate）；(b) 报告生成器登记进 `tool_registry`；(c) BOM/取值（空 netlist.cfg 限制）
+
+### GOV-20261202-003：HQDFM PDF 明细解析（M2）与报告级回归
+
+- **任务**：GOV-M2-10（M2 子项）
+- **变更/提交**：新增 `tools/workflows/pcb_dfm_review/pdf_parse.py`（列坐标 + y 聚类，绕开 PDF 文本流乱序）；`run.py` 支持 `--report <pdf>` 直接解析；`WORKFLOWSPEC.md` 补输入二选一；`test_pcb_dfm.py` 增合成 PDF 解析用例（10/10）
+- **构建/验证**：`--report MTS-500_Report.pdf` → 24/24 条恢复（18 条数值阈值 + 6 条人工复核），危险 14 / 警告 4 / IPC 不符合 5，verdict=FAIL；`--items` 路径维持 20 条（危险 10 / 警告 4 / IPC 不符合 3）；两路径等级与厂商报告 14/14 一致
+- **结果**：PASS（M2 完成）
+- **证据**：`out/pcb/dfm-review/20261202-160259-073/{findings.json, report.md, receipt.json}`；`out/pcb/hqdfm-decode/20261202-1/HQDFM_RULES.md`
+- **失败/回退**：首版解析从第 4 页起扫，合成 PDF 用例 0 条；改为页数 ≤3 时从第 1 页起扫
+- **下一步**：M5 把引擎接进 PCB/DFM 报告（GOV-M2-11）；M6 补 input 域与报告生成器登记
+
+### GOV-20261202-002：HQDFM 规则解码与 `wf.pcb.dfm-review` 融入
+
+- **任务**：GOV-M2-10
+- **变更/提交**：新增 `tools/workflows/pcb_dfm_review/{run.py, WORKFLOWSPEC.md, hqdfm_rules.json}` 与 `tools/tests/test_pcb_dfm.py`；`tool_registry.json` / `tool_workflow_triage.json` 各增 `TOOL-WF-PCB-DFM-REVIEW`（WORKFLOW）；解码报告 `out/pcb/hqdfm-decode/20261202-1/HQDFM_RULES.md`
+- **构建/验证**：`python -m unittest tools.tests.test_pcb_dfm -v` → 9/9 通过；MTS-500 回归 `--items out/review/MTS-500-pcb/20261202-153000/dfm_items.json` → 20 条（危险 10 / 警告 4 / 人工复核 6，IPC 不符合 3），verdict=FAIL，与厂商报告等级 14/14 一致；doc-gate 16 / tool-gate 25 与改动前一致（既有 input 域缺口）
+- **结果**：PARTIAL（M1 解码、M3 判定、M4 工具化完成；M2 PDF 明细解析未做）
+- **证据**：`out/pcb/hqdfm-decode/20261202-1/HQDFM_RULES.md`；`out/pcb/dfm-review/20261202-160103-940/{findings.json, report.md, receipt.json}`
+- **失败/回退**：`dfmrule.db` 为加密容器（文件头 `a3e0…`），无法解析；未破解，改用报告三档阈值反推
+- **下一步**：M2 HQDFM PDF 明细自动解析（覆盖率与人工复核回退）；M5 把引擎接入 PCB/DFM 报告；M6 input 域补齐与报告生成器登记
+
+### GOV-20261202-001：评审链路工具缺陷修复 + 报告模板化
+
+- **任务**：GOV-M2-08 / GOV-M2-09
+- **变更/提交**：`tools/common/pst_netlist.py`（引脚名 `'PE2':;` 解析，T-02）；`tools/workflows/sch_board_audit/run.py`（仓库根改由 `__file__` 推导、新增 `--cdsroot`，T-01）；`tools/workflows/sch_erc_power/run.py`（电源网命名扩展 `+3.3VD`/`+4.5V`/`+15V`/`USB_5V0`/`DCIN`，新增 `PORT_DRIVEN`，T-03）；`tools/domains/sch/sch_audit/run.py`（输出 `nc_normalized` 并写入报告，T-05）；新增 `tools/tests/test_review_fixes.py`
+- **构建/验证**：`python -m unittest discover -s tools/tests` → 33/35 通过（失败 2 例均为 `test_input_inventory`，本工作区缺 `tools/domains/input/inventory/run.py`，属既有缺口）；MTS-500 网表冒烟：`pin_name 979/979`（原为 0）、`wf.sch.erc-power` 识别 16 条电源网（DRIVEN 2 / PORT_DRIVEN 2 / LOAD_ONLY 12 / UNDRIVEN 0，verdict=WARN）、`sch_audit` 输出 `nc_normalized`（105/105 一致）；`run_all.py` 仍 FAIL（doc-gate 16 / tool-gate 25 / archive-gate 823，均为 input 域与旧证据缺失，改动前后一致）
+- **结果**：PARTIAL
+- **证据**：`out/gov/fixes/20261202-mts500/LESSONS.md`；`out/review/MTS-500/20261202-134827/`（原理图报告 + receipt）；`out/review/MTS-500-pcb/20261202-153000/`（PCB/DFM 报告）；`out/review/platform-defects/20261202-134827/`（工具缺陷另册）
+- **失败/回退**：无回退；本次改动未新增门禁失败项（失败基线在改动前已存在，见 LESSONS §5）
+- **下一步**：补齐 input 域后复跑 `run_all.py`；把报告生成器按四型判型登记进 `tool_registry` 与判型表
 
 ### G-20261114-001：Git 纳入与提交前门禁
 
@@ -19,13 +96,6 @@ Last updated: 2026-11-13
   `.gitignore` 只跟踪自有资产（`input/` 与大部分 `out/` 忽略，`out/archive/`、`out/gov/`、`out/reports/*.pdf` 保留）
 - **验证**：首提交 `f6cb9b5` 触发 hook → doc-gate/tool-gate/29 tests 全绿；`git log` 可见
 - **证据**：提交 `f6cb9b5`；`out/gov/audit/20261114-01/audit.md`（根目录残留已归档）
-
-## 当前 checkpoint
-
-GOV-M1 主体完成：入口、索引、两域三件套、契约登记表、只读门禁与正反用例均已落地并跑通。
-阻塞：契约仍为 `pending`（缺独立复核）；门禁未接提交前。
-
-## 记录
 
 ### GOV-20261113-010：输入按项目分层 + 4T4R 谱系判定
 

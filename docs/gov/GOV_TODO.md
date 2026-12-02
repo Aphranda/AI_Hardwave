@@ -4,7 +4,7 @@ Status: Active
 Domain: gov
 Canonical: `docs/gov/GOV_TODO.md`
 Related: `docs/gov/GOV_ARCHITECTURE.md`, `docs/gov/GOV_TASK_PROGRESS.md`, `docs/sch/SCH_TODO.md`
-Last updated: 2026-11-13
+Last updated: 2026-12-02
 
 ## 文档接口与状态规则
 
@@ -61,6 +61,12 @@ M1：把文档与契约从“已建立”推进到“可机检、被真实使用
 | GOV-M2-05 | 输入域三件套 + 只读契约 + 盘点工具 | DONE | `docs/input/**` 4 篇、`TOOL-INPUT-INVENTORY`、`INPUT-READ-01`，二次盘点指纹 `equal=True` |
 | GOV-M2-06 | 输入统一到 `input/` + 项目映射清单 | DONE | 迁移前后指纹一致；见 INPUT-20261113-003 |
 | GOV-M2-07 | 输入按项目分层（libs / projects/TDR8TR）+ 4T4R 谱系判定 | DONE | `INPUT_PROJECTS_REGISTRY.md` Active；网表回归 `equal=True`；见 INPUT-20261113-004/005 |
+| GOV-M2-08 | 评审链路工具缺陷修复（T-01/02/03/05）+ 回归用例 | DONE | `tools/tests/test_review_fixes.py`；经验见 `out/gov/fixes/20261202-mts500/LESSONS.md` |
+| GOV-M2-09 | 评审报告模板化（HTML/PDF）与 DFM×RULES 对比 | DONE | `out/review/MTS-500/20261202-134827/`、`out/review/MTS-500-pcb/20261202-153000/` |
+| GOV-M2-10 | HQDFM 规则解码 + `wf.pcb.dfm-review` 融入 | DONE | `tools/workflows/pcb_dfm_review/`、`out/pcb/hqdfm-decode/20261202-1/HQDFM_RULES.md`、`out/pcb/dfm-review/20261202-160259-073/` |
+| GOV-M2-11 | PCB/DFM 报告接入 `wf.pcb.dfm-review`（M5） | DONE | `out/review/MTS-500-pcb/20261202-153000/`（P2/P3/P9 引用 `out/pcb/dfm-review/20261202-160259-073/findings.json`；HTML/PDF 9 页） |
+| GOV-M2-12 | 平台加固（M6 a/b）：input 文档与工具、HTML→PDF 导出登记 | DONE | `docs/input/**` 5 篇（doc-gate PASS 0）、`tools/domains/input/inventory/run.py`、`TOOL-PDF-EXPORT`、`out/reports/pdf/20261202-01/` |
+| GOV-M2-13 | 平台加固（M6 c）：BOM/取值限制（空 `netlist.cfg` 无 `VALUE`/`PINUSE`） | DONE | `netlist_read` 增 `BOM-VALUE-MISSING`（INFO）+ 单测；`SCH_ARCHITECTURE.md` FR-3 补 `--cfg` 与披露；里程碑报告 `out/gov/milestone/20261202-01/report.md` |
 | GOV-M3-01 | 写域与角色表落地到评审单模板 | TODO | `docs/gov/GOV_*_REVIEW.md` 模板存在且用过一次 |
 | GOV-M4-01 | 度量脚本（新鲜度/契约覆盖/门禁通过率） | TODO | 只读脚本 + 首份月度报告 |
 
