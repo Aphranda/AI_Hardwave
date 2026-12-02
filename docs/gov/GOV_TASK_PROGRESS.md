@@ -19,6 +19,17 @@ GOV-M1 主体完成：入口、索引、两域三件套、契约登记表、只�
 
 ## 记录
 
+### GOV-20261202-011：约束 API 探测与报告接入（M2-17 / M4）
+
+- **任务**：GOV-M2-17 / M4
+- **变更/提交**：`build_pcb.py` P8 增“几何复核（wf.pcb.spacing-probe）”注记并重新导出 PDF（`out/reports/pdf/20261202-02/pcb-report.pdf`）
+- **M2-17 探测**：在 `share/pcb/etc/context/64bit/*.cxt` 中找到真实 API 名：`axlCNSGetSpacing`、`axlCNSSetSpacing`、`axlCNSSetLineToLineSpacing`、`axlCNSSetPadToPadSpacing`、`axlCNSGetDefaultSpacing`、`axlCNSSpacingModeSet`；`axlCNSGetSpacing` 三参调用返回 `(nil)`（成功但无值），其余签名（含 `axlCNSGetNet`、4 参 Set）均报错（`errset` 返回 nil）；**约束收紧仍未打通**
+- **构建/验证**：报告 9 页，P8=423（≤443）；PDF 页 8 可见“0.1272 mm；最近点 (65.33, 8.00)–(65.46, 31.08)；44/9 脚”
+- **结果**：PARTIAL（报告接入 PASS；M2-17 仍在探测）
+- **证据**：`out/reports/pdf/20261202-02/pcb-report.pdf`；`out/pcb/spacing/20261202-163410-933/findings.json`；探测脚本 `out/_scratch/allegro-probe/cns3.il`、`cns4.il`
+- **失败/回退**：`errset` 语义（成功 `(value)`、失败 `nil`）已确认，用于区分 API 调用是否合法
+- **下一步**：M2-17 继续——试 `axlCNSSetSpacing` 的 net dbid/层参数变体，或改用“外部 DRC marker”（`axlDBCreateExternalDRC`）让 batch_drc 出 marker 级证据
+
 ### GOV-20261202-010：wf.pcb.spacing-probe 几何深挖（M2/M3）
 
 - **任务**：GOV-M2-15 / GOV-M2-16
