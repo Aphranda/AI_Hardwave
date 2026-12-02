@@ -190,7 +190,8 @@ def parse_xnet(path: str) -> list[dict]:
             continue
         if node is not None:
             q = _quoted(s)
-            if q is not None and s.endswith("':"):
+            tail = s.rstrip(";").strip()
+            if q is not None and tail.endswith("':"):
                 if node["path"] is None:
                     node["path"] = q
                 elif node["pin_name"] is None:
@@ -282,6 +283,13 @@ def summarize(data: dict) -> dict:
         f"{len(no_prim)} 个元件没有 primitive（无封装/无器件定义）", no_prim)
     add("NODE-UNKNOWN-REFDES", "WARN" if dangling else "INFO",
         f"{len(dangling)} 个网络节点引用未出现在元件表中的位号", dangling)
+
+    no_value = sorted(p["refdes"] for p in parts
+                      if p["refdes"] and not p.get("value"))
+    if parts and len(no_value) == len(parts):
+        add("BOM-VALUE-MISSING", "INFO",
+            f"{len(no_value)}/{len(parts)} 个元件没有 VALUE：BOM/取值核对不可用"
+            "（需要设计带 Value 属性，或提供 netlist.cfg）", no_value)
 
     return {
         "schema": "sch.netlist.summary.v1",

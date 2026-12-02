@@ -160,6 +160,18 @@ def audit(sch_pins, sch_nets, brd_pins, brd_nets) -> dict:
     findings["single_node_nets"] = [
         {"net": n, "pin": sorted(f"{r}.{p}" for r, p in m)[0]}
         for n, m in sch_nets.items() if n and len(m) == 1]
+
+    # NC 归一口径（透明化：NC 与板级 N/C 视为同义，报告需给出被归一的数量）
+    sch_nc = {k for k, v in sch_pins.items() if is_nc(v)}
+    brd_nc = {k for k, v in brd_pins.items() if is_nc(v)}
+    findings["nc_normalized"] = {
+        "sch_nc": len(sch_nc),
+        "brd_nc": len(brd_nc),
+        "matched": len(sch_nc & brd_nc),
+        "only_sch": len(sch_nc - brd_nc),
+        "only_brd": len(brd_nc - sch_nc),
+        "note": "NC 与板级 N/C 视为同义；only_* 为仅一侧标 N/C 的引脚，不计入差异",
+    }
     return findings
 
 
@@ -194,6 +206,12 @@ def render_md(f: dict, drc: dict | None, src: dict) -> str:
             ("P6 单点网", len(f["single_node_nets"]))]
     for name, n in rows:
         lines.append(f"| {name} | {n} |")
+    nc = f.get("nc_normalized") or {}
+    if nc:
+        lines += ["", "## N/C 归一化", "",
+                  f"- 原理图 NC：{nc.get('sch_nc', 0)} 脚；板级 N/C：{nc.get('brd_nc', 0)} 脚；一致 {nc.get('matched', 0)} 脚",
+                  f"- 仅原理图 NC：{nc.get('only_sch', 0)}；仅板级 N/C：{nc.get('only_brd', 0)}"
+                  "（不计入差异，仅作披露）"]
 
     def table(title, key, cols):
         items = f.get(key, [])

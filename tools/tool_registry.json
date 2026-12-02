@@ -192,7 +192,7 @@
       "validation": [
         "tools/tests/test_input_inventory.py"
       ],
-      "handoff_evidence": "out/input/inventory/20261113-01/inventory.json",
+      "handoff_evidence": "out/input/inventory/20261202-01/inventory.json",
       "notes": "只读；默认只算 (路径,大小,mtime) 指纹，--hash 才做内容 sha256"
     },
     {
@@ -656,6 +656,83 @@
       ],
       "handoff_evidence": "out/sch/erc-power/20261114-181429-313/receipt.json",
       "notes": "单节点无驱动源判 FAIL；多节点负载判 WARN"
+    },
+    {
+      "id": "TOOL-WF-PCB-DFM-REVIEW",
+      "purpose": "HQDFM 条目 × 三档阈值 × IPC-2221B 双口径判定，输出 PCB/DFM 评审证据",
+      "domain": "pcb",
+      "owner": "pcb 工具维护",
+      "lifecycle": "EXPERIMENTAL",
+      "operation": "OFFLINE",
+      "entrypoints": [
+        "tools/workflows/pcb_dfm_review/run.py"
+      ],
+      "files": [
+        {
+          "path": "tools/workflows/pcb_dfm_review/run.py",
+          "role": "entrypoint"
+        },
+        {
+          "path": "tools/workflows/pcb_dfm_review/WORKFLOWSPEC.md",
+          "role": "documentation"
+        },
+        {
+          "path": "tools/workflows/pcb_dfm_review/hqdfm_rules.json",
+          "role": "resource"
+        },
+        {
+          "path": "tools/tests/test_pcb_dfm.py",
+          "role": "test_runner"
+        },
+        {
+          "path": "tools/workflows/pcb_dfm_review/pdf_parse.py",
+          "role": "module"
+        }
+      ],
+      "depends_on": [],
+      "external_dependencies": [
+        "python>=3.10"
+      ],
+      "dependency_review": "PENDING",
+      "aliases": [],
+      "validation": [
+        "tools/tests/test_pcb_dfm.py"
+      ],
+      "handoff_evidence": "out/pcb/dfm-review/20261202-160259-073/receipt.json",
+      "notes": "规则由 HQDFM 4.9.3.0 报告反推；不解析加密 dfmrule.db；输入为结构化 DFM 条目"
+    },
+    {
+      "id": "TOOL-PDF-EXPORT",
+      "purpose": "HTML → PDF（无头 Edge 打印），用于评审报告导出",
+      "domain": "report",
+      "owner": "report 工具维护",
+      "lifecycle": "EXPERIMENTAL",
+      "operation": "OFFLINE",
+      "entrypoints": [
+        "tools/reports/pdf_export/run.py"
+      ],
+      "files": [
+        {
+          "path": "tools/reports/pdf_export/run.py",
+          "role": "entrypoint"
+        },
+        {
+          "path": "tools/tests/test_pdf_export.py",
+          "role": "test_runner"
+        }
+      ],
+      "depends_on": [],
+      "external_dependencies": [
+        "python>=3.10",
+        "msedge"
+      ],
+      "dependency_review": "PENDING",
+      "aliases": [],
+      "validation": [
+        "tools/tests/test_pdf_export.py"
+      ],
+      "handoff_evidence": "out/reports/pdf/20261202-01/pcb-report.pdf",
+      "notes": "Edge 路径可 --edge/EDGE_PATH 覆盖；--dry-run 只打印命令"
     }
   ]
 }

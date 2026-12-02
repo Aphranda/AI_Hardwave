@@ -132,6 +132,21 @@
       "evidence_root": "out/sch/erc-power/",
       "resume": "无（按 run-id 重跑）",
       "reason": "ERC-02 电源驱动检查是审查域可交付项"
+    },
+    {
+      "tool": "TOOL-WF-PCB-DFM-REVIEW",
+      "form": "WORKFLOW",
+      "entry": "tools/workflows/pcb_dfm_review/run.py",
+      "evidence_root": "out/pcb/dfm-review/",
+      "resume": "无中断恢复；每次运行新 run-id，可任意重跑",
+      "reason": "单次只读：报告条目→规则对齐→判定→证据，无设备访问"
+    },
+    {
+      "tool": "TOOL-PDF-EXPORT",
+      "form": "STANDALONE",
+      "entry": "tools/reports/pdf_export/run.py",
+      "evidence_root": "out/reports/pdf/",
+      "reason": "单次导出，无阶段/无设备/无恢复"
     }
   ]
 }

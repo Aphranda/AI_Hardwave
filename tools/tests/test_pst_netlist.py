@@ -134,6 +134,19 @@ class PstNetlistTest(unittest.TestCase):
         for role in ("netlist", "parts", "chip"):
             self.assertEqual(len(data["sources"][role]["sha256"]), 64)
 
+    def test_bom_value_missing(self) -> None:
+        data = {"nets": [], "parts": [{"refdes": "R1", "primitive": "RES", "value": ""}],
+                "primitives": {}}
+        summary = pst_netlist.summarize(data)
+        codes = {c["id"]: c for c in summary["checks"]}
+        self.assertEqual(codes["BOM-VALUE-MISSING"]["level"], "INFO")
+
+    def test_bom_value_present_no_flag(self) -> None:
+        data = pst_netlist.load(os.path.join(self.dir, "pstxnet.dat"))
+        summary = pst_netlist.summarize(data)
+        codes = {c["id"] for c in summary["checks"]}
+        self.assertNotIn("BOM-VALUE-MISSING", codes)
+
     def test_summary_checks(self) -> None:
         data = pst_netlist.load(os.path.join(self.dir, "pstxnet.dat"))
         summary = pst_netlist.summarize(data)

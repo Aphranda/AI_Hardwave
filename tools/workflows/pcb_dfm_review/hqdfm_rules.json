@@ -1,0 +1,35 @@
+{
+  "schema": "hqdfm.rules.v1",
+  "source": "HQDFM 4.9.3.0 报告 MTS-500_Report.pdf（2026-12-02）+ 帮助文档 Doc/HQDFM帮助文档.pdf + 安装目录 dfmrule.db（加密，未解析）",
+  "notes": [
+    "阈值来自报告“规则”列的三档值，按 报告实测值 vs 最低档 判定；Max 类规则为上限。",
+    "HQDFM 把 brd 转成 Gerber/钻孔图层后按几何量比对；本目录是该行为的规则层抽象，不做几何复算。",
+    "与 RULES/IPC2221B 的映射见 ipc 字段；DFM 未覆盖的规则（如电源分割）在 ipc 侧单列。"
+  ],
+  "rules": [
+    {"id": "H-01", "name": "无效过孔", "category": "电气信号", "kind": "info", "unit": null, "thresholds": [], "severity": "危险", "ipc": null},
+    {"id": "H-02", "name": "盘到盘", "category": "信号层", "kind": "min", "unit": "mil", "thresholds": [4, 6, 8], "severity": "警告", "ipc": "L1"},
+    {"id": "H-03", "name": "SMD 到 SMD", "category": "信号层", "kind": "min", "unit": "mil", "thresholds": [6, 8, 10], "severity": "警告", "ipc": "L5"},
+    {"id": "H-04", "name": "SMD 到板边", "category": "铜到板边", "kind": "min", "unit": "mil", "thresholds": [10, 15, 20], "severity": "警告", "ipc": "L10"},
+    {"id": "H-05", "name": "铜到板边", "category": "铜到板边", "kind": "min", "unit": "mil", "thresholds": [8, 11, 15], "severity": "危险", "ipc": "L10"},
+    {"id": "H-06", "name": "线到板边", "category": "铜到板边", "kind": "min", "unit": "mil", "thresholds": [8, 11, 15], "severity": "危险", "ipc": "L10"},
+    {"id": "H-07", "name": "插件孔到板边", "category": "钻孔", "kind": "min", "unit": "mm", "thresholds": [0.40, 0.50, 0.60], "severity": "危险", "ipc": "L11"},
+    {"id": "H-08", "name": "插件孔少开窗", "category": "阻焊", "kind": "info", "unit": null, "thresholds": [], "severity": "危险", "ipc": null},
+    {"id": "H-09", "name": "丝印线上焊盘", "category": "丝印", "kind": "min", "unit": "mil", "thresholds": [1, 2, 6], "severity": "危险", "ipc": null},
+    {"id": "H-10", "name": "字符到焊盘", "category": "丝印", "kind": "min", "unit": "mil", "thresholds": [4, 5, 6], "severity": "危险", "ipc": null},
+    {"id": "H-11", "name": "EDA 到 EDA", "category": "元器件间距", "kind": "min", "unit": "mm", "thresholds": [0.16, 0.40, 0.80], "severity": "危险", "ipc": null},
+    {"id": "H-12", "name": "矮器件到板边", "category": "器件到边缘", "kind": "min", "unit": "mm", "thresholds": [1.10, 1.27, 1.40], "severity": "危险", "ipc": null},
+    {"id": "H-13", "name": "器件字符距离", "category": "器件丝印", "kind": "max", "unit": "mm", "thresholds": [2.54, 3.80, 5.00], "severity": "危险", "ipc": null},
+    {"id": "H-14", "name": "器件覆盖极性标记", "category": "器件丝印", "kind": "info", "unit": null, "thresholds": [], "severity": "危险", "ipc": null},
+    {"id": "H-15", "name": "字符接触", "category": "器件丝印", "kind": "info", "unit": null, "thresholds": [], "severity": "危险", "ipc": null},
+    {"id": "H-16", "name": "器件覆盖字符", "category": "器件丝印", "kind": "info", "unit": null, "thresholds": [], "severity": "危险", "ipc": null},
+    {"id": "H-17", "name": "器件白油条", "category": "器件丝印", "kind": "info", "unit": null, "thresholds": [], "severity": "危险", "ipc": null},
+    {"id": "H-18", "name": "通孔引脚背面干涉", "category": "通孔引脚", "kind": "min", "unit": "mm", "thresholds": [1.50, 2.00, 5.00], "severity": "危险", "ipc": "L8"},
+    {"id": "H-19", "name": "通孔引脚背面焊盘干涉", "category": "通孔引脚", "kind": "min", "unit": "mm", "thresholds": [0.50, 1.00, 1.50], "severity": "危险", "ipc": "L8"},
+    {"id": "H-20", "name": "Chip 焊盘间距 Max[1206]", "category": "Chip 焊盘", "kind": "max", "unit": "mm", "thresholds": [2.00, 2.00, 1.70], "severity": "警告", "ipc": null},
+    {"id": "H-21", "name": "Chip 焊盘间距 Max[0603]", "category": "Chip 焊盘", "kind": "max", "unit": "mm", "thresholds": [0.85, 0.85, 0.70], "severity": "危险", "ipc": null},
+    {"id": "H-22", "name": "Chip 焊盘间距 Max[2512]", "category": "Chip 焊盘", "kind": "max", "unit": "mm", "thresholds": [4.10, 4.00, 3.90], "severity": "危险", "ipc": null},
+    {"id": "H-23", "name": "Chip 焊盘长度 Min[2512]", "category": "Chip 焊盘", "kind": "min", "unit": "mm", "thresholds": [1.60, 1.70, 1.80], "severity": "危险", "ipc": null},
+    {"id": "H-24", "name": "Mark 点数", "category": "Mark 点", "kind": "min", "unit": "count", "thresholds": [2, 2, 3], "severity": "危险", "ipc": null}
+  ]
+}
