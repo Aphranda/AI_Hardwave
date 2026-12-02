@@ -70,7 +70,7 @@ M1：把文档与契约从“已建立”推进到“可机检、被真实使用
 | GOV-M2-14 | DRC 能力登记：`wf.pcb.drc`（`dbdoctor`/`batch_drc` 批处理，解析日志 → JSON） | DONE | `out/pcb/drc/20261202-162741-332/`（MTS-500 副本 0 错）；registry/triage/WORKFLOWSPEC/用例齐 |
 | GOV-M2-15 | 内层间距深挖：`wf.pcb.spacing-probe`（几何路径） | DONE | `out/pcb/spacing/20261202-163410-933/`：PWR03 上 `+3.3VD` vs `+15V-FIT` = **0.1272 mm**（最近点 x≈65.33–65.46、y≈30.6–31.0），引脚 44/9；registry/triage/WORKFLOWSPEC/用例齐 |
 | GOV-M2-16 | 几何级分析预研：IPC-2581/ODB++ 或 Gerber 抽取 + 异网距离计算 | DONE | 已用 Skill `axlPolyFromDB` 顶点抽取 + 线段距离验证（见 M2-15）；IPC-2581 路径作为后续可选 |
-| GOV-M2-17 | 约束收紧 DRC 路径（方案 A/B）：探测 `axlCns*` API / 预置约束集副本 | TODO | 能在副本上把 PWR SHAPE_TO_SHAPE 收紧并复跑 DRC，产出 marker 级证据 |
+| GOV-M2-17 | 约束收紧 DRC 路径（方案 A/B）：探测 `axlCNS*` API / 预置约束集副本 | DOING | 会话级标记已通（`marker_count.txt`=1）；约束收紧未通，待 Skill 16.3 API PDF 或外部 DRC 例程注册 |
 | GOV-M3-01 | 写域与角色表落地到评审单模板 | TODO | `docs/gov/GOV_*_REVIEW.md` 模板存在且用过一次 |
 | GOV-M4-01 | 度量脚本（新鲜度/契约覆盖/门禁通过率） | TODO | 只读脚本 + 首份月度报告 |
 
