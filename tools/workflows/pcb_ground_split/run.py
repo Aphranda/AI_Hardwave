@@ -111,6 +111,7 @@ def analyze(data: dict, pins: dict, grounds=GROUNDS) -> dict:
                          "domains": domains.get(ref, []),
                          "xy": [round(xy[0], 4), round(xy[1], 4)] if xy else None})
         near = None
+        far = 0.0
         for r in rows:
             if not r["xy"]:
                 continue
@@ -119,12 +120,13 @@ def analyze(data: dict, pins: dict, grounds=GROUNDS) -> dict:
                 if near is None or d < near["distance_mm"]:
                     near = {"bridge": bref, "pin": f'{r["refdes"]}.{r["pin"]}',
                             "distance_mm": round(d, 3)}
+                far = max(far, d)
         crossing.append({
             "net": name,
             "kind": ("nc" if name.upper() == "NC"
                      else ("power" if POWER.search(name) else "signal")),
             "domains": used, "pins": len(nodes), "via": via,
-            "bridge_distance": near,
+            "bridge_distance": near, "loop_span_mm": round(far, 3),
         })
     # 去掉串阻另一侧的 N#### 桩网络（其 via 已指向被报告的网络）
     names = {c["net"] for c in crossing}

@@ -841,7 +841,7 @@
       "validation": [
         "tools/tests/test_pcb_ground_split.py"
       ],
-      "handoff_evidence": "out/pcb/ground-split/20261202-185453-679/receipt.json",
+      "handoff_evidence": "out/pcb/ground-split/20261202-185610-440/receipt.json",
       "notes": "netlist + IPC-D-356；串联 R/L/FB 合并；N#### 桩去重；v1 非走线几何"
     }
   ]
