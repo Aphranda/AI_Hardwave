@@ -11,6 +11,7 @@
 # ---------- 证据与运行产物（按 run-id 追加，体积大） ----------
 # 保留少量治理证据（audit/gates）与交付报告，其余不进历史
 out/sch/
+out/review/
 out/input/
 out/pcb/
 out/gui/
