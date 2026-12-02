@@ -805,7 +805,7 @@
       "validation": [
         "tools/tests/test_pcb_spacing.py"
       ],
-      "handoff_evidence": "out/pcb/spacing/20261202-163410-933/receipt.json",
+      "handoff_evidence": "out/pcb/spacing/20261202-163936-397/receipt.json",
       "notes": "Skill 抽 axlPolyFromDB 顶点 → Python 线段距离；原板只读，副本在 run 目录"
     }
   ]

@@ -15,6 +15,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -139,6 +140,19 @@ def build_skill(layer: str, nets: list[str], out_file: str) -> str:
     return "\n".join(lines) + "\n"
 
 
+def build_marker_skill(layer_sub: str, req_mm: float, point, actual_mm: float,
+                       count_file: str) -> str:
+    x, y = point
+    return (
+        'axlDBCreateExternalDRC(list("Shape to Shape" "%gmm" "%s") list(%g %g) "%s" nil nil "%g mm")\n'
+        'c = axlDRCGetCount()\n'
+        'p2 = outfile("%s" "w")\n'
+        'fprintf(p2 "%%d\\n" c)\n'
+        'close(p2)\n'
+        'axlSaveDesign()\n'
+        % (req_mm, layer_sub, x, y, layer_sub, actual_mm, count_file.replace("\\", "/")))
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=f"{WF_ID} v{WF_VERSION}")
     ap.add_argument("--brd", required=True)
@@ -148,6 +162,9 @@ def main(argv=None) -> int:
     ap.add_argument("--netlist", default="", help="可选：pstxnet.dat 或其目录")
     ap.add_argument("--cdsroot", default=DEFAULT_CDSROOT)
     ap.add_argument("--out-root", default=os.path.join(REPO, "out", "pcb", "spacing"))
+    ap.add_argument("--mark-drc", action="store_true", help="把实测间距写成 Allegro 外部 DRC 标记（副本）")
+    ap.add_argument("--req-mm", type=float, default=0.2032, help="标记使用的规则阈值（mm）")
+    ap.add_argument("--drc", action="store_true", help="标记后跑 batch_drc 验证 marker 被计入")
     args = ap.parse_args(argv)
 
     brd = os.path.abspath(args.brd)
@@ -187,12 +204,46 @@ def main(argv=None) -> int:
         verdict = "PASS" if ok else "FAIL"
         steps.append({"id": "s3_gap", "status": "DONE" if ok else "FAIL",
                       "distance_mm": gap["distance_mm"]})
+        marker, drc = None, None
+        if ok and args.mark_drc:
+            sub = args.layer.split("/")[-1]
+            mil = os.path.join(run, "mark.il")
+            cnt = os.path.join(run, "marker_count.txt")
+            open(mil, "w", encoding="utf-8").write(
+                build_marker_skill(sub, args.req_mm, gap["points"]["a1"], gap["distance_mm"], cnt))
+            mscr = os.path.join(run, "mark.scr")
+            open(mscr, "w", encoding="utf-8").write('skill load("%s")\nexit\n' % mil.replace("\\", "/"))
+            t1 = time.time()
+            mp = subprocess.run([exe, "-p", ".", "-expert", "-nographic", "-s", mscr, copy],
+                                cwd=run, env=env, capture_output=True, text=True,
+                                encoding="utf-8", errors="replace", timeout=1800)
+            steps.append({"id": "s4_marker", "status": "DONE" if mp.returncode == 0 else "FAIL",
+                          "rc": mp.returncode, "elapsed_s": round(time.time() - t1, 1)})
+            session_count = None
+            if os.path.exists(cnt):
+                txt = open(cnt, encoding="utf-8", errors="replace").read().strip()
+                session_count = int(txt) if txt.isdigit() else None
+            marker = {"skill": mil, "method": "axlDBCreateExternalDRC",
+                      "req_mm": args.req_mm, "actual_mm": gap["distance_mm"],
+                      "session_drc_count": session_count}
+            if args.drc:
+                lp = os.path.join(run, "batch_drc.log")
+                dp = subprocess.run([os.path.join(args.cdsroot, "tools", "bin", "batch_drc.exe"),
+                                     "-nographic", copy, "batch_drc.log"],
+                                    cwd=run, env=env, capture_output=True, text=True,
+                                    encoding="utf-8", errors="replace", timeout=1800)
+                txt = open(lp, encoding="utf-8", errors="replace").read() if os.path.exists(lp) else ""
+                m = re.search(r"Total number of DRC errors\s+(\d+)", txt)
+                drc = {"returncode": dp.returncode, "errors": int(m.group(1)) if m else None, "log": lp}
+                steps.append({"id": "s5_drc", "status": "DONE" if dp.returncode == 0 else "FAIL",
+                              "errors": drc["errors"]})
         findings = {
             "schema": "pcb.spacing-probe.v1",
             "workflow": WF_ID, "run": run,
             "brd": {"path": brd, "sha256": sha256(brd)},
             "layer": args.layer, "nets": [args.net_a, args.net_b],
             "gap": gap, "pins": pins,
+            "marker": marker, "drc": drc,
             "vertices_file": verts, "verdict": verdict, "steps": steps,
         }
     json.dump(findings, open(os.path.join(run, "findings.json"), "w", encoding="utf-8"),

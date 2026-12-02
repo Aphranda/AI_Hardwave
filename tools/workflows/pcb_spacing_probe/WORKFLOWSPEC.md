@@ -11,6 +11,8 @@
   - Python 用线段-线段距离求两网络所有 shape 两两最小距离与最近点对。
 - 产物：`<run>/{verts.txt, dump.il, load.scr, findings.json, receipt.json}`。
 - 判定：算出距离 → PASS；失败（无 shape/无顶点/命令失败）→ FAIL。
+- 可选 DRC 标记（M2-17）：`--mark-drc` 用 `axlDBCreateExternalDRC(list("Shape to Shape" "<req>mm" "<层>") <最近点> "<层>" nil nil "<实测> mm")` 在副本上生成外部 DRC 标记，`--req-mm` 指定阈值（默认 0.2032）；`--drc` 再跑 batch_drc 验证。
+  **已知限制**：外部 DRC 标记只在当前 Skill 会话有效（`marker_count.txt` = 1），`dbdoctor` 重算 DRC 会清掉，`batch_drc.log` 仍为 0；要持久化需注册成外部 DRC 例程（未做）。
 - 验证：`tools/tests/test_pcb_spacing.py`（解析、线段距离、最小间距、缺输入）。
 - 实测：MTS-500 / PWR03 / `+3.3VD` vs `+15V-FIT` → **0.1272 mm**，最近点 x≈65.33–65.46、y≈30.6–31.0，
   与 Allegro Measure 截图一致；两网络分别 44 / 9 个引脚（网表 join）。

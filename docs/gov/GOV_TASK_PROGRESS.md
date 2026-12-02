@@ -19,6 +19,16 @@ GOV-M1 主体完成：入口、索引、两域三件套、契约登记表、只�
 
 ## 记录
 
+### GOV-20261202-012：外部 DRC 标记打通与会话级验证（M2-17）
+
+- **任务**：GOV-M2-17
+- **变更/提交**：`pcb_spacing_probe/run.py` 增 `--mark-drc/--req-mm/--drc`；`build_marker_skill` 生成 `axlDBCreateExternalDRC` + `axlDRCGetCount` + `axlSaveDesign`；WORKFLOWSPEC 增标记说明与限制；用例 +1（5/5）
+- **验证**：MTS-500 副本 → 标记创建成功，**会话内 `axlDRCGetCount()` = 1**（`marker_count.txt`）；随后 `batch_drc -nographic` → **0 错**（`dbdoctor` 重算 DRC 清掉外部标记）；几何间距仍为 0.1272 mm；doc-gate PASS、tool-gate 21（无新增）
+- **结果**：PARTIAL（标记可生成、会话内可见；跨进程持久化失败）
+- **证据**：`out/pcb/spacing/20261202-163936-397/{mark.il, marker_count.txt, batch_drc.log, findings.json}`
+- **失败/回退**：`axlCNSSetSpacing` 未能改变约束（返回 nil 且 Get 仍 nil）；`axlDBCreateExternalDRC` 第三参需层**子类名**（`PWR03`，`ETCH/PWR03` 报 no match）
+- **下一步**：M4 收尾——把“外部 DRC 例程注册”列为后续（或接受会话级证据），补 milestone 报告并判断目标完成度
+
 ### GOV-20261202-011：约束 API 探测与报告接入（M2-17 / M4）
 
 - **任务**：GOV-M2-17 / M4

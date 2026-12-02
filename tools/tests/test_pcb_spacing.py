@@ -58,6 +58,13 @@ class SpacingTest(unittest.TestCase):
         self.assertAlmostEqual(sp.seg_dist((0, 0), (0, 10), (1, 0), (1, 10)), 1.0)
         self.assertAlmostEqual(sp.seg_dist((0, 0), (1, 0), (0, 1), (1, 1)), 1.0)
 
+    def test_marker_skill(self):
+        txt = sp.build_marker_skill("PWR03", 0.2032, (65.331, 30.0), 0.1272, "C:/tmp/c.txt")
+        self.assertIn("axlDBCreateExternalDRC", txt)
+        self.assertIn("0.1272 mm", txt)
+        self.assertIn("PWR03", txt)
+        self.assertIn("axlSaveDesign", txt)
+
     def test_missing_brd(self):
         rc = sp.main(["--brd", "nope.brd", "--net-a", "A", "--net-b", "B",
                       "--out-root", os.path.join(REPO, "out", "_scratch", "sp-test")])
