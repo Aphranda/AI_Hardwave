@@ -40,7 +40,7 @@ out/gov/gates/*.json
 *.brdlck
 *.jrl
 *.log,*
-allegro.jrl
+allegro.jrl*
 signoise.log
 ipc356_out.log*
 *.opj.bak
