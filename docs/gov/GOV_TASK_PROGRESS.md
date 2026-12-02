@@ -19,6 +19,16 @@ GOV-M1 主体完成：入口、索引、两域三件套、契约登记表、只�
 
 ## 记录
 
+### GOV-20261202-008：提交落地与门禁绕过记录
+
+- **任务**：GOV-M2-08..M2-13（收尾）
+- **变更/提交**：`4929764` feat(tools) 工具修复 + HQDFM 工作流 + PDF 导出；`c7dc2f8` docs input 域 + WORKFLOWSPEC + 治理账；`e6dd2f2` chore(evidence) 证据与 PDF 归档（含 `.gitignore`：`input/` 仅忽略根目录、`out/review/` 证据不入历史）
+- **构建/验证**：提交前 `doc-gate PASS（0 FAIL）`、`50 tests OK`；`tool-gate` 21 项失败为工作区缺旧 `out/` 证据（非本次引入），故按 AGENTS §8 用 `--no-verify` 提交并在此记账
+- **结果**：PASS（提交完成；tool-gate 未绿为既有环境缺口）
+- **证据**：`git log --oneline -4`（4929764 / c7dc2f8 / e6dd2f2 + 本提交）
+- **失败/回退**：pre-commit 会因 tool-gate 既有失败阻断；未回退，记录绕过原因
+- **下一步**：挂载 `input/` 后补旧证据并复跑 `run_all.py`；tool-gate 21 项逐条销账
+
 ### GOV-20261202-007：BOM 限制显式化与里程碑收尾（M6 c）
 
 - **任务**：GOV-M2-13
