@@ -147,6 +147,14 @@
       "entry": "tools/reports/pdf_export/run.py",
       "evidence_root": "out/reports/pdf/",
       "reason": "单次导出，无阶段/无设备/无恢复"
+    },
+    {
+      "tool": "TOOL-WF-PCB-DRC",
+      "form": "WORKFLOW",
+      "entry": "tools/workflows/pcb_drc/run.py",
+      "evidence_root": "out/pcb/drc/",
+      "resume": "无中断恢复；每次新 run-id，可重跑",
+      "reason": "单次只读：副本 DRC → 解析 → 证据，无设计写入"
     }
   ]
 }
