@@ -76,8 +76,30 @@ def seg_dist(p, q, r, s) -> float:
     return min(_pt_seg(p, r, s), _pt_seg(q, r, s), _pt_seg(r, p, q), _pt_seg(s, p, q))
 
 
+def _proj(p, a, b):
+    ax, ay = a
+    bx, by = b
+    px, py = p
+    dx, dy = bx - ax, by - ay
+    L = dx * dx + dy * dy
+    if L == 0:
+        return (ax, ay)
+    t = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / L))
+    return (ax + t * dx, ay + t * dy)
+
+
+def seg_closest(p, q, r, s):
+    """两线段最近点对：返回 (cp1, cp2, dist)。"""
+    cands = [(p, _proj(p, r, s)), (q, _proj(q, r, s)),
+             (r, _proj(r, p, q)), (s, _proj(s, p, q))]
+    cp1, cp2 = min(cands, key=lambda c: math.hypot(c[0][0] - c[1][0], c[0][1] - c[1][1]))
+    return cp1, cp2, math.hypot(cp1[0] - cp2[0], cp1[1] - cp2[1])
+
+
 def min_gap(sec: dict, net_a: str, net_b: str) -> dict:
-    best = {"distance_mm": None, "points": None, "shapes_a": 0, "shapes_b": 0}
+    """最近点对与间距；points 为真实最近点（a/b），edges 保留所在边用于追溯。"""
+    best = {"distance_mm": None, "points": None, "edges": None,
+            "shapes_a": 0, "shapes_b": 0}
     A = sec.get(net_a) or []
     B = sec.get(net_b) or []
     best["shapes_a"], best["shapes_b"] = len(A), len(B)
@@ -89,10 +111,12 @@ def min_gap(sec: dict, net_a: str, net_b: str) -> dict:
                 a1, a2 = sa[i], sa[(i + 1) % len(sa)]
                 for j in range(len(sb)):
                     b1, b2 = sb[j], sb[(j + 1) % len(sb)]
-                    d = seg_dist(a1, a2, b1, b2)
+                    cp1, cp2, d = seg_closest(a1, a2, b1, b2)
                     if best["distance_mm"] is None or d < best["distance_mm"]:
                         best = {"distance_mm": round(d, 6),
-                                "points": {"a1": a1, "a2": a2, "b1": b1, "b2": b2},
+                                "points": {"a": [round(cp1[0], 4), round(cp1[1], 4)],
+                                           "b": [round(cp2[0], 4), round(cp2[1], 4)]},
+                                "edges": {"a": [a1, a2], "b": [b1, b2]},
                                 "shapes_a": len(A), "shapes_b": len(B)}
     return best
 

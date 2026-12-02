@@ -19,6 +19,16 @@ GOV-M1 主体完成：入口、索引、两域三件套、契约登记表、只�
 
 ## 记录
 
+### GOV-20261202-021：min_gap 输出真实最近点对
+
+- **任务**：间距工具完善（GOV-M2-15 延伸）
+- **变更/提交**：`pcb_spacing_probe/run.py` 的 `min_gap` 改为 `seg_closest`（端点投影）返回最近点，`findings.gap.points = {a,b}` 并保留 `edges` 追溯；`build_pcb.py` 的 `latest_spacing`/P8 改读 a/b（兼容旧 a1/b1）；用例 +1（14/14）
+- **验证**：MTS-500 PWR03 `+3.3VD/+15V-FIT` → `a=(65.331,31.0248)`、`b=(65.4582,31.0248)`（同 y，水平间距 0.1272）；报告 P8 注记坐标同步更新；PDF `20261202-07` 10 页
+- **结果**：PASS
+- **证据**：`out/pcb/spacing/20261202-182626-538/{findings.json, verts.txt}`；`out/reports/pdf/20261202-07/pcb-report.pdf`
+- **失败/回退**：无
+- **下一步**：如需，可让 `make_figs.py` 直接读 findings 的 a/b（目前自行复算）
+
 ### GOV-20261202-020：修正间距图连线（最近点对）
 
 - **任务**：报告完善（P9 配图）

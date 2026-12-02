@@ -82,6 +82,18 @@ class SpacingTest(unittest.TestCase):
         self.assertEqual(d["before"], "0.127")
         self.assertEqual(d["count"], "11")
 
+    def test_min_gap_closest_points(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            p = os.path.join(td, "v.txt")
+            open(p, "w", encoding="utf-8").write(VERTS)
+            sec = sp.parse_verts(p)
+        g = sp.min_gap(sec, "+3.3VD", "+15V-FIT")
+        self.assertAlmostEqual(g["distance_mm"], 0.5, places=6)
+        self.assertAlmostEqual(g["points"]["a"][0], 10.0, places=6)
+        self.assertAlmostEqual(g["points"]["b"][0], 10.5, places=6)
+        self.assertAlmostEqual(g["points"]["a"][1], g["points"]["b"][1], places=6)
+
     def test_sweep_gaps(self):
         import tempfile
         with tempfile.TemporaryDirectory() as td:
