@@ -19,6 +19,16 @@ GOV-M1 主体完成：入口、索引、两域三件套、契约登记表、只�
 
 ## 记录
 
+### GOV-20261203-001：连接器 TVS/ESD 检查工具
+
+- **任务**：GOV-M2-23
+- **变更/提交**：新增 `tools/workflows/pcb_connector_protection/{run.py, WORKFLOWSPEC.md}`、`tools/tests/test_pcb_connector_protection.py`；登记 `TOOL-WF-CONN-PROT`（WORKFLOW/OFFLINE）
+- **验证**：MTS-500 → 6 连接器 / 75 信号 / 21 有保护 / **54 未保护**：J4、J5 的 `RX_P/N、TD_P/N` 差分对无 TVS；J2 的 `RESET#、TMS/SWDIO` 无；U12 FPC 43 条（模拟/I2C/电源）无板载钳位；J1/J5 `VCC_IN_15V`、USB1 全部有保护（USB_5V0→D9、D+/D-→D7/D8）。用例 3/3、全量 **75 项 OK**、tool-gate 21（无新增）
+- **结果**：PASS
+- **证据**：`out/pcb/connector-protection/20261203-145757-755/{findings.json, report.md, receipt.json}`
+- **失败/回退**：首版把任意“有引脚接地”的 IC 当保护（U7/U8 等 64 条误报）；改为仅分立 TVS/ESD/D/Z/RV 并支持经 F/R/L/FB 一跳；`GND` 未在默认地集合中导致用例失败，已加入
+- **下一步**：把该检查接进 PCB 报告（连接器保护表/图）；可扩展“TVS 是否在连接器 5 mm 内”的布局检查
+
 ### GOV-20261202-023：接地环路分析与报告 P10
 
 - **任务**：GOV-M2-22 延伸（环路分析 + 报告）

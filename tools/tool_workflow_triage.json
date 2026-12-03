@@ -171,6 +171,14 @@
       "evidence_root": "out/pcb/ground-split/",
       "resume": "无中断恢复；每次新 run-id",
       "reason": "单次只读：netlist+IPC 分析 → 证据"
+    },
+    {
+      "tool": "TOOL-WF-CONN-PROT",
+      "form": "WORKFLOW",
+      "entry": "tools/workflows/pcb_connector_protection/run.py",
+      "evidence_root": "out/pcb/connector-protection/",
+      "resume": "无中断恢复；每次新 run-id",
+      "reason": "单次只读：连接器→保护判定→证据"
     }
   ]
 }

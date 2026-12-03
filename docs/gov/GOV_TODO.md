@@ -76,6 +76,7 @@ M1：把文档与契约从“已建立”推进到“可机检、被真实使用
 | GOV-M2-20 | 约束持久化：预置约束集副本 / 保存 cset | DONE | `out/pcb/spacing/20261202-172142-385/`：收紧 0.5 → `axlSaveDesign` 写盘 → `batch_drc` 复现 **11 条**（`findings.tighten.drc_errors=11`） |
 | GOV-M2-21 | 报告联动：处置清单页/建议段 | DONE | 报告 P9 增“间距扫描（多层）”建议条（含 BOTTOM `+15V-FIT/AGND` 0.1272），PDF `out/reports/pdf/20261202-04/` |
 | GOV-M2-22 | 跨分割检查 `wf.pcb.ground-split`（地桥/跨分割网络/桥距离） | DONE | `out/pcb/ground-split/20261202-185453-679/`：地桥 FB14/FB6/Z1；跨分割 31 条（信号 28/电源 2/NC 1） |
+| GOV-M2-23 | 连接器 TVS/ESD 检查 `wf.pcb.connector-protection` | DONE | `out/pcb/connector-protection/20261203-145757-755/`：6 连接器 / 75 信号 / 21 有保护 / 54 未保护（J4/J5 差分对、J2 SWD、U12 FPC 43 条） |
 | GOV-M3-01 | 写域与角色表落地到评审单模板 | TODO | `docs/gov/GOV_*_REVIEW.md` 模板存在且用过一次 |
 | GOV-M4-01 | 度量脚本（新鲜度/契约覆盖/门禁通过率） | TODO | 只读脚本 + 首份月度报告 |
 
