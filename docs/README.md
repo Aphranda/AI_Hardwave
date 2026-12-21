@@ -4,12 +4,14 @@ Status: Active
 Domain: gov
 Canonical: `docs/README.md`
 Related: `AGENTS.md`, `docs/CONTRACTS_REGISTRY.md`, `docs/gov/GOV_ARCHITECTURE.md`
-Last updated: 2026-11-14
+Last updated: 2026-12-21
 
 本文件是唯一的文档索引：任何受治文档新增、改名、移动、归档，必须在同一次变更里更新本表。
 索引只有一个写者（主控），其他角色通过提交请求变更。结构借鉴 HDRT100 的 `docs/README.md`。
 
 ## 1. 先读什么
+
+[仓库首页与图示评审快速入口](../README.md) 可查看 DSN 预检、复核清单出图和事件监听的命令。
 
 1. `AGENTS.md` —— 项目入口、权威顺序、硬规则
 2. 本文件 —— 找到当前的事实、owner、下一步
