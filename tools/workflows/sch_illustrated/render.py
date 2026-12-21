@@ -329,7 +329,7 @@ def render(event, sections, logo_path, out, db):
     svg.append(
         """<style>dialog{width:94vw;max-width:1500px;color:#173f66;border:1px solid #aac1d7;padding:20px}dialog::backdrop{background:#132e45aa}dialog table{font-size:13px;width:100%;border-collapse:collapse;overflow-wrap:anywhere}td,th{padding:6px;border:1px solid #d4dfeb;text-align:left}th{position:sticky;top:0;color:white;background:#173f66}tr:nth-child(even){background:#f1f6fb}dialog input,dialog select{padding:6px;width:12em;margin:6px}dialog button{background:#173f66;color:white;margin-left:12px}</style>
  <dialog id="dlg"><button style="float:right" onclick="dlg.close()">关闭</button><b>网表端点与物料查询</b>
- <select id="br"><option value="">主板＋子板</option><option>主</option><option>子</option></select><input placeholder="位号或位号.脚号" id="ref"><input id="net" placeholder="网络名或物料关键词"><span id="num"></span>
+ <select id="br"><option value="">全部板卡</option></select><input placeholder="位号或位号.脚号" id="ref"><input id="net" placeholder="网络名或物料关键词"><span id="num"></span>
  <p style="font-size:13px">输入 U127.17 或 U32，网络可填 GND。行号对应原网表。NC 表示未接标记，同名 NC 不代表导通。</p>
  <div style="height:62vh;overflow:auto"><table><thead><tr>"""
         + "".join(
@@ -342,16 +342,17 @@ def render(event, sections, logo_path, out, db):
                 "网络",
                 "原始器件标识",
                 "行号",
-                "主板 XML 属性",
+                "物料属性",
             ]
         )
         + """</tr></thead><tbody id="bodyrows"></tbody></table></div></dialog><script>const entries="""
         + json.dumps(db, ensure_ascii=False).replace("</", "<\\/")
         + """;
  function searchN(){const a=document.getElementById('ref').value.trim().toUpperCase(),b=document.getElementById('net').value.trim().toUpperCase(),f=document.getElementById('br').value;
- const hits=entries.filter(e=>(!f||e[0]===f)&&(!a||e[1]===a||e[1]+'.'+e[2]===a)&&(!b||e.join(' ').toUpperCase().includes(b)));
+ const hits=entries.filter(e=>(!f||e[0]===f)&&(!a||e[1].toUpperCase()===a||(e[1]+'.'+e[2]).toUpperCase()===a)&&(!b||e.join(' ').toUpperCase().includes(b)));
  document.getElementById('num').textContent=hits.length+' 条'+(hits.length>800?'，仅显示前 800 条':'');
  const body=document.getElementById('bodyrows');body.replaceChildren();for(const e of hits.slice(0,800)){let row=body.insertRow();for(let v of e)row.insertCell().textContent=v;}body.parentNode.parentNode.scrollTop=0;}
+ for(const board of new Set(entries.map(e=>e[0])))document.getElementById('br').add(new Option(board,board));
  function showN(){document.getElementById('dlg').showModal();searchN()}for(let a of ['br','ref','net'])document.getElementById(a).oninput=searchN;
  </script></html>"""
     )

@@ -52,6 +52,23 @@ def read_pins(folder, board, root):
     return rows
 
 
+def check_result(wf, rc, reports, checks):
+    """Power WARN and topology FAIL both exit 4. Require the matching receipt."""
+    if len(reports) != 1:
+        raise RuntimeError(f"{wf} 预期一份回执，实际 {len(reports)} 份")
+    result = json.loads(reports[0].read_text(encoding="utf8")).get("verdict")
+    checks[wf] = dict(rc=rc, verdict=result)
+    expected = {"PASS": 0}
+    if wf == "sch_erc_power":
+        expected["WARN"] = 4
+    elif wf == "sch_erc_single":
+        expected["WARN"] = 0
+    if result not in expected or rc != expected[result]:
+        raise RuntimeError(
+            f"{wf} 检查失败或返回值不一致 ({result}, rc={rc})，参见 {reports[0]}"
+        )
+
+
 def prepare(designs, out, receipt):
     if not os.environ.get("CDSROOT"):
         raise ValueError("请设置 CDSROOT 指向 Cadence 安装目录")
@@ -134,15 +151,8 @@ def prepare(designs, out, receipt):
                     folder / wf,
                 ],
             )
-            reports = list((folder / wf).rglob("receipt.json"))
-            if rc not in (0, 4) or not reports:
-                raise RuntimeError(f"{wf} 失败，参见 {folder}")
-            rec["checks"][wf] = dict(
-                rc=rc,
-                verdict=json.loads(reports[0].read_text(encoding="utf8")).get(
-                    "verdict"
-                ),
-            )
+            reports = list((folder / wf).glob("*/receipt.json"))
+            check_result(wf, rc, reports, rec["checks"])
         if item.get("render", True):
             from drawing import project
 

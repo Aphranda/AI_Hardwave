@@ -11,7 +11,11 @@ EVENT = "schematic.review.completed/v1"
 
 
 def digest(p):
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    h = hashlib.sha256()
+    with p.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
 
 
 def dump(path, data):
@@ -69,12 +73,12 @@ def plan(data):
 
 
 def produce(event_file, out, receipt):
+    data = json.loads(event_file.read_text(encoding="utf-8-sig"))
+    sections, skip = plan(data)
     from PIL import Image
     from pypdf import PdfReader
     from render import render
 
-    data = json.loads(event_file.read_text(encoding="utf-8-sig"))
-    sections, skip = plan(data)
     receipt.update(event_id=data["event_id"], excluded=skip, inputs={})
 
     def asset(name):
@@ -241,7 +245,10 @@ def run(path, root=OUT, designs=None):
     out = root / (datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:8])
     out.mkdir(parents=True)
     rec = dict(
-        workflow="wf.sch.illustrated", verdict="FAIL", source=str(path.resolve())
+        workflow="wf.sch.illustrated",
+        run_id=out.name,
+        verdict="FAIL",
+        source=str(path.resolve()),
     )
     print("[1/4] 读取复核完成事件", out)
     try:
@@ -274,27 +281,71 @@ def run(path, root=OUT, designs=None):
     return rec
 
 
+def history(root):
+    done = {}
+    for p in sorted(
+        root.glob("*/receipt.json"), key=lambda path: path.stat().st_mtime_ns
+    ):
+        try:
+            r = json.loads(p.read_text(encoding="utf8"))
+            if r["verdict"] == "PASS" and "sha256" in r:
+                done[(r["source"], r["sha256"])] = (p.parent, r)
+        except (OSError, KeyError, ValueError, TypeError):
+            continue
+    return done
+
+
+def changed(base, hashes, cache):
+    base = base.resolve()
+    for name, expected in hashes.items():
+        path = (base / name).resolve()
+        if not path.is_relative_to(base) or not path.is_file():
+            return name
+        stat = path.stat()
+        stamp = (stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
+        if path not in cache or cache[path][0] != stamp:
+            cache[path] = (stamp, digest(path))
+        if cache[path][1] != expected:
+            return name
+    return None
+
+
+def poll(folder, root, done, cache, warnings):
+    for p in sorted(folder.glob("*.review.json")):
+        try:
+            if not p.is_file():
+                continue
+            path = p.resolve()
+            key = (str(path), digest(path))
+            if key in done:
+                output, r = done[key]
+                if r["verdict"] != "PASS":
+                    continue
+                name = changed(path.parent, r["inputs"], cache)
+                if name is not None:
+                    if warnings.get(key) != name:
+                        print(
+                            f"WARN {p.name} 输入变化或缺失 {name}，请复核图纸并更新 event_id",
+                            flush=True,
+                        )
+                        warnings[key] = name
+                    continue
+                warnings.pop(key, None)
+                if changed(output, r["artifacts"], cache) is None:
+                    continue
+            r = run(path, root)
+            done[key] = (root / r["run_id"], r)
+        except (OSError, KeyError, ValueError, TypeError) as exc:
+            print(f"WARN {p}: {exc}", file=sys.stderr)
+
+
 def watch(folder):
     if not folder.is_dir():
         raise ValueError("事件目录不存在")
-    done = set()
-    for p in OUT.glob("*/receipt.json"):
-        try:
-            r = json.loads(p.read_text(encoding="utf8"))
-            if r["verdict"] == "PASS" and all(
-                (p.parent / n).exists() for n in r["artifacts"]
-            ):
-                done.add((r["source"], r["sha256"]))
-        except (OSError, KeyError, ValueError):
-            continue
+    done = history(OUT)
+    cache, warnings = {}, {}
     while True:
-        for p in sorted(folder.glob("*.review.json")):
-            if not p.is_file():
-                continue
-            key = (str(p.resolve()), digest(p))
-            if key not in done:
-                run(p)
-                done.add(key)
+        poll(folder, OUT, done, cache, warnings)
         time.sleep(3)
 
 

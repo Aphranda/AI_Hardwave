@@ -35,6 +35,77 @@ def plan(*items):
 
 
 class Illustrated(unittest.TestCase):
+    def test_subworkflow_exit_and_receipt_must_agree(self):
+        module = importlib.util.spec_from_file_location(
+            "capture_test", Path(wf.__file__).with_name("capture.py")
+        )
+        cap = importlib.util.module_from_spec(module)
+        module.loader.exec_module(cap)
+        with tempfile.TemporaryDirectory() as temp:
+            report = Path(temp) / "receipt.json"
+            checks = {}
+            wf.dump(report, {"verdict": "WARN"})
+            cap.check_result("sch_erc_power", 4, [report], checks)
+            cap.check_result("sch_erc_single", 0, [report], checks)
+            self.assertEqual(checks["sch_erc_power"]["verdict"], "WARN")
+            for result, rc in [
+                ("FAIL", 4),
+                ("FAIL", 0),
+                ("PASS", 4),
+                ("WARN", 0),
+                (None, 0),
+            ]:
+                wf.dump(report, {"verdict": result})
+                with self.assertRaises(RuntimeError):
+                    cap.check_result("sch_review_topology", rc, [report], checks)
+            with self.assertRaises(RuntimeError):
+                cap.check_result("sch_erc_power", 0, [], checks)
+
+    def test_watch_does_not_reuse_stale_review(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            out = base / "results" / "first"
+            out.mkdir(parents=True)
+            source = base / "board.review.json"
+            design = base / "board.DSN"
+            pdf = out / "report.pdf"
+            for p in [source, design, pdf]:
+                p.write_text("v1")
+            key = (str(source.resolve()), wf.digest(source))
+            wf.dump(
+                out / "receipt.json",
+                dict(
+                    verdict="PASS",
+                    source=key[0],
+                    sha256=key[1],
+                    inputs={design.name: wf.digest(design)},
+                    artifacts={pdf.name: wf.digest(pdf)},
+                ),
+            )
+            done = wf.history(out.parent)
+            cache, warnings = {}, {}
+
+            def scan():
+                wf.poll(base, out.parent, done, cache, warnings)
+
+            with patch.object(
+                wf, "run", return_value=dict(run_id="second", verdict="FAIL")
+            ) as run:
+                scan()
+                design.write_text("new revision")
+                scan()
+                self.assertEqual(warnings[key], design.name)
+                run.assert_not_called()
+                design.write_text("v1")
+                pdf.write_text("corrupt")
+                scan()
+                scan()
+                run.assert_called_once()
+                self.assertFalse(warnings)
+                source.write_text("revised event")
+                scan()
+                self.assertEqual(run.call_count, 2)
+
     def test_design_fingerprint_before_cadence(self):
         module = importlib.util.spec_from_file_location(
             "capture_test", Path(wf.__file__).with_name("capture.py")
