@@ -1,0 +1,10 @@
+{
+  "id": "illustrated",
+  "title": "图示评审",
+  "module": "page",
+  "workflow": "wf.sch.illustrated",
+  "form": "WORKFLOW",
+  "entry": "tools/workflows/sch_illustrated/run.py",
+  "evidence_root": "out/sch/illustrated/",
+  "order": 5
+}

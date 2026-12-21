@@ -179,6 +179,14 @@
       "evidence_root": "out/pcb/connector-protection/",
       "resume": "无中断恢复；每次新 run-id",
       "reason": "单次只读：连接器→保护判定→证据"
+    },
+    {
+      "tool": "TOOL-WF-SCH-ILLUSTRATED",
+      "form": "WORKFLOW",
+      "entry": "tools/workflows/sch_illustrated/run.py",
+      "evidence_root": "out/sch/illustrated/",
+      "resume": "按事件摘要跳过已成功的监听任务，显式运行使用新 run-id",
+      "reason": "复核完成 → 筛选分级 → 图示报告 → 证据回执"
     }
   ]
 }

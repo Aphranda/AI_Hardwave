@@ -879,6 +879,63 @@
       ],
       "handoff_evidence": "out/pcb/connector-protection/20261203-145757-755/receipt.json",
       "notes": "netlist 级；分立 TVS/D/Z/RV；经 F/R/L/FB 1 跳；NC 跳过"
+    },
+    {
+      "id": "TOOL-WF-SCH-ILLUSTRATED",
+      "purpose": "原理图复核完成事件生成分级图示评审报告",
+      "domain": "sch",
+      "owner": "sch 工具维护",
+      "lifecycle": "EXPERIMENTAL",
+      "operation": "OFFLINE",
+      "entrypoints": [
+        "tools/workflows/sch_illustrated/run.py"
+      ],
+      "files": [
+        {
+          "path": "tools/workflows/sch_illustrated/run.py",
+          "role": "entrypoint"
+        },
+        {
+          "path": "tools/workflows/sch_illustrated/render.py",
+          "role": "module"
+        },
+        {
+          "path": "tools/workflows/sch_illustrated/capture.py",
+          "role": "module"
+        },
+        {
+          "path": "tools/workflows/sch_illustrated/drawing.py",
+          "role": "module"
+        },
+        {
+          "path": "tools/workflows/sch_illustrated/export_xml.tcl",
+          "role": "resource"
+        },
+        {
+          "path": "tools/workflows/sch_illustrated/WORKFLOWSPEC.md",
+          "role": "documentation"
+        },
+        {
+          "path": "tools/tests/test_sch_illustrated.py",
+          "role": "test_runner"
+        }
+      ],
+      "depends_on": ["TOOL-SCH-DSN-EXPORT", "TOOL-WF-SCH-REVIEW-TOPOLOGY", "TOOL-WF-SCH-ERC-SINGLE", "TOOL-WF-SCH-ERC-POWER"],
+      "external_dependencies": [
+        "python>=3.10",
+        "reportlab",
+        "Pillow",
+        "pypdf",
+        "pdftoppm",
+        "Cadence Capture 24.1 (DSN only)"
+      ],
+      "dependency_review": "PENDING",
+      "aliases": [],
+      "validation": [
+        "tools/tests/test_sch_illustrated.py"
+      ],
+      "handoff_evidence": "",
+      "notes": "离线事件，复核状态与定位由上游提供"
     }
   ]
 }

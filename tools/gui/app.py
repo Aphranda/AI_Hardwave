@@ -12,7 +12,7 @@ import tkinter as tk
 from tkinter import ttk
 from tkinter.scrolledtext import ScrolledText
 
-REPO = r"D:\Work\AI_Hardwave"
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TABS = os.path.join(REPO, "tools", "gui", "tabs")
 
 
